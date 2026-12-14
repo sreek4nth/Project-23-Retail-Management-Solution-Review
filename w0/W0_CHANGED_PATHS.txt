@@ -1,0 +1,11 @@
+W0 changed-path evidence (Code repo)
+Commit: dc3319edeae8ee606082e0044d0a70c80eecc1a0
+Tree:   e35929b327ae100fbc6b5d6e97a0222569cf2d06
+Accepted C4 tree (maintainer, Set 02 BASELINE_MANIFEST): e35929b327ae100fbc6b5d6e97a0222569cf2d06
+Commits on main: 1 (no upstream history)
+
+Recomputed from the archive itself: unzip StandalonePOS-phase-c4-costing.zip; git add -A; git write-tree -> e35929b327ae100fbc6b5d6e97a0222569cf2d06
+
+Changed product paths vs accepted C4 tree: NONE (identical tree object)
+git diff --stat e35929b327ae100fbc6b5d6e97a0222569cf2d06 HEAD ->
+(empty)

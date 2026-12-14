@@ -6,7 +6,7 @@ All data in this repository is fictional. It contains no customer data, credenti
 
 | Path | Contents |
 |---|---|
-| `w0/` | W0 adoption and discovery: evidence report, completion comment, 75-gap qualification, screenshots, scoped Repomix and coverage list |
+| `w0/` | W0: start with `W0_CLOSURE_UPDATE.md`; evidence report, coverage map, input register, security assessment, EF1003 excerpts, 75-gap qualification, screenshots, scoped Repomix + manifest |
 | `gap-analysis/` | Gap register (inherited 75 tracked in `w0/W0_INHERITED_GAP_QUALIFICATION.csv`; new W0 gaps GAP-W0-001…004) |
 | `Customer_Validation_Queue/` | Consolidated customer agenda (W0: NO_NEW_CUSTOMER_QUESTIONS) |
 | `REPO_LINKAGE.md` | Pins between instructions, source and tested commits |

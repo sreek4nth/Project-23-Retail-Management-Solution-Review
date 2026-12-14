@@ -1,0 +1,18 @@
+input,availability,owner,affected_requirements_or_checks,dependent_gate
+"Set 05 execution documentation (workstream post, 98 completion template, 99 adaptive guide)",MISSING,Product Owner,"All W0 checks (completion format, adaptive entry)",W0 closure
+Accepted C4 Repomix + full SHA-256 (manifest prefix 7115a53d7d8748b7760afdc14240be81972ff549a48286d61dcae9e478c93405),MISSING,Product Owner / C4 maintainer,"W0-01, W0-03 (coverage comparison)",W0 closure
+Nandu Requirements v1.0,MISSING,Product Owner,NR-01..NR-25 traceability,W0-03; W1 entry
+Customer Proposal v1.4,MISSING,Product Owner,"Part A scope, commercial scope",W0-03; W1 entry
+Sreekanth implementation plan,MISSING,Delivery owner (Sreekanth),"Reforecast, first demo plan",W0-03
+Baseline Handover,MISSING (in-source C4 closure docs used instead),C4 maintainer,W0-01/02 historical reference,W0-03
+Environment & Startup documentation,MISSING,C4 maintainer,W0-02 startup procedure,W0-03
+C5 entry record,MISSING,Product Owner,Excluded C5-C8 scope boundary,W0-03
+Assignment brief,MISSING,Product Owner,Delivery authority (NR-25),W0-03
+Sahir call review,MISSING,Product Owner,Discovery inputs,W0-03
+Discovery v0.3,MISSING,Product Owner,"Customer samples, DEC inputs",W0-03
+Governing instructions repo URL + full instructions SHA,PENDING,Product Owner / reviewer,Source pinning (W0-01),W0 closure
+W0 discussion URL,PENDING,Sreekanth,Phase binding (W0-01),W0 closure
+Product Owner and designated reviewer names,PENDING,Redsky-LLP,Review authority,W0 acceptance
+Reviewer GitHub access to Code/Review repos,PENDING,Sreekanth + reviewer,Independent verification,W0 acceptance
+SEC-3 / SEC-4 owner disposition,PENDING,Source owner,Import of upstream history,Before any history import / release
+"Customer samples (invoices, supplier templates, print samples, device models)",NOT SUPPLIED,Customer via Product Owner,DEC-01..DEC-10,Per DEC gate

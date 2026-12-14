@@ -7,10 +7,11 @@
 | Item | Value |
 |---|---|
 | Project identifier | Retail Management Solution v1.2.0 |
-| Instructions repo URL | NOT_CONFIGURED |
-| Application repo URL | NOT_CONFIGURED |
-| Approved publication model (public/private/mixed) | NOT_CONFIGURED |
-| Owner and approver | NOT_CONFIGURED |
+| Instructions repo URL | PENDING (Redsky-LLP governing repo; URL and full SHA to be recorded) |
+| Application repo URL | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Code (private) |
+| Review repo URL | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Review (private) |
+| Approved publication model (public/private/mixed) | Private by default; temporary public only with explicit clearance |
+| Owner and approver | Product Owner: PENDING · Reviewer: PENDING |
 
 ## Phase binding register
 

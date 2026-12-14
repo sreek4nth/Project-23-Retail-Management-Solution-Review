@@ -1,0 +1,21 @@
+# W0-05 coverage: search, barcode, shift, printing, reconciliation
+
+Tested code: `dc3319edeae8ee606082e0044d0a70c80eecc1a0` (tree `e35929b3…`). The automated results come from the engineer's run of the full suite against `boutiquepos_c1`: **491/491** (TRX `w0_backend_c1.trx`) and frontend **128/128**. Runtime results are in `W0_EVIDENCE.md` §11.
+
+Evidence levels: **AUTO** = inherited automated test that passed in the W0 run. **RUNTIME** = exercised by the engineer on the running system with synthetic data. **SOURCE** = read from code only. **NOT_COVERED** = no evidence yet.
+
+| Path | Positive evidence | Negative-path evidence | Level / status |
+|---|---|---|---|
+| Product search (`GET /api/product-search`, `SearchSellableProducts_Handler`) | `Search_ByBarcode_ReturnsMatchingVariant`; runtime F2 search `primer` → correct item, price, stock | Unbounded result / substring matching (GAP-W0-002, source); access requires `RequireCashier` (source) | AUTO + RUNTIME; performance NOT_COVERED (W1) |
+| Barcode model (`ProductVariantBarcode`) | `Barcode_LeadingZerosArePreserved`, `DuplicateBarcode_AcrossDifferentTenants_IsAllowed` | `DuplicateBarcode_WithinTenant_IsRejectedByUniqueIndex` | AUTO |
+| Barcode scan to cart (`scannerService.scanToCart`) | Frontend: match with stock → added; trims whitespace. Runtime control scan `8901000002002` → correct item | Frontend: empty barcode, out of stock, lookup failure. **Runtime: `8901000001001` → wrong item (GAP-W0-001, mandatory correction)** | AUTO + RUNTIME. **Defect confirmed.** Unknown-barcode runtime scan: pending (see closure update §6) |
+| Physical scanner | — | — | **Not qualified.** Software lookup only; hardware stays with W5.1 (DEF-02) |
+| Shift open | `Open_ValidShift_CreatesAndAudits`, `Cashier_OpensOwnShift_WithoutNamingCashier`, `Open_EmptyStore_PinsShopStore_AndLaterShiftsReuseIt` | `Open_UnknownCashier_Fails`, `Open_InactiveCashier_Fails`, `Open_SecondShiftForSameTuple_Fails`, `Open_DifferentStoreAfterPin_Fails_SingleStore`, `Cashier_CannotOpenShiftForAnotherCashier`, `Open_NegativeFloat_Fails` | AUTO |
+| Shift close / variance | `Close_NoMovements_…`, `Close_WithPaidIn_…`, `Close_VarianceWithinLimit_…`, `Close_VarianceAboveLimitWithValidToken_Succeeds`, `Close_ByManager_…`, `Close_Success_PersistsAuditRow…` | `Close_VarianceAboveLimitWithoutToken_Fails`, `…WrongPayloadToken_Fails`, `Close_SecondCloseOnClosedShift_Fails`, `Close_ByDifferentCashier_IsForbidden…`, `Close_AuditInsertFails_RollsBack…` | AUTO |
+| Shift reopen | `Reopen_ClosedShiftWithValidToken_Succeeds` | `Reopen_OpenShift_Fails`, `Reopen_WithoutToken_Fails`, `Reopen_WrongPayloadToken_Fails`, `Reopen_ConsumedToken_Fails`, `ReopenShift_WhileCashierHasAnotherOpenShift_IsRefused` | AUTO |
+| Cash movements | `Record_ValidPaidIn_…`, `Record_OtherReasonWithDetail_Succeeds`, `Record_ByManager_…` | `Record_UnknownShift_Fails`, `Record_ClosedShift_Fails`, `Record_ZeroAmount_Fails`, `Record_OtherReasonWithoutDetail_Fails`, `Record_DbCheckConstraint_…`, `Record_ByDifferentCashier_IsForbidden…`, `Record_AuditInsertFails_RollsBack…` | AUTO |
+| Shift attribution of sales / collections | `CashSale_WithOpenShift_StampsShiftId`, `CashCollection_RequiresOpenShift_AndStampsIt`, `CashSupplierPayment_RequiresOpenShift_AndStampsIt` | `CashSale_WithoutOpenShift_IsRefused_AndNothingPosted`, `CashSale_AfterShiftClosed_IsRefused`; runtime "shift not open" banner observed on POS | AUTO + RUNTIME (banner) |
+| Daily reconciliation | 22 tests incl. `FullDay_Aggregates20LinesCorrectly`, business-day cutoff (8 tests), `RefundCash_…`, `SupplierPaymentCash_…`, `QueryEndpoint_Handler_…` | `ShiftSpansCutoff_VoidedSale_ExcludedFromBothDays`, `DifferentStoresSameTenant_RemainIsolated…`, `ReversedCollection_Excluded…`; HTTP: `DailyReconciliation_IsTenantScoped_RegardlessOfSuppliedStoreId` | AUTO. Runtime screen: pending (closure update §6) |
+| **Printing / reprint** (`Features/Printing/PrintInvoice`, `GetHistory`; `ReceiptPrintPage`, `?reprint=true`) | **No automated tests exist in C4** | — | **NOT_COVERED by automation.** Runtime check pending (closure update §6). Printer/paper qualification stays with W5.1 |
+
+All 75 inherited gaps are retained with separate per-gap results in `W0_INHERITED_GAP_QUALIFICATION.csv`.
