@@ -1,0 +1,4 @@
+product_code,product_name,category_name,brand_name,hsn_code,gst_rate,tax_inclusive,sku,size,color,cost_price,selling_price,barcode,stock_quantity
+W0-PUTTY,Wall Putty 40kg,Paints,,3214,18,true,W0-PUTTY-40,40kg,White,690,920,8901000001001,20
+W0-PRIMER,Primer Water Based 20L,Paints,,3209,18,true,W0-PRIMER-20,20L,White,1750,2400,8901000002002,15
+W0-ACRYL,Acrylic Emulsion 10L,Paints,,3209,18,true,W0-ACRYL-10,10L,White,2100,2850,89010000010019,10
