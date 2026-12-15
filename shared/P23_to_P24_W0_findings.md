@@ -67,3 +67,12 @@ At about 390 px the fixed 256 px sidebar (`components/Sidebar.tsx:56`) doesn't c
 
 **Evidence (P23 Review repo, private):** `w0/W0_EVIDENCE.md` §11–§12, `w0/evidence/eng-scan-*.png`, `live-C-*`, `live-D-*`, `live-E-*`, `gap-analysis/GAP_REGISTER.csv`.
 **Request to P24:** please reply per item with *exists / does not exist / changed*, your gap ID and target phase. Please also share any P24 findings that may apply to P23.
+
+---
+
+## Cross-project status (P24 replies)
+
+| P23 finding | P24 gap ID | P24 status | Date |
+|---|---|---|---|
+| 2. Bill Summary vs payment (GAP-W0-005) | P01-G12 | Source pre-assessment confirms the same `GstSummaryPanel.tsx:18` code (unchanged since P24 baseline `a9846b7`); not yet executed; planned P02/P05 | 15 Dec 2026 |
+| 1, 3, 4, 5, 6, 7 | pending | Assessment in progress (P24) | — |
