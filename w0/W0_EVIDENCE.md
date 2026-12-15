@@ -195,3 +195,33 @@ c336713002dde44d327c79bdbcd19b54792072cfe03494929dcd69086d2b2350  W0_synthetic_c
 ```
 
 **W0-04 updated status:** baseline captured at desktop and narrow widths, with keyboard search verified, on unmodified C4. **W0-05 updated status:** search and scan replayed in isolated C4; reuse candidates confirmed, **except** scan resolution, which is defective (GAP-W0-001). Barcode lookup still does not qualify physical scanners (DEF-02 retained).
+
+
+## 12. Live shift, sale, print, reprint and reconciliation check (15 Dec 2026, 10:50–11:01 IST)
+
+Same runtime as §11 (unmodified C4, `retail_w0_test`, fictional shop `c4-walkthrough`, owner login). Engineer-run, relayed with screenshots: **DEVELOPER_REPORTED**.
+
+| Step | Action | Observed | Result |
+|---|---|---|---|
+| A | My Shift → open, float ₹1000 | "Shift open … Business day 2026-12-15 · Starting cash ₹1000.00"; POS "shift not open" banner cleared | PASS |
+| B | Scan unknown barcode `0000000000000` | "No product matches that barcode"; cart empty | PASS (negative path) |
+| C | Sale: 1 × Primer Water Based 20L, cash received ₹2500 | Posted **INV/26-27/0001**, Grand Total ₹2400.00 (tax-inclusive: taxable ₹2033.90 + GST 18% ₹366.10), Cash ₹2400, change ₹100 | PASS, with **GAP-W0-005**: before posting, the Bill Summary showed Grand Total **₹2832.00** (GST added on top) while the Payment panel showed ₹2400.00 |
+| D | Print | Receipt print preview (1 sheet) renders | PASS, with **GAP-W0-006**: receipt shows **"Time: 05:30 am"** (sale was about 10:52 IST). GSTIN blank / "Jurisdiction unavailable" because no GST settings exist for the synthetic shop (expected) |
+| E | Reprint via invoice page | Same invoice INV/26-27/0001 marked "*** REPRINT ***" and "*** DUPLICATE COPY ***"; no new invoice | PASS |
+| F | Daily Reconciliation (15-12-2026, store from shift) | Opening ₹1,000 + cash sales ₹2,400 = **Expected cash ₹3,400.00**; sales (net) ₹2,033.90; cutoff 04:00 Asia/Kolkata | PASS |
+| G | Close shift, counted ₹3400 | Expected ₹3400.00, counted ₹3400.00, **difference ₹0.00**; reopen requires manager email + PIN | PASS |
+
+Receipt footer "Goods once sold will not be returned" is inherited C4 wording. It conflicts with the supported returns flow and is a customer-policy text item under DEC-09 (print sign-off). No change made.
+
+Screenshots (SHA-256):
+
+```
+4b88d74b6ffe1db031ba5e26607803730b570ce88aaa133805079c062fa33c11  live-A-shift-open.png
+3842e8094b06b57eb9e4831f66538fb3d5c5020f4a2bf828b6225e47bdbb2537  live-B-unknown-barcode-rejected.png
+eb12447d9f932078e7fbf24b7a328eece5a88ca146b5c33b7cec582a6fc42a79  live-C-bill-summary-2832-vs-payment-2400.png
+41a5c04ece7ea383831e6aa6ff6a28f7266519200f6171ec19184376c36a9bee  live-C-sale-invoice-INV-26-27-0001.png
+74aa52b7ac940bdbc9158f9e15bcb51b802fb0a4746e0a570e3473b52557fe8f  live-D-print-preview-time-0530.png
+d34e8e219c0df303b50826eab0f5345af040b4b7b266d6ce4c13fb4bc8bc6d9b  live-E-reprint-duplicate.png
+14134f7db642916cf495a834c0577ea141c635973a41da888f634092452d56b6  live-F-daily-reconciliation.png
+74b2b793eb36f011427a3673f7287187a89c73b122f6ad4887823c8dc49a3698  live-G-shift-closed-variance-0.png
+```

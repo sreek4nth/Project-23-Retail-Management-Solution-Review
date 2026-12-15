@@ -77,12 +77,9 @@ Set 01 `08_Launch_Additions_Traceability.md` gives ENG-14, ENG-16 and HW-01 the 
 
 ## 6. W0-05 coverage (review §2.4)
 
-The full path-by-path map with positive and negative evidence is in `W0_05_COVERAGE.md`. Summary: search, barcode model, scan-to-cart, shift open/close/reopen, cash movements, shift attribution and daily reconciliation are covered by the passing inherited suite, including explicit negative paths. **Two gaps in the evidence:**
+The full path-by-path map with positive and negative evidence is in `W0_05_COVERAGE.md`. Search, barcode model, scan-to-cart, shift open/close/reopen, cash movements, shift attribution and daily reconciliation are covered by the passing inherited suite, including explicit negative paths.
 
-1. **Printing / reprint has no automated tests in C4.** A runtime check is pending.
-2. Runtime check of an **unknown barcode** scan and of the **Daily Reconciliation screen** is pending. Automated coverage exists for the reconciliation logic.
-
-Planned runtime completion (synthetic data, unmodified C4, about 10 minutes): open shift → scan unknown barcode `0000000000000` (expect a safe "not found", nothing added) → UPI sale of 1 × Primer → print preview and reprint → print history → Daily Reconciliation screen → close shift. Physical printer and scanner qualification stays separate (W5.1).
+**Runtime completion (15 Dec 2026, `W0_EVIDENCE.md` §12):** shift open → unknown barcode rejected safely → cash sale INV/26-27/0001 (₹2400) → print preview → reprint (REPRINT / DUPLICATE COPY, no new invoice) → Daily Reconciliation expected cash ₹3,400 → shift closed with difference ₹0.00. Printing, which has no automated C4 tests, is now covered at runtime. Two new defects were found and recorded, not fixed: **GAP-W0-005** (Bill Summary estimate ₹2832 vs payment/posted ₹2400) and **GAP-W0-006** (receipt time always 05:30). Physical printer and scanner qualification stays separate (W5.1).
 
 ## 7. Repomix and evidence traceability (review §2.4)
 
@@ -102,11 +99,11 @@ Planned runtime completion (synthetic data, unmodified C4, about 10 minutes): op
 | W0-02 | §3, `W0_EVIDENCE.md` §10, `capture/` (TRX ×2, toolchain, tested_vs_pushed, trx_sha256) |
 | W0-03 | `W0_INHERITED_GAP_QUALIFICATION.csv`, `W0_INPUT_REGISTER.csv`, `../gap-analysis/GAP_REGISTER.csv` |
 | W0-04 | `W0_EVIDENCE.md` §11, `evidence/eng-dashboard-*.png`, `evidence/eng-pos-desktop.png` |
-| W0-05 | `W0_05_COVERAGE.md`, `evidence/eng-scan-*.png`, `evidence/eng-products-after-import.png` |
+| W0-05 | `W0_05_COVERAGE.md`, `W0_EVIDENCE.md` §11–§12, `evidence/eng-scan-*.png`, `evidence/live-*.png` |
 
 ## 9. Gap records (review §3)
 
-The reviewer-recommended dispositions are recorded in `../gap-analysis/GAP_REGISTER.csv`, with Product Owner confirmation pending: GAP-W0-001 **mandatory integrity correction before W2 billing acceptance** (not implemented in W0); GAP-W0-002 retained to W1; GAP-W0-003 assessment in `W0_SECURITY_ADVISORY_ASSESSMENT.md`; GAP-W0-004 retained (impact reconciled in §3). All 75 inherited gaps retained. SEC-3, SEC-4, G-19 and G-20 are open release blockers. EF1003 source excerpts for reviewer verification are in `W0_EF1003_SOURCE_EVIDENCE.md`. The narrow-screen limitation is carried to W1 UX requirements.
+The reviewer-recommended dispositions are recorded in `../gap-analysis/GAP_REGISTER.csv`, with Product Owner confirmation pending: GAP-W0-001 **mandatory integrity correction before W2 billing acceptance** (not implemented in W0); GAP-W0-002 retained to W1; GAP-W0-003 assessment in `W0_SECURITY_ADVISORY_ASSESSMENT.md`; GAP-W0-004 retained (impact reconciled in §3); new GAP-W0-005 and GAP-W0-006 recorded for reviewer disposition. All 75 inherited gaps retained. SEC-3, SEC-4, G-19 and G-20 are open release blockers. EF1003 source excerpts for reviewer verification are in `W0_EF1003_SOURCE_EVIDENCE.md`. The narrow-screen limitation is carried to W1 UX requirements.
 
 ## 10. Customer validation queue (review §4)
 
@@ -114,4 +111,4 @@ DEC-01, 03, 06, 09 and 10 retained with owner, classification, dependent gate an
 
 ## 11. Status
 
-Repository setup: complete. Technical qualification: complete as reported. Independent verification: **PENDING** (reviewer access). Outstanding before closure: reviewer access; instructions URL/SHA, discussion URL, PO and reviewer names; print, unknown-barcode and reconciliation runtime check; Product Owner disposition of missing inputs. W0 acceptance: **PENDING**. Commercial release: **NOT GRANTED**.
+Repository setup: complete. Technical qualification: complete as reported. Independent verification: **PENDING** (reviewer access). Outstanding before closure: reviewer access; instructions URL/SHA, discussion URL, PO and reviewer names; Product Owner disposition of missing inputs. W0 acceptance: **PENDING**. Commercial release: **NOT GRANTED**.
