@@ -1,0 +1,3 @@
+Waiting for http://127.0.0.1:8080/health/ready ...
+SMOKE PASS: readiness 200, correlation id echoed, no detail leak, SPA served, API requires auth
+db port not published (expected)

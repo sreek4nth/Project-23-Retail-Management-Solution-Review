@@ -1,0 +1,13 @@
+commit=9fd6c360adec107f3a9e03fee753f31118d428d7
+retail-api:9fd6c360adec107f3a9e03fee753f31118d428d7 id=sha256:75f0c0ecc34c33b74f0d05c00986445baec437300f7ba9c4070182c82cbe9cf5 created=2026-12-15T15:34:31.63455046Z
+retail-migrator:9fd6c360adec107f3a9e03fee753f31118d428d7 id=sha256:9eecdb4ab18ced30d83e18822dd5f14452d3a8663e1210943deabe8316d3ac7e created=2026-12-15T15:35:05.751985873Z
+
+REPOSITORY                                   TAG                                        DIGEST                                                                    IMAGE ID       CREATED          SIZE
+retail-migrator                              9fd6c360adec107f3a9e03fee753f31118d428d7   <none>                                                                    9eecdb4ab18c   1 second ago     371MB
+retail-api                                   9fd6c360adec107f3a9e03fee753f31118d428d7   <none>                                                                    75f0c0ecc34c   35 seconds ago   246MB
+ghcr.io/github/gh-aw-firewall/squid          latest                                     sha256:ccc189ace632f3f42fa2ee1e77feb67d438e0975c591520da3f473c132e6216d   4c45093b75f9   2 weeks ago      57.3MB
+ghcr.io/github/gh-aw-firewall/agent          latest                                     sha256:fef2443688fc8991d995b935963ef82cec704a867d5e53146f13e86819484059   6e8b1a030c06   2 weeks ago      1.04GB
+ghcr.io/github/gh-aw-firewall/api-proxy      latest                                     sha256:3293e5813a4e51bf1c5a1b22a762a25033d3ccc5f3582acb2572ad68045ce0e7   00a76fa7c38c   2 weeks ago      376MB
+ghcr.io/github/gh-aw-mcpg                    latest                                     sha256:3f6567e6db31d820e43031fa17a745e5a056fd074604192a884ac12a443ff5c1   bb046d3e0e67   2 weeks ago      187MB
+ghcr.io/dependabot/dependabot-updater-core   latest                                     sha256:b2d988a0d27059fb36c3c5fe804b2e075844efb8959cfee9aee7ece7bdfaf2c0   151f0aecd116   2 weeks ago      846MB
+ghcr.io/github/github-mcp-server             latest                                     sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6   f590a28965b6   3 weeks ago      51.1MB

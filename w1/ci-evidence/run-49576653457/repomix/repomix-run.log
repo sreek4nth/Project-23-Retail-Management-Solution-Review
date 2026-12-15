@@ -1,0 +1,64 @@
+
+📦 Repomix v1.19.0
+
+No custom config found at repomix.config.ts, repomix.config.mts, repomix.config.cts, repomix.config.js, repomix.config.mjs, repomix.config.cjs, repomix.config.json5, repomix.config.jsonc, repomix.config.json or global config at /home/runner/.config/repomix/repomix.config.ts, /home/runner/.config/repomix/repomix.config.mts, /home/runner/.config/repomix/repomix.config.cts, /home/runner/.config/repomix/repomix.config.js, /home/runner/.config/repomix/repomix.config.mjs, /home/runner/.config/repomix/repomix.config.cjs, /home/runner/.config/repomix/repomix.config.json5, /home/runner/.config/repomix/repomix.config.jsonc, /home/runner/.config/repomix/repomix.config.json.
+You can add a config file for additional settings. Please check https://github.com/yamadashy/repomix for more information.
+[K[?25l⠋ Initializing...
+[K[1A[K[?25l⠙ Searching for files...
+[K[1A[K[?25l⠹ Searching for files...
+[K[1A[K[?25l⠸ Searching for files...
+[K[1A[K[?25l⠼ Searching for files...
+[K[1A[K[?25l⠴ Collect file... (50/914) backend/BoutiquePOS.API/Properties/launchSettings.json
+[K[1A[K[?25l⠦ Collect file... (200/914) backend/BoutiquePOS.Application/Features/Integrations/TestConnection/TestConnection_Response.cs
+[K[1A[K[?25l⠧ Collect file... (400/914) backend/BoutiquePOS.Domain/Entities/Purchasing/PurchaseReturn.cs
+[K[1A[K[?25l⠇ Collect file... (618/914) backend/BoutiquePOS.Infrastructure/Persistence/Configurations/Shifts/ShiftCloseConfiguration.cs
+[K[1A[K[?25l⠏ Processing file... (913/913) Dockerfile
+[K[1A[K[?25l⠋ Processing file... (913/913) Dockerfile
+[K[1A[K[?25l⠙ Processing file... (913/913) Dockerfile
+[K[1A[K[?25l⠹ Processing file... (913/913) Dockerfile
+[K[1A[K[?25l⠸ Processing file... (913/913) Dockerfile
+[K[1A[K[?25l⠼ Running security check... (50/913) backend/BoutiquePOS.Application/Features/Categories/Create/Category_Create_Handler.cs
+[K[1A[K[?25l⠴ Running security check... (300/913) backend/BoutiquePOS.Application/Features/Returns/GetReturnQuote/GetReturnQuote_Handler.cs
+[K[1A[K[?25l⠦ Running security check... (500/913) backend/BoutiquePOS.Infrastructure/Migrations/20260704200124_Phase10_CommerceIntegrations.cs
+[K[1A[K[?25l⠧ Running security check... (500/913) backend/BoutiquePOS.Infrastructure/Migrations/20260704200124_Phase10_CommerceIntegrations.cs
+[K[1A[K[?25l⠇ Running security check... (550/913) backend/BoutiquePOS.Infrastructure/Persistence/Configurations/Printing/InvoicePrintLogConfiguration.cs
+[K[1A[K[?25l⠏ Running security check... (700/913) backend/BoutiquePOS.Infrastructure/Migrations/20261118072701_C4_P0_5_PriceOverride.cs
+[K[1A[K[?25l⠋ Running security check... (800/913) frontend/boutiquepos-web/src/pages/purchaseOrders/PurchaseOrderDetailPage.tsx
+[K[1A[K[?25l⠙ Running security check... (913/913) frontend/boutiquepos-web/src/index.css
+[K[1A[K[?25l⠹ Writing output file...
+[K[1A[K[?25l⠸ Calculating metrics... (200/913) backend/BoutiquePOS.Application/Features/Integrations/TestConnection/TestConnection_Response.cs
+[K[1A[K[?25l⠼ Calculating metrics... (250/913) backend/BoutiquePOS.Application/Features/PurchaseOrders/Reconciliation/PurchaseOrder_Reconciliation_Handler.cs
+[K[1A[K[?25l⠴ Calculating metrics... (450/913) backend/BoutiquePOS.Domain/Entities/Purchasing/PurchaseReturn.cs
+[K[1A[K[?25l⠦ Calculating metrics... (500/913) backend/BoutiquePOS.Infrastructure/Migrations/20260704200124_Phase10_CommerceIntegrations.cs
+[K[1A[K[?25l⠧ Calculating metrics... (550/913) backend/BoutiquePOS.Infrastructure/Persistence/Configurations/Printing/InvoicePrintLogConfiguration.cs
+[K[1A[K[?25l⠇ Calculating metrics... (650/913) backend/BoutiquePOS.Infrastructure/Migrations/20261118072701_C4_P0_5_PriceOverride.cs
+[K[1A[K[?25l⠏ Calculating metrics... (650/913) backend/BoutiquePOS.Infrastructure/Migrations/20261118072701_C4_P0_5_PriceOverride.cs
+[K[1A[K[?25l⠋ Calculating metrics... (750/913) backend/BoutiquePOS.Tests/ShiftApprovalTokens_Tests.cs
+[K[1A[K[?25l⠙ Calculating metrics... (863/913) Dockerfile
+[K[1A[K[?25l✔ Packing completed successfully!
+[?25h
+📈 Top 5 Files by Token Count:
+──────────────────────────────
+1.  backend/BoutiquePOS.Infrastructure/Migrations/20261204120000_C4_A03_RefundReservationAllocationKind.Designer.cs (29,321 tokens, 176,685 chars, 1.8%)
+2.  backend/BoutiquePOS.Infrastructure/Migrations/20261123130512_C4_P0C_RefundSettlementAttemptTracking.Designer.cs (29,295 tokens, 176,516 chars, 1.8%)
+3.  backend/BoutiquePOS.Infrastructure/Migrations/BoutiqueDbContextModelSnapshot.cs (29,288 tokens, 176,536 chars, 1.8%)
+4.  backend/BoutiquePOS.Infrastructure/Migrations/20261123115333_C4_P0D_ExchangeCreditSchema.Designer.cs (29,270 tokens, 176,355 chars, 1.7%)
+5.  backend/BoutiquePOS.Infrastructure/Migrations/20261123104816_C4_P1E_RefundConfirmationStatus.Designer.cs (29,070 tokens, 175,205 chars, 1.7%)
+
+🔎 Security Check:
+──────────────────
+✔ No suspicious files detected.
+
+
+📊 Pack Summary:
+────────────────
+  Total Files: 913 files
+ Total Tokens: 1,673,373 tokens
+  Total Chars: 8,628,563 chars
+       Output: ci-evidence/repomix/code-repomix-9fd6c360adec107f3a9e03fee753f31118d428d7.xml
+     Security: ✔ No suspicious files detected
+
+🎉 All Done!
+Your repository has been successfully packed.
+
+💡 Repomix is now available in your browser! Try it at https://repomix.com

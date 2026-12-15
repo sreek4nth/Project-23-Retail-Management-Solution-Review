@@ -7,7 +7,7 @@
 | Commits | `b51c71c` W1 slice 1: cloud readiness A1-A4 and B1-B4 (14 files, +812 / −56) · `9fd6c36` CI check fix (1 file) |
 | Tested commit | `9fd6c360adec107f3a9e03fee753f31118d428d7` |
 | CI run | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Code/actions/runs/49576653457 (run #2, Success, 5m 33s, 4 artifacts, retention 90 days) |
-| Repomix | `code-repomix-9fd6c36….xml`, SHA-256 `5f5a8dad8cc3b0c194b7f2c717babc213054276769e427b91ba3c169e27df99e` (915 of 1015 tracked files; security check on) |
+| Repomix | `code-repomix-9fd6c36….xml`, SHA-256 `5f5a8dad8cc3b0c194b7f2c717babc213054276769e427b91ba3c169e27df99e` (**913** of 1015 tracked files packed; security check on. Earlier figure 915 corrected: see `w1/ci-evidence/run-49576653457/README.md`) |
 | Authority | Senior W1 entry review: A1–A4 acknowledged, B1–B4 approved. B5 pending DEC-10. |
 | Data | Synthetic only. No deployment step exists. |
 
@@ -63,10 +63,14 @@ Disposition: technical objective **substantially achieved as reported**; results
 | Complete tested commit SHA | `9fd6c360adec107f3a9e03fee753f31118d428d7` (table at top) |
 | PR corresponds to the successful CI run | PR #1 (`w1/slice-1-cloud-readiness` → `main`, 2 commits, 14 files, +817/−56), head `9fd6c36`. All 8 checks green: the 4 `push` jobs (run #2 above) and the 4 `pull_request` jobs on the merge result. No conflicts with base. **Not merged.** |
 | Exact implementation diff and approved scope | `dc3319e..9fd6c36`: 14 files in `b51c71c` + `ci.yml` in `9fd6c36`; mapping in §2. No change outside A1–A4/B1–B4. |
-| Repomix coverage manifest | CI artifact `repomix-9fd6c36…`: `included-paths.txt` (915), `tracked-paths.txt` (1015), `excluded-paths.txt`, `sha256.txt` |
+| Repomix coverage manifest | `w1/ci-evidence/run-49576653457/repomix/`: `included-paths.corrected.txt` (913), `tracked-paths.txt` (1015), `excluded-paths.txt` (102), `sha256.txt`; SHA-256 recomputed from the downloaded XML and matching |
 | Trusted-proxy configuration evidence | Configuration path only (`Program.cs`, `ForwardedHeaders:KnownProxies`). Default **off**; enabled only for listed IPs; `ForwardLimit=1`. **No automated behaviour test exists**; behaviour behind a real proxy is verified in B5. Not further implemented without approval. |
-| Controlled migration execution evidence | Backend job: `migrations.log` + `migration-count.txt` (43). Container job: `compose.log` (migrate service runs once and exits before the API starts; secrets redacted). |
-| Targeted independent review | Blocked on reviewer repository access (reviewer GitHub username outstanding) or a sanitized evidence submission. |
+| Controlled migration execution evidence | Backend job: `migrations.log` + `migration-count.txt` (43). Container job: `compose.log` (migrate service applies the migrations, ends `Done.`, and all API log lines follow it; no credential present). Files in `w1/ci-evidence/run-49576653457/`. |
+| Targeted independent review | Repository access still outstanding (reviewer GitHub username). **Sanitized evidence submission prepared:** `w1/ci-evidence/run-49576653457/` (all CI artifacts except the Repomix XML, with `SHA256SUMS.txt` and a verification README), also provided as a zip for the discussion. |
 | After merge | Record resulting `main` commit and its CI status: _pending_ |
 
 Gap statuses updated per the review: GAP-W1-008..018 remain OPEN with implementation status (not closed); GAP-W1-019 and GAP-W1-020 retained, no implementation authorized. W0 mandatory corrections (GAP-W0-001, -005, -006) unchanged at their approved gates.
+
+## 8. Observations from the artifacts (non-blocking, for B5)
+- The API logs that ASP.NET Core Data Protection keys are stored in the container file system without encryption. In a hosted environment, keys would be lost on restart. Relevant to B5 hosting design; no current functional impact identified, because authentication uses JWT. To be assessed with GAP-W1-018.
+- Backend build: 21 warnings, 0 errors (inherited; includes the EF warning in GAP-W1-006).
