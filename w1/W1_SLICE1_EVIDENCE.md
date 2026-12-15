@@ -54,3 +54,19 @@ CR-1..CR-11 recorded as GAP-W1-008..GAP-W1-018; residuals GAP-W1-019, GAP-W1-020
 
 ## 6. Requested
 Reviewer acceptance of W1 slice 1 on commit `9fd6c36`, and approval to merge `w1/slice-1-cloud-readiness` into `main` by pull request.
+
+## 7. Senior review (15 Dec 2026) and pre-merge record
+Disposition: technical objective **substantially achieved as reported**; results remain developer-reported until independent verification. PR preparation authorized; merge subject to targeted independent review.
+
+| Pre-merge requirement | Record |
+|---|---|
+| Complete tested commit SHA | `9fd6c360adec107f3a9e03fee753f31118d428d7` (table at top) |
+| PR corresponds to the successful CI run | PR head must be `9fd6c36`. The PR's own `pull_request` CI run is recorded here when available: _pending_ |
+| Exact implementation diff and approved scope | `dc3319e..9fd6c36`: 14 files in `b51c71c` + `ci.yml` in `9fd6c36`; mapping in §2. No change outside A1–A4/B1–B4. |
+| Repomix coverage manifest | CI artifact `repomix-9fd6c36…`: `included-paths.txt` (915), `tracked-paths.txt` (1015), `excluded-paths.txt`, `sha256.txt` |
+| Trusted-proxy configuration evidence | Configuration path only (`Program.cs`, `ForwardedHeaders:KnownProxies`). Default **off**; enabled only for listed IPs; `ForwardLimit=1`. **No automated behaviour test exists**; behaviour behind a real proxy is verified in B5. Not further implemented without approval. |
+| Controlled migration execution evidence | Backend job: `migrations.log` + `migration-count.txt` (43). Container job: `compose.log` (migrate service runs once and exits before the API starts; secrets redacted). |
+| Targeted independent review | Blocked on reviewer repository access (reviewer GitHub username outstanding) or a sanitized evidence submission. |
+| After merge | Record resulting `main` commit and its CI status: _pending_ |
+
+Gap statuses updated per the review: GAP-W1-008..018 remain OPEN with implementation status (not closed); GAP-W1-019 and GAP-W1-020 retained, no implementation authorized. W0 mandatory corrections (GAP-W0-001, -005, -006) unchanged at their approved gates.
