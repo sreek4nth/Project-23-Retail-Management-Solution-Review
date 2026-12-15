@@ -112,3 +112,10 @@ DEC-01, 03, 06, 09 and 10 retained with owner, classification, dependent gate an
 ## 11. Status
 
 Repository setup: complete. Technical qualification: complete as reported. Independent verification: **PENDING** (reviewer access). Outstanding before closure: reviewer access; instructions URL/SHA, discussion URL, PO and reviewer names; Product Owner disposition of missing inputs. W0 acceptance: **PENDING**. Commercial release: **NOT GRANTED**.
+
+## 12. Correction (15 Dec 2026): unguarded integration tests
+
+Prompted by Project 24 finding P01-G17 and verified against P23 run-1 TRX (`capture/w0_backend.trx`). §3 said run 1 failed or skipped only because of a database-name guard. That is **incomplete**. Besides the 199 skipped and 9 failed guarded tests, **218 PostgreSQL integration tests in 33 classes have no database-name guard and executed in run 1 against `retail_w0_test`** (run-1 passes = 218 DB + 65 non-DB), leaving test data in that synthetic database. Effects:
+- Run 2 (`boutiquepos_c1`, 491/491) remains the valid regression result; unaffected.
+- The W0 runtime UI evidence ran on `retail_w0_test` after run 1. Test rows belong to separate test tenants; the walkthrough tenant was seeded afterwards and showed empty totals (tenant isolation). No customer data involved.
+- GAP-W0-004 is re-classified as a **test data-safety risk** and a re-disposition is requested (see gap register).

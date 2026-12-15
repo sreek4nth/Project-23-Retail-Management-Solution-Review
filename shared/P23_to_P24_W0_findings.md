@@ -79,7 +79,7 @@ At about 390 px the fixed 256 px sidebar (`components/Sidebar.tsx:56`) doesn't c
 | 3. Receipt time (GAP-W0-006) | P01-G14 | Likely present; prints 12:00 am in P24's environment (same date-only root cause; displayed time depends on browser timezone) | 15 Dec 2026 |
 | 4. Unbounded search (GAP-W0-002) | P01-G15 | Likely present (source-inferred) | 15 Dec 2026 |
 | 5. Dependencies (GAP-W0-003) | P01-G16 | Confirmed by audit (runtime: axios, follow-redirects, react-router; NuGet none) | 15 Dec 2026 |
-| 6. Test DB guard (GAP-W0-004) | P01-G17 (↔ P00-G05) | P24 reports 31 test files (~210 tests) without a DB-name check. **P23 check (15 Dec):** all 66 P23 test files that use PostgreSQL reference the `boutiquepos_c1` guard, and P23 runtime run 1 on another DB showed all 208 DB tests skipped (199) or failed at the guard (9), none executed. Note for P24: the guard is applied via the `[PostgreSqlC1Fact]` attribute, so a per-file text search can miss it; running the suite against a non-`boutiquepos_c1` DB name is the definitive check | 15 Dec 2026 |
+| 6. Test DB guard (GAP-W0-004) | P01-G17 (↔ P00-G05) | **P24 is correct.** P23 re-check (15 Dec) using run-1 TRX: 218 PostgreSQL tests in 33 classes have no DB-name guard and executed against `retail_w0_test`. An earlier P23 note said all were guarded; that was a text-search error ("boutiquepos_c1" appears only in an error message, e.g. CloseShift_Tests.cs:22-24) and is withdrawn | 15 Dec 2026 |
 | 7. Narrow screen | P00-G11 (existing) | Already recorded | 15 Dec 2026 |
 
 P24 evidence: github.com/aliyaarasheed/Project-24-Retail-Distribution-Review-Evidence @ 886afe6 `P01/gap-analysis/P01_SHARED_FINDINGS_P23_W0.md`.
