@@ -27,14 +27,14 @@ Changed product paths vs accepted C4: **none**. See `W0_CHANGED_PATHS.txt` (iden
 
 ## 3. Regression and runtime evidence (review §2.2)
 
-**Tested source equals the adopted commit.** The engineer ran the tests in `F:\StandalonePOS-phase-c4-costing`, the unmodified C4 archive. A file-by-file SHA-256 comparison against the pushed Code repo is in `capture/tested_vs_pushed.txt` (*pending upload*). Expected and declared difference: `backend/BoutiquePOS.API/appsettings.json` only (local DB password and JWT secret placeholders replaced; not committed).
+**Tested source equals the adopted commit.** The engineer ran the tests in `F:\StandalonePOS-phase-c4-costing`, the unmodified C4 archive. `capture/tested_vs_pushed.txt` compares raw-byte git blob IDs (`git hash-object --no-filters`) of all 1,006 files in the tested folder with commit `dc3319ed…` (tree `e35929b3…`). Result: **`differences=1`**, `backend/BoutiquePOS.API/appsettings.json` only (local DB password and JWT secret placeholders replaced; never committed). Note: a first byte-hash comparison reported 959 differences, caused solely by Git for Windows `core.autocrlf=true` line-ending conversion of the checkout. It was superseded by the blob-ID method, which compares exact content.
 
 **Reconciling 491/491 with the database-name guard (GAP-W0-004).** There were two separate runs of the same 491 tests:
 
 | Run | Database | Passed | Skipped | Failed | Valid regression? | Artifact |
 |---|---|---|---|---|---|---|
-| 1 | `retail_w0_test` | 283 | 199 | 9 | **No.** Environment mismatch: C4 integration tests only run against a database named `boutiquepos_c1` (safety guard). 199 `[PostgreSqlC1Fact]` tests skip; 9 in `C4_P0C_RefundRecoveryTests` assert the name in `GetConfig()` and fail before executing any product logic | `w0_backend.trx` *(pending upload)* |
-| 2 | `boutiquepos_c1` (fresh, 43/43 migrations) | **491** | **0** | **0** | **Yes.** All tests executed; this is the regression result | `w0_backend_c1.trx` *(pending upload)* |
+| 1 | `retail_w0_test` | 283 | 199 | 9 | **No.** Environment mismatch: C4 integration tests only run against a database named `boutiquepos_c1` (safety guard). 199 `[PostgreSqlC1Fact]` tests skip; 9 in `C4_P0C_RefundRecoveryTests` assert the name in `GetConfig()` and fail before executing any product logic | `capture/w0_backend.trx` (SHA-256 `9d675198…1c5b62`; TRX: total 491, executed 292, passed 283, failed 9, notExecuted 199; outcome Failed) |
+| 2 | `boutiquepos_c1` (fresh, 43/43 migrations) | **491** | **0** | **0** | **Yes.** All tests executed; this is the regression result | `capture/w0_backend_c1.trx` (SHA-256 `4fddb92f…084c62c`; TRX: total 491, **executed 491, passed 491, failed 0**; outcome **Completed**; 19:31:24–19:32:33 IST, host DESKTOP-5IQ4TP5) |
 
 Run 1 does not affect the validity of run 2. Every test that skipped or failed in run 1 executed and passed in run 2.
 
@@ -42,11 +42,13 @@ Run 1 does not affect the validity of run 2. Every test that skipped or failed i
 |---|---|
 | Build | `Build: 5 succeeded, 0 failed` (Debug, net10.0), log in `W0_EVIDENCE.md` §10 |
 | Migrations | `dotnet ef database update` → `Done.`, last `20261204120000_C4_A03_RefundReservationAllocationKind`; `__EFMigrationsHistory` = 43 on both fresh DBs |
-| Backend tests | Run 2 summary `Passed! - Failed: 0, Passed: 491, Skipped: 0, Total: 491`, 1 m 6 s. `dotnet test` returns exit code 0 only when no test fails; TRX `ResultSummary outcome` provides the machine-readable result *(pending upload)* |
+| Backend tests | Run 2 summary `Passed! - Failed: 0, Passed: 491, Skipped: 0, Total: 491`, 1 m 6 s. TRX `ResultSummary outcome="Completed"` with 491/491 passed. `dotnet test` returns exit code 0 only in this state (run 1: outcome Failed, non-zero exit). Exit codes were not separately echoed; the TRX outcome is the machine-readable record |
 | Frontend tests | `npx vitest run`: `Test Files 17 passed (17)`, `Tests 128 passed (128)` (engineer machine). Also reproduced in a separate Linux workspace (exit 0) |
 | Production build | `vite build` exit 0 (Linux workspace; 796 kB chunk warning, inherited) |
 | Application startup | API `http://localhost:5210` (profile `http`, Development), frontend `http://localhost:5173`. Startup is evidenced by a successful authenticated login and API-backed dashboard, product import, search and cart (screenshots `eng-*.png`). The console "Now listening" line was not retained |
-| Toolchain | Visual Studio; .NET 10 (`net10.0`, EF Core 10.0.14); Node/npm, OS and exact versions in `capture/toolchain.txt` *(pending upload)* |
+| Toolchain (`capture/toolchain.txt`) | Windows 10 Home 10.0.19045 x64; Visual Studio; **.NET SDK 10.0.401** (also 8.0.131 installed); dotnet-ef 10.0.14 (C4 tool manifest); **Node v24.21.0**, **npm 11.19.0**; git 2.56.0.windows.2; **PostgreSQL 18.6** |
+
+**Environment variances vs the C4 handover** (.NET SDK 10.0.403, Node 24.18.1, npm 11.16.0, PostgreSQL 16.15): SDK 10.0.401, Node 24.21.0, npm 11.19.0, PostgreSQL 18.6. All recorded; none changed the inherited results.
 
 **PostgreSQL 18 environment variance.** The inherited baseline is PostgreSQL 16.15 (C4 run log). W0 executed on PostgreSQL 18. This is recorded as an environment variance. Success on 18 is **not** a qualification of every supported deployment environment; the target hosting version is subject to DEC-10.
 
@@ -97,7 +99,7 @@ Planned runtime completion (synthetic data, unmodified C4, about 10 minutes): op
 | Check | Evidence |
 |---|---|
 | W0-01 | §1, `W0_CHANGED_PATHS.txt`, `W0_EVIDENCE.md` §3 (archive hash, marker, tree recomputation) |
-| W0-02 | §3, `W0_EVIDENCE.md` §10, TRX + toolchain *(pending upload)* |
+| W0-02 | §3, `W0_EVIDENCE.md` §10, `capture/` (TRX ×2, toolchain, tested_vs_pushed, trx_sha256) |
 | W0-03 | `W0_INHERITED_GAP_QUALIFICATION.csv`, `W0_INPUT_REGISTER.csv`, `../gap-analysis/GAP_REGISTER.csv` |
 | W0-04 | `W0_EVIDENCE.md` §11, `evidence/eng-dashboard-*.png`, `evidence/eng-pos-desktop.png` |
 | W0-05 | `W0_05_COVERAGE.md`, `evidence/eng-scan-*.png`, `evidence/eng-products-after-import.png` |
@@ -112,4 +114,4 @@ DEC-01, 03, 06, 09 and 10 retained with owner, classification, dependent gate an
 
 ## 11. Status
 
-Repository setup: complete. Technical qualification: complete as reported. Independent verification: **PENDING** (reviewer access). Outstanding before closure: reviewer access; instructions URL/SHA, discussion URL, PO and reviewer names; TRX/toolchain/tested-vs-pushed upload; print, unknown-barcode and reconciliation runtime check; Product Owner disposition of missing inputs. W0 acceptance: **PENDING**. Commercial release: **NOT GRANTED**.
+Repository setup: complete. Technical qualification: complete as reported. Independent verification: **PENDING** (reviewer access). Outstanding before closure: reviewer access; instructions URL/SHA, discussion URL, PO and reviewer names; print, unknown-barcode and reconciliation runtime check; Product Owner disposition of missing inputs. W0 acceptance: **PENDING**. Commercial release: **NOT GRANTED**.

@@ -1,0 +1,9 @@
+﻿pushed_commit=dc3319edeae8ee606082e0044d0a70c80eecc1a0
+pushed_tree=e35929b327ae100fbc6b5d6e97a0222569cf2d06
+git core.autocrlf=true
+tracked_files=1006
+method=git hash-object --no-filters (raw bytes) vs git ls-tree blob id
+
+DIFFERENT          backend/BoutiquePOS.API/appsettings.json
+
+differences=1

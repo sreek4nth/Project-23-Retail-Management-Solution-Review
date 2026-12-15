@@ -1,6 +1,6 @@
 # GAP-W0-003: dependency advisory assessment (no upgrades performed)
 
-Scope: frontend `package-lock.json` (SHA-256 `7853ba59…f040b3fa`), as shipped in tested commit `dc3319ed…`. Source: `npm audit` (14 Dec 2026). Backend NuGet listing: `nuget_vulnerable.txt` from the engineer capture (pending). This is an assessment only. **No dependency was changed** (`npm audit fix` not run).
+Scope: frontend `package-lock.json` (SHA-256 `7853ba59…f040b3fa`), as shipped in tested commit `dc3319ed…`. Source: `npm audit` (14 Dec 2026). Backend: `dotnet list package --vulnerable --include-transitive` (engineer machine, 14 Dec 2026, source api.nuget.org) reports **no vulnerable packages** in all 5 projects (`capture/nuget_vulnerable.txt`). This is an assessment only. **No dependency was changed** (`npm audit fix` not run).
 
 Runtime dependencies (`dependencies` in package.json): `axios ^1.7.0` (resolved 1.17.0, with `follow-redirects` 1.16.0), `react-router-dom ^7.0.0` (resolved 7.17.0, with `react-router` 7.17.0), `react`, `react-dom`. Everything else flagged is development or build tooling and is **not shipped** in the production bundle.
 
