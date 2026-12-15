@@ -61,7 +61,7 @@ Disposition: technical objective **substantially achieved as reported**; results
 | Pre-merge requirement | Record |
 |---|---|
 | Complete tested commit SHA | `9fd6c360adec107f3a9e03fee753f31118d428d7` (table at top) |
-| PR corresponds to the successful CI run | PR head must be `9fd6c36`. The PR's own `pull_request` CI run is recorded here when available: _pending_ |
+| PR corresponds to the successful CI run | PR #1 (`w1/slice-1-cloud-readiness` → `main`, 2 commits, 14 files, +817/−56), head `9fd6c36`. All 8 checks green: the 4 `push` jobs (run #2 above) and the 4 `pull_request` jobs on the merge result. No conflicts with base. **Not merged.** |
 | Exact implementation diff and approved scope | `dc3319e..9fd6c36`: 14 files in `b51c71c` + `ci.yml` in `9fd6c36`; mapping in §2. No change outside A1–A4/B1–B4. |
 | Repomix coverage manifest | CI artifact `repomix-9fd6c36…`: `included-paths.txt` (915), `tracked-paths.txt` (1015), `excluded-paths.txt`, `sha256.txt` |
 | Trusted-proxy configuration evidence | Configuration path only (`Program.cs`, `ForwardedHeaders:KnownProxies`). Default **off**; enabled only for listed IPs; `ForwardLimit=1`. **No automated behaviour test exists**; behaviour behind a real proxy is verified in B5. Not further implemented without approval. |
