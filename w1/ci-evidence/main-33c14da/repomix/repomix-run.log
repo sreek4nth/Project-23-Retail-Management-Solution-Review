@@ -1,0 +1,53 @@
+[2m
+📦 Repomix v1.19.0
+[22m
+[2mNo custom config found at repomix.config.ts, repomix.config.mts, repomix.config.cts, repomix.config.js, repomix.config.mjs, repomix.config.cjs, repomix.config.json5, repomix.config.jsonc, repomix.config.json or global config at /home/runner/.config/repomix/repomix.config.ts, /home/runner/.config/repomix/repomix.config.mts, /home/runner/.config/repomix/repomix.config.cts, /home/runner/.config/repomix/repomix.config.js, /home/runner/.config/repomix/repomix.config.mjs, /home/runner/.config/repomix/repomix.config.cjs, /home/runner/.config/repomix/repomix.config.json5, /home/runner/.config/repomix/repomix.config.jsonc, /home/runner/.config/repomix/repomix.config.json.
+You can add a config file for additional settings. Please check https://github.com/yamadashy/repomix for more information.[22m
+[K[?25l⠋ Initializing...
+[K[1A[K[?25l⠙ Searching for files...
+[K[1A[K[?25l⠹ Searching for files...
+[K[1A[K[?25l⠸ Searching for files...
+[K[1A[K[?25l⠼ Collect file... (50/1041) [2mbackend/BoutiquePOS.API/Controllers/Tenantscontroller.cs[22m
+[K[1A[K[?25l⠴ Collect file... (350/1041) [2mbackend/BoutiquePOS.Application/Features/SupplierBills/GetSupplierBills_Query.cs[22m
+[K[1A[K[?25l⠦ Collect file... (595/1041) [2mbackend/BoutiquePOS.Infrastructure/Migrations/20261123130512_C4_P0C_RefundSettlementAttemptTracking.Designer.cs[22m
+[K[1A[K[?25l⠧ Collect file... (696/1041) [2mbackend/BoutiquePOS.Tests/C4_P0_5_PriceOverride_Tests.cs[22m
+[K[1A[K[?25l⠇ Collect file... (951/1041) [2mfrontend/boutiquepos-web/src/services/billing/salesService.test.ts[22m
+[K[1A[K[?25l⠏ Processing file... (1040/1040) [2mDockerfile[22m
+[K[1A[K[?25l⠋ Processing file... (1040/1040) [2mDockerfile[22m
+[K[1A[K[?25l⠙ Processing file... (1040/1040) [2mDockerfile[22m
+[K[1A[K[?25l⠹ Running security check... (100/1040) [2mbackend/BoutiquePOS.Application/Features/Brands/GetById/Brand_GetById_Handler.cs[22m
+[K[1A[K[?25l⠸ Running security check... (500/1040) [2mbackend/BoutiquePOS.Domain/Interfaces/IRefundReservationAttemptTracker.cs[22m
+[K[1A[K[?25l⠼ Running security check... (650/1040) [2mbackend/BoutiquePOS.Infrastructure/Migrations/20261216091623_W1_ShopGrants.cs[22m
+[K[1A[K[?25l⠴ Running security check... (900/1040) [2mfrontend/boutiquepos-web/src/pages/inventory/StockEntryPage.test.tsx[22m
+[K[1A[K[?25l⠦ Writing output file...
+[K[1A[K[?25l⠧ Calculating metrics... (400/1040) [2mbackend/BoutiquePOS.Domain/Entities/Catalogs/ProductVariantUnit.cs[22m
+[K[1A[K[?25l⠇ Calculating metrics... (550/1040) [2mbackend/BoutiquePOS.Tests/C4_P0C_RefundRecoveryTests.cs[22m
+[K[1A[K[?25l⠏ Calculating metrics... (700/1040) [2mfrontend/boutiquepos-web/src/components/billing/ProductSearchPanel.tsx[22m
+[K[1A[K[?25l⠋ Calculating metrics... (990/1040) [2mDockerfile[22m
+[K[1A[K[?25l✔ Packing completed successfully!
+[?25h
+📈 Top 5 Files by Token Count:
+[2m──────────────────────────────[22m
+1.  backend/BoutiquePOS.Infrastructure/Migrations/BoutiqueDbContextModelSnapshot.cs [2m(33,188 tokens, 200,182 chars, 1.6%)[22m
+2.  backend/BoutiquePOS.Infrastructure/Migrations/20261218165013_W1_SupportAccess.Designer.cs [2m(32,943 tokens, 195,150 chars, 1.6%)[22m
+3.  backend/BoutiquePOS.Infrastructure/Migrations/20261218113630_W1_SaleLineRate.Designer.cs [2m(32,535 tokens, 192,722 chars, 1.6%)[22m
+4.  backend/BoutiquePOS.Infrastructure/Migrations/20261218091110_W1_Rates.Designer.cs [2m(32,485 tokens, 192,432 chars, 1.6%)[22m
+5.  backend/BoutiquePOS.Infrastructure/Migrations/20261218082056_W1_LineUnits.Designer.cs [2m(31,807 tokens, 188,431 chars, 1.5%)[22m
+
+🔎 Security Check:
+[2m──────────────────[22m
+[32m✔[39m No suspicious files detected.
+
+
+📊 Pack Summary:
+[2m────────────────[22m
+  Total Files: 1,040 files
+ Total Tokens: 2,075,374 tokens
+  Total Chars: 10,814,746 chars
+       Output: ci-evidence/repomix/code-repomix-33c14da7868a37cf845c2004c198edbebb6e80a6.xml
+     Security: ✔ No suspicious files detected
+
+[32m🎉 All Done![39m
+Your repository has been successfully packed.
+
+💡 Repomix is now available in your browser! Try it at [4mhttps://repomix.com[24m

@@ -1,0 +1,2400 @@
+warn: Microsoft.EntityFrameworkCore.Model.Validation[10622]
+      Entity 'Supplier' has a global query filter defined and is the required end of a relationship with the entity 'SupplierContact'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+Failed executing DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260613171728_InitialCreate'.
+Applying migration '20260613171728_InitialCreate'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260614120302_Phase1_ProductMaster'.
+Applying migration '20260614120302_Phase1_ProductMaster'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260618024301_Phase2_Inventory'.
+Applying migration '20260618024301_Phase2_Inventory'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260620033637_Phase3_AddGstRateToProduct'.
+Applying migration '20260620033637_Phase3_AddGstRateToProduct'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260620150630_Phase3_AddInvoiceSequence'.
+Applying migration '20260620150630_Phase3_AddInvoiceSequence'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260620211126_Phase3_Sales'.
+Applying migration '20260620211126_Phase3_Sales'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260621132944_Phase4_CustomerManagement'.
+Applying migration '20260621132944_Phase4_CustomerManagement'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260623162115_Phase5_Returns'.
+Applying migration '20260623162115_Phase5_Returns'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260627205437_Phase7_GstAndAudit'.
+Applying migration '20260627205437_Phase7_GstAndAudit'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "AuditLogs" (
+          "Id" uuid NOT NULL,
+          "TenantId" uuid NOT NULL,
+          "UserId" uuid NOT NULL,
+          "UserRole" text NOT NULL,
+          "Action" integer NOT NULL,
+          "EntityType" text NOT NULL,
+          "EntityId" uuid,
+          "Description" text NOT NULL,
+          "OccurredAt" timestamp with time zone NOT NULL,
+          "IpAddress" text,
+          CONSTRAINT "PK_AuditLogs" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "GstConfigurations" (
+          "Id" uuid NOT NULL,
+          "GstRegistrationNumber" text NOT NULL,
+          "LegalBusinessName" text NOT NULL,
+          "IsInterStateEnabled" boolean NOT NULL,
+          "DefaultGstType" integer NOT NULL,
+          "IsActive" boolean NOT NULL,
+          "CreatedByUserId" uuid NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_GstConfigurations" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "HsnCodes" (
+          "Id" uuid NOT NULL,
+          "Code" text NOT NULL,
+          "Description" text NOT NULL,
+          "GstRatePercent" numeric NOT NULL,
+          "IsActive" boolean NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_HsnCodes" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "InvoicePrintLogs" (
+          "Id" uuid NOT NULL,
+          "InvoiceId" uuid NOT NULL,
+          "PrintedByUserId" uuid NOT NULL,
+          "PrintedAt" timestamp with time zone NOT NULL,
+          "PrintType" text NOT NULL,
+          "ReceiptFormat" text NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_InvoicePrintLogs" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "ProductTaxMappings" (
+          "Id" uuid NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "HsnCodeId" uuid NOT NULL,
+          "EffectiveFrom" timestamp with time zone NOT NULL,
+          "CreatedByUserId" uuid NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_ProductTaxMappings" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_ProductTaxMappings_HsnCodes_HsnCodeId" FOREIGN KEY ("HsnCodeId") REFERENCES "HsnCodes" ("Id") ON DELETE CASCADE,
+          CONSTRAINT "FK_ProductTaxMappings_ProductVariants_ProductVariantId" FOREIGN KEY ("ProductVariantId") REFERENCES "ProductVariants" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_ProductTaxMappings_HsnCodeId" ON "ProductTaxMappings" ("HsnCodeId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_ProductTaxMappings_ProductVariantId" ON "ProductTaxMappings" ("ProductVariantId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20260627205437_Phase7_GstAndAudit', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260630203224_Phase8_SupplierManagement'.
+Applying migration '20260630203224_Phase8_SupplierManagement'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE stock_entries ADD "SupplierId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Suppliers" (
+          "Id" uuid NOT NULL,
+          "SupplierCode" character varying(50) NOT NULL,
+          "Name" character varying(200) NOT NULL,
+          "IsActive" boolean NOT NULL DEFAULT TRUE,
+          "IsPreferred" boolean NOT NULL DEFAULT FALSE,
+          "SupplierType" integer NOT NULL DEFAULT 0,
+          "Remarks" character varying(1000),
+          "CreatedByUserId" uuid NOT NULL,
+          "UpdatedByUserId" uuid,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_Suppliers" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "SupplierContacts" (
+          "Id" uuid NOT NULL,
+          "SupplierId" uuid NOT NULL,
+          "ContactPersonName" character varying(200),
+          "Phone" character varying(20),
+          "Email" character varying(200),
+          "Gstin" character varying(15),
+          "AddressLine1" character varying(300),
+          "City" character varying(100),
+          "State" character varying(100),
+          "Pincode" character varying(10),
+          "PaymentTerms" integer,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          CONSTRAINT "PK_SupplierContacts" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_SupplierContacts_Suppliers_SupplierId" FOREIGN KEY ("SupplierId") REFERENCES "Suppliers" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_stock_entries_SupplierId" ON stock_entries ("SupplierId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_SupplierContacts_SupplierId" ON "SupplierContacts" ("SupplierId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_Suppliers_TenantId_SupplierCode" ON "Suppliers" ("TenantId", "SupplierCode");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE stock_entries ADD CONSTRAINT "FK_stock_entries_Suppliers_SupplierId" FOREIGN KEY ("SupplierId") REFERENCES "Suppliers" ("Id") ON DELETE SET NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20260630203224_Phase8_SupplierManagement', '10.0.14');
+Applying migration '20260703043956_Phase9_PurchaseOrders'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260703043956_Phase9_PurchaseOrders'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE purchase_orders (
+          "Id" uuid NOT NULL,
+          "PoNumber" character varying(50) NOT NULL,
+          "SupplierId" uuid NOT NULL,
+          "Status" character varying(20) NOT NULL,
+          "OrderDate" date NOT NULL,
+          "ExpectedDeliveryDate" date,
+          "Remarks" character varying(1000),
+          "TotalExpectedCost" numeric(18,2) NOT NULL,
+          "CreatedByUserId" uuid NOT NULL,
+          "SubmittedByUserId" uuid,
+          "SubmittedAt" timestamp with time zone,
+          "ApprovedByUserId" uuid,
+          "ApprovedAt" timestamp with time zone,
+          "CancelledByUserId" uuid,
+          "CancelledAt" timestamp with time zone,
+          "CancellationReason" character varying(500),
+          "ClosedAt" timestamp with time zone,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_purchase_orders" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_purchase_orders_Suppliers_SupplierId" FOREIGN KEY ("SupplierId") REFERENCES "Suppliers" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE goods_receipts (
+          "Id" uuid NOT NULL,
+          "PurchaseOrderId" uuid NOT NULL,
+          "ReceiptNumber" character varying(50) NOT NULL,
+          "ReceivedDate" date NOT NULL,
+          "ReceivedByUserId" uuid NOT NULL,
+          "Remarks" character varying(500),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_goods_receipts" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_goods_receipts_purchase_orders_PurchaseOrderId" FOREIGN KEY ("PurchaseOrderId") REFERENCES purchase_orders ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE purchase_order_line_items (
+          "Id" uuid NOT NULL,
+          "PurchaseOrderId" uuid NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "OrderedQuantity" integer NOT NULL,
+          "ExpectedCostPrice" numeric(18,2) NOT NULL,
+          "ExpectedDeliveryDate" date,
+          "LineTotal" numeric(18,2) NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_purchase_order_line_items" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_purchase_order_line_items_ProductVariants_ProductVariantId" FOREIGN KEY ("ProductVariantId") REFERENCES "ProductVariants" ("Id") ON DELETE RESTRICT,
+          CONSTRAINT "FK_purchase_order_line_items_purchase_orders_PurchaseOrderId" FOREIGN KEY ("PurchaseOrderId") REFERENCES purchase_orders ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE goods_receipt_line_items (
+          "Id" uuid NOT NULL,
+          "GoodsReceiptId" uuid NOT NULL,
+          "PurchaseOrderLineItemId" uuid NOT NULL,
+          "ReceivedQuantity" integer NOT NULL,
+          "ActualCostPrice" numeric(18,2) NOT NULL,
+          "QualityRemarks" character varying(500),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_goods_receipt_line_items" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_goods_receipt_line_items_goods_receipts_GoodsReceiptId" FOREIGN KEY ("GoodsReceiptId") REFERENCES goods_receipts ("Id") ON DELETE CASCADE,
+          CONSTRAINT "FK_goods_receipt_line_items_purchase_order_line_items_Purchase~" FOREIGN KEY ("PurchaseOrderLineItemId") REFERENCES purchase_order_line_items ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_goods_receipt_line_items_GoodsReceiptId" ON goods_receipt_line_items ("GoodsReceiptId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_goods_receipt_line_items_PurchaseOrderLineItemId" ON goods_receipt_line_items ("PurchaseOrderLineItemId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_goods_receipt_line_items_TenantId_GoodsReceiptId" ON goods_receipt_line_items ("TenantId", "GoodsReceiptId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_goods_receipt_line_items_TenantId_PurchaseOrderLineItemId" ON goods_receipt_line_items ("TenantId", "PurchaseOrderLineItemId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_goods_receipts_PurchaseOrderId" ON goods_receipts ("PurchaseOrderId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_goods_receipts_TenantId_PurchaseOrderId" ON goods_receipts ("TenantId", "PurchaseOrderId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_goods_receipts_TenantId_ReceiptNumber" ON goods_receipts ("TenantId", "ReceiptNumber");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_order_line_items_ProductVariantId" ON purchase_order_line_items ("ProductVariantId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_order_line_items_PurchaseOrderId" ON purchase_order_line_items ("PurchaseOrderId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_order_line_items_TenantId_ProductVariantId" ON purchase_order_line_items ("TenantId", "ProductVariantId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_order_line_items_TenantId_PurchaseOrderId" ON purchase_order_line_items ("TenantId", "PurchaseOrderId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_orders_SupplierId" ON purchase_orders ("SupplierId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_purchase_orders_TenantId_PoNumber" ON purchase_orders ("TenantId", "PoNumber");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_orders_TenantId_Status" ON purchase_orders ("TenantId", "Status");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_orders_TenantId_SupplierId" ON purchase_orders ("TenantId", "SupplierId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20260703043956_Phase9_PurchaseOrders', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260704200124_Phase10_CommerceIntegrations'.
+Applying migration '20260704200124_Phase10_CommerceIntegrations'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE integration_providers (
+          "Id" uuid NOT NULL,
+          "ProviderType" character varying(30) NOT NULL,
+          "DisplayName" character varying(200) NOT NULL,
+          "IsEnabled" boolean NOT NULL,
+          "LastTestedAt" timestamp with time zone,
+          "LastTestSucceeded" boolean,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_integration_providers" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE notification_queue (
+          "Id" uuid NOT NULL,
+          "Channel" character varying(20) NOT NULL,
+          "TriggerType" character varying(30) NOT NULL,
+          "RecipientPhone" character varying(20) NOT NULL,
+          "TemplatePayload" jsonb NOT NULL,
+          "Status" character varying(20) NOT NULL,
+          "AttemptCount" integer NOT NULL,
+          "LastAttemptAt" timestamp with time zone,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_notification_queue" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE external_orders (
+          "Id" uuid NOT NULL,
+          "IntegrationProviderId" uuid NOT NULL,
+          "ExternalOrderId" character varying(100) NOT NULL,
+          "ExternalOrderNumber" character varying(100) NOT NULL,
+          "OrderedAt" timestamp with time zone NOT NULL,
+          "CustomerName" character varying(200),
+          "CustomerPhone" character varying(20),
+          "TotalAmount" numeric(18,2) NOT NULL,
+          "Currency" character varying(10) NOT NULL,
+          "ImportStatus" character varying(20) NOT NULL,
+          "PaymentReference" character varying(200),
+          "RawPayloadSnapshot" jsonb NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_external_orders" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_external_orders_integration_providers_IntegrationProviderId" FOREIGN KEY ("IntegrationProviderId") REFERENCES integration_providers ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE external_product_mappings (
+          "Id" uuid NOT NULL,
+          "IntegrationProviderId" uuid NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "ExternalProductId" character varying(100) NOT NULL,
+          "ExternalVariantId" character varying(100) NOT NULL,
+          "ExternalSku" character varying(100) NOT NULL,
+          "LastSyncedAt" timestamp with time zone,
+          "SyncStatus" character varying(20) NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_external_product_mappings" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_external_product_mappings_integration_providers_Integration~" FOREIGN KEY ("IntegrationProviderId") REFERENCES integration_providers ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE integration_credentials (
+          "Id" uuid NOT NULL,
+          "IntegrationProviderId" uuid NOT NULL,
+          "CredentialKey" character varying(100) NOT NULL,
+          "EncryptedValue" text NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_integration_credentials" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_integration_credentials_integration_providers_IntegrationPr~" FOREIGN KEY ("IntegrationProviderId") REFERENCES integration_providers ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE integration_mappings (
+          "Id" uuid NOT NULL,
+          "IntegrationProviderId" uuid NOT NULL,
+          "MappingType" character varying(30) NOT NULL,
+          "LocalKey" character varying(200) NOT NULL,
+          "RemoteKey" character varying(200) NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_integration_mappings" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_integration_mappings_integration_providers_IntegrationProvi~" FOREIGN KEY ("IntegrationProviderId") REFERENCES integration_providers ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE integration_sync_logs (
+          "Id" uuid NOT NULL,
+          "IntegrationProviderId" uuid NOT NULL,
+          "SyncType" character varying(30) NOT NULL,
+          "Status" character varying(20) NOT NULL,
+          "StartedAt" timestamp with time zone NOT NULL,
+          "CompletedAt" timestamp with time zone,
+          "ItemsProcessed" integer NOT NULL,
+          "ItemsFailed" integer NOT NULL,
+          "Summary" character varying(2000),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_integration_sync_logs" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_integration_sync_logs_integration_providers_IntegrationProv~" FOREIGN KEY ("IntegrationProviderId") REFERENCES integration_providers ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE external_order_items (
+          "Id" uuid NOT NULL,
+          "ExternalOrderId" uuid NOT NULL,
+          "ExternalProductId" character varying(100) NOT NULL,
+          "ExternalVariantId" character varying(100) NOT NULL,
+          "ProductVariantId" uuid,
+          "Quantity" integer NOT NULL,
+          "UnitPrice" numeric(18,2) NOT NULL,
+          "LineTotal" numeric(18,2) NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_external_order_items" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_external_order_items_external_orders_ExternalOrderId" FOREIGN KEY ("ExternalOrderId") REFERENCES external_orders ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE integration_error_logs (
+          "Id" uuid NOT NULL,
+          "IntegrationSyncLogId" uuid,
+          "IntegrationProviderId" uuid NOT NULL,
+          "ErrorCode" character varying(100) NOT NULL,
+          "ErrorMessage" character varying(2000) NOT NULL,
+          "EntityReference" character varying(200),
+          "IsRetryable" boolean NOT NULL,
+          "RetryCount" integer NOT NULL,
+          "ResolvedAt" timestamp with time zone,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_integration_error_logs" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_integration_error_logs_integration_providers_IntegrationPro~" FOREIGN KEY ("IntegrationProviderId") REFERENCES integration_providers ("Id") ON DELETE CASCADE,
+          CONSTRAINT "FK_integration_error_logs_integration_sync_logs_IntegrationSyn~" FOREIGN KEY ("IntegrationSyncLogId") REFERENCES integration_sync_logs ("Id") ON DELETE SET NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_external_order_items_ExternalOrderId" ON external_order_items ("ExternalOrderId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_external_orders_IntegrationProviderId_ExternalOrderId" ON external_orders ("IntegrationProviderId", "ExternalOrderId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_external_product_mappings_IntegrationProviderId_ExternalVar~" ON external_product_mappings ("IntegrationProviderId", "ExternalVariantId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_external_product_mappings_IntegrationProviderId_ProductVari~" ON external_product_mappings ("IntegrationProviderId", "ProductVariantId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_integration_credentials_IntegrationProviderId_CredentialKey" ON integration_credentials ("IntegrationProviderId", "CredentialKey");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_integration_error_logs_IntegrationProviderId" ON integration_error_logs ("IntegrationProviderId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_integration_error_logs_IntegrationSyncLogId" ON integration_error_logs ("IntegrationSyncLogId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_integration_error_logs_TenantId_IsRetryable_ResolvedAt" ON integration_error_logs ("TenantId", "IsRetryable", "ResolvedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_integration_mappings_IntegrationProviderId_MappingType_Loca~" ON integration_mappings ("IntegrationProviderId", "MappingType", "LocalKey");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_integration_providers_TenantId_ProviderType" ON integration_providers ("TenantId", "ProviderType");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_integration_sync_logs_IntegrationProviderId" ON integration_sync_logs ("IntegrationProviderId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_integration_sync_logs_TenantId_IntegrationProviderId_SyncTy~" ON integration_sync_logs ("TenantId", "IntegrationProviderId", "SyncType", "StartedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_notification_queue_TenantId_Status" ON notification_queue ("TenantId", "Status");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20260704200124_Phase10_CommerceIntegrations', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261026095523_C1_PostedOperations'.
+Applying migration '20261026095523_C1_PostedOperations'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE posted_operations (
+          "Id" uuid NOT NULL,
+          "OperationKey" character varying(64) NOT NULL,
+          "OperationType" character varying(50) NOT NULL,
+          "RequestFingerprint" character varying(64) NOT NULL,
+          "ResponseJson" text NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_posted_operations" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_posted_operations_TenantId_OperationKey" ON posted_operations ("TenantId", "OperationKey");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261026095523_C1_PostedOperations', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261026103814_C1_SaleSnapshots'.
+Applying migration '20261026103814_C1_SaleSnapshots'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "ColorSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "HsnCodeSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "ProductCodeSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "ProductNameSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "SizeSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "SkuSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoices ADD "CustomerAddressSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoices ADD "CustomerMobileSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoices ADD "CustomerNameSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoices ADD "SnapshotCapturedAt" timestamp with time zone;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261026103814_C1_SaleSnapshots', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261030104553_C1_DecimalQuantitiesAndTaxInclusive'.
+Applying migration '20261030104553_C1_DecimalQuantitiesAndTaxInclusive'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sales_inventory_movements ALTER COLUMN "QuantityDeducted" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturnItems" ALTER COLUMN "ReturnQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ALTER COLUMN "Quantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "TaxInclusiveSnapshot" boolean NOT NULL DEFAULT FALSE;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "ReturnLedger" ALTER COLUMN "ReturnQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE purchase_order_line_items ALTER COLUMN "OrderedQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "Products" ADD "IsTaxInclusive" boolean NOT NULL DEFAULT FALSE;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ALTER COLUMN "QuantityOnHand" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_ledger ALTER COLUMN "QuantityChange" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_ledger ALTER COLUMN "QuantityBefore" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_ledger ALTER COLUMN "QuantityAfter" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE goods_receipt_line_items ALTER COLUMN "ReceivedQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE external_order_items ALTER COLUMN "Quantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261030104553_C1_DecimalQuantitiesAndTaxInclusive', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261031094110_C1_FinancialYearInvoiceNumbering'.
+Applying migration '20261031094110_C1_FinancialYearInvoiceNumbering'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoice_sequences RENAME TO invoice_series;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER INDEX "IX_invoice_sequences_TenantId" RENAME TO "IX_invoice_series_TenantId_StoreId_FinancialYear_SeriesCode";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoice_series ADD "StoreId" uuid NOT NULL DEFAULT '00000000-0000-0000-0000-000000000000';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoice_series ADD "DeviceId" character varying(50);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoice_series ADD "FinancialYear" character varying(10) NOT NULL DEFAULT '2025-26';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoice_series ADD "SeriesCode" character varying(20) NOT NULL DEFAULT 'INV';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DROP INDEX "IX_invoice_series_TenantId_StoreId_FinancialYear_SeriesCode";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_invoice_series_TenantId_StoreId_FinancialYear_SeriesCode" ON invoice_series ("TenantId", "StoreId", "FinancialYear", "SeriesCode");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261031094110_C1_FinancialYearInvoiceNumbering', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261031120928_C1_ForwardFix_QuantityPrecision'.
+Applying migration '20261031120928_C1_ForwardFix_QuantityPrecision'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sales_inventory_movements ALTER COLUMN "QuantityDeducted" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturnItems" ALTER COLUMN "ReturnQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ALTER COLUMN "Quantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "ReturnLedger" ALTER COLUMN "ReturnQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE purchase_order_line_items ALTER COLUMN "OrderedQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ALTER COLUMN "QuantityOnHand" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_ledger ALTER COLUMN "QuantityChange" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_ledger ALTER COLUMN "QuantityBefore" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_ledger ALTER COLUMN "QuantityAfter" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE goods_receipt_line_items ALTER COLUMN "ReceivedQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE external_order_items ALTER COLUMN "Quantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261031120928_C1_ForwardFix_QuantityPrecision', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261103062758_C2_SaleDrafts'.
+Applying migration '20261103062758_C2_SaleDrafts'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE sale_drafts (
+          "Id" uuid NOT NULL,
+          "CashierUserId" uuid NOT NULL,
+          "CustomerId" uuid,
+          "DraftPayloadJson" jsonb NOT NULL,
+          "LastModifiedAt" timestamp with time zone NOT NULL,
+          "ReferenceNote" text,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_sale_drafts" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261103062758_C2_SaleDrafts', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261103111831_C2_DraftRevisionAndPosted'.
+Applying migration '20261103111831_C2_DraftRevisionAndPosted'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_drafts ADD "PostedAt" timestamp with time zone;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_drafts ADD "Revision" integer NOT NULL DEFAULT 0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_drafts ADD "SaleId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261103111831_C2_DraftRevisionAndPosted', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261103114505_C2_UserLockout'.
+Applying migration '20261103114505_C2_UserLockout'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "Users" ADD "FailedLoginCount" integer NOT NULL DEFAULT 0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "Users" ADD "LockedUntil" timestamp with time zone;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261103114505_C2_UserLockout', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261105091243_C3_ProductVariantBarcodes'.
+Applying migration '20261105091243_C3_ProductVariantBarcodes'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE product_variant_barcodes (
+          "Id" uuid NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "Barcode" character varying(100) NOT NULL,
+          "Note" character varying(200),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_product_variant_barcodes" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_product_variant_barcodes_ProductVariants_ProductVariantId" FOREIGN KEY ("ProductVariantId") REFERENCES "ProductVariants" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_product_variant_barcodes_ProductVariantId" ON product_variant_barcodes ("ProductVariantId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_product_variant_barcodes_TenantId_Barcode" ON product_variant_barcodes ("TenantId", "Barcode");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261105091243_C3_ProductVariantBarcodes', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261106064339_C3_MrpOnProductVariant'.
+Applying migration '20261106064339_C3_MrpOnProductVariant'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "ProductVariants" ADD "Mrp" numeric;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261106064339_C3_MrpOnProductVariant', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261106101906_C3_TenderFieldsOnPaymentSplit'.
+Applying migration '20261106101906_C3_TenderFieldsOnPaymentSplit'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE payment_splits ADD "CashApplied" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE payment_splits ADD "CashReceived" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE payment_splits ADD "ChangeGiven" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE payment_splits ADD "IsManual" boolean NOT NULL DEFAULT TRUE;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE payment_splits ADD "Operator" character varying(100);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261106101906_C3_TenderFieldsOnPaymentSplit', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261106105716_C3_ManagerPinAndApprovalToken'.
+Applying migration '20261106105716_C3_ManagerPinAndApprovalToken'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "Users" ADD "PinHash" character varying(200);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "Users" ADD "PinSetAt" timestamp with time zone;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sales ADD "ManagerApprovalId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE manager_approval_tokens (
+          "Id" uuid NOT NULL,
+          "CashierUserId" uuid NOT NULL,
+          "ManagerUserId" uuid NOT NULL,
+          "IssuedAt" timestamp with time zone NOT NULL,
+          "ExpiresAt" timestamp with time zone NOT NULL,
+          "ConsumedAt" timestamp with time zone,
+          "SaleId" uuid,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_manager_approval_tokens" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_manager_approval_tokens_SaleId" ON manager_approval_tokens ("SaleId") WHERE "SaleId" IS NOT NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_manager_approval_tokens_TenantId_CashierUserId_ConsumedAt" ON manager_approval_tokens ("TenantId", "CashierUserId", "ConsumedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261106105716_C3_ManagerPinAndApprovalToken', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261109065404_C3_ManagerApprovalToken_PayloadHash'.
+Applying migration '20261109065404_C3_ManagerApprovalToken_PayloadHash'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE manager_approval_tokens ADD "ApprovedPayloadHash" character varying(64);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261109065404_C3_ManagerApprovalToken_PayloadHash', '10.0.14');
+Applying migration '20261110102005_Chore_WireAuditLogConfiguration'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261110102005_Chore_WireAuditLogConfiguration'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "AuditLogs" DROP CONSTRAINT "PK_AuditLogs";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "AuditLogs" RENAME TO audit_logs;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE audit_logs ALTER COLUMN "UserRole" TYPE character varying(30);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE audit_logs ALTER COLUMN "IpAddress" TYPE character varying(45);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE audit_logs ALTER COLUMN "EntityType" TYPE character varying(100);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE audit_logs ALTER COLUMN "Description" TYPE character varying(1000);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE audit_logs ADD CONSTRAINT "PK_audit_logs" PRIMARY KEY ("Id");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_audit_logs_TenantId_OccurredAt" ON audit_logs ("TenantId", "OccurredAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261110102005_Chore_WireAuditLogConfiguration', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261111045504_C4_CostingFoundation'.
+Applying migration '20261111045504_C4_CostingFoundation'.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturnItems" ADD "GstAmountSnapshot" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturnItems" ADD "GstRateSnapshot" numeric(5,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturnItems" ADD "TaxInclusiveSnapshot" boolean;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturnItems" ADD "TaxableAmountSnapshot" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturnItems" ADD "UnitCostSnapshot" numeric(18,4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "UnitCostSnapshot" numeric(18,4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ADD "AverageCost" numeric(18,4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ADD "TotalCostValue" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_ledger ADD "CostDelta" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_ledger ADD "UnitCost" numeric(18,4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE stock_cost_layers (
+          "Id" uuid NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "RemainingQuantity" numeric(18,3) NOT NULL,
+          "UnitCost" numeric(18,4) NOT NULL,
+          "ReceivedAt" timestamp with time zone NOT NULL,
+          "ReferenceType" character varying(50) NOT NULL,
+          "ReferenceId" uuid NOT NULL,
+          "IsEstimated" boolean NOT NULL,
+          "EstimatedReason" character varying(500),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_stock_cost_layers" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_stock_cost_layers_ProductVariants_ProductVariantId" FOREIGN KEY ("ProductVariantId") REFERENCES "ProductVariants" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_stock_cost_layers_ProductVariantId" ON stock_cost_layers ("ProductVariantId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_stock_cost_layers_TenantId_IsEstimated" ON stock_cost_layers ("TenantId", "IsEstimated");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_stock_cost_layers_TenantId_ProductVariantId_ReceivedAt" ON stock_cost_layers ("TenantId", "ProductVariantId", "ReceivedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261111045504_C4_CostingFoundation', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261111085014_C4_RefundReservationFoundation'.
+Applying migration '20261111085014_C4_RefundReservationFoundation'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "RefundReservations" (
+          "Id" uuid NOT NULL,
+          "SaleReturnItemId" uuid NOT NULL,
+          "ReservedQuantity" numeric(18,3) NOT NULL,
+          "ReservedAmount" numeric(18,2) NOT NULL,
+          "State" character varying(20) NOT NULL,
+          "ReservedAt" timestamp with time zone NOT NULL,
+          "ResolvedAt" timestamp with time zone,
+          "ResolvedByUserId" uuid,
+          "ResolutionReason" character varying(500),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_RefundReservations" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_RefundReservations_SaleReturnItems_SaleReturnItemId" FOREIGN KEY ("SaleReturnItemId") REFERENCES "SaleReturnItems" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_RefundReservations_SaleReturnItemId" ON "RefundReservations" ("SaleReturnItemId") WHERE "State" IN ('Pending', 'Unknown');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_RefundReservations_TenantId_ReservedAt" ON "RefundReservations" ("TenantId", "ReservedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_RefundReservations_TenantId_State" ON "RefundReservations" ("TenantId", "State");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261111085014_C4_RefundReservationFoundation', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261111092625_C4_RefundTransaction_ReservationLink'.
+Applying migration '20261111092625_C4_RefundTransaction_ReservationLink'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundTransactions" ADD "RefundReservationId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_RefundTransactions_RefundReservationId" ON "RefundTransactions" ("RefundReservationId") WHERE "RefundReservationId" IS NOT NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundTransactions" ADD CONSTRAINT "FK_RefundTransactions_RefundReservations_RefundReservationId" FOREIGN KEY ("RefundReservationId") REFERENCES "RefundReservations" ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261111092625_C4_RefundTransaction_ReservationLink', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261112064704_C4_SupplierBillFoundation'.
+Applying migration '20261112064704_C4_SupplierBillFoundation'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturnItems" ADD "Disposition" integer NOT NULL DEFAULT 0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ADD "DamagedCostValue" numeric;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ADD "DamagedQuantity" numeric NOT NULL DEFAULT 0.0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ADD "QuarantinedCostValue" numeric;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ADD "QuarantinedQuantity" numeric NOT NULL DEFAULT 0.0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ADD "WrittenOffCostValue" numeric;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE inventory_stocks ADD "WrittenOffQuantity" numeric NOT NULL DEFAULT 0.0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE purchase_returns (
+          "Id" uuid NOT NULL,
+          "SupplierId" uuid NOT NULL,
+          "GoodsReceiptId" uuid,
+          "SupplierBillId" uuid,
+          "ReturnNumber" character varying(50) NOT NULL,
+          "ReturnDate" date NOT NULL,
+          "State" character varying(50) NOT NULL,
+          "Reason" character varying(500) NOT NULL,
+          "TotalQuantity" numeric(18,3) NOT NULL,
+          "TotalCostValue" numeric(18,2) NOT NULL,
+          "PostedAt" timestamp with time zone,
+          "PostedByUserId" uuid,
+          "VoidedAt" timestamp with time zone,
+          "VoidedByUserId" uuid,
+          "VoidReason" character varying(500),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_purchase_returns" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_purchase_returns_Suppliers_SupplierId" FOREIGN KEY ("SupplierId") REFERENCES "Suppliers" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE supplier_bills (
+          "Id" uuid NOT NULL,
+          "SupplierId" uuid NOT NULL,
+          "PurchaseOrderId" uuid,
+          "BillNumber" character varying(100) NOT NULL,
+          "BillDate" date NOT NULL,
+          "ReceivedDate" timestamp with time zone NOT NULL,
+          "State" character varying(50) NOT NULL,
+          "SubTotal" numeric(18,2) NOT NULL,
+          "TaxTotal" numeric(18,2) NOT NULL,
+          "GrandTotal" numeric(18,2) NOT NULL,
+          "Remarks" character varying(1000),
+          "PostedAt" timestamp with time zone,
+          "PostedByUserId" uuid,
+          "VoidedAt" timestamp with time zone,
+          "VoidedByUserId" uuid,
+          "VoidReason" character varying(500),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_supplier_bills" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_supplier_bills_Suppliers_SupplierId" FOREIGN KEY ("SupplierId") REFERENCES "Suppliers" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE supplier_ledgers (
+          "Id" uuid NOT NULL,
+          "SupplierId" uuid NOT NULL,
+          "MovementType" character varying(50) NOT NULL,
+          "ReferenceId" uuid NOT NULL,
+          "AmountDelta" numeric(18,2) NOT NULL,
+          "BalanceAfter" numeric(18,2) NOT NULL,
+          "Reason" character varying(500) NOT NULL,
+          "CreatedByUserId" uuid NOT NULL,
+          "OccurredAt" timestamp with time zone NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_supplier_ledgers" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_supplier_ledgers_Suppliers_SupplierId" FOREIGN KEY ("SupplierId") REFERENCES "Suppliers" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE supplier_payments (
+          "Id" uuid NOT NULL,
+          "SupplierId" uuid NOT NULL,
+          "PaymentDate" date NOT NULL,
+          "Amount" numeric(18,2) NOT NULL,
+          "PaymentMode" character varying(50) NOT NULL,
+          "Reference" character varying(200),
+          "Remarks" character varying(1000),
+          "PostedAt" timestamp with time zone NOT NULL,
+          "PostedByUserId" uuid NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_supplier_payments" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_supplier_payments_Suppliers_SupplierId" FOREIGN KEY ("SupplierId") REFERENCES "Suppliers" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE purchase_return_line_items (
+          "Id" uuid NOT NULL,
+          "PurchaseReturnId" uuid NOT NULL,
+          "LineNumber" integer NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "GoodsReceiptLineItemId" uuid,
+          "ReturnedQuantity" numeric(18,3) NOT NULL,
+          "UnitCost" numeric(18,4) NOT NULL,
+          "CostValue" numeric(18,2) NOT NULL,
+          "IsEstimated" boolean NOT NULL,
+          "EstimatedReason" character varying(500),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_purchase_return_line_items" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_purchase_return_line_items_purchase_returns_PurchaseReturnId" FOREIGN KEY ("PurchaseReturnId") REFERENCES purchase_returns ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE supplier_bill_line_items (
+          "Id" uuid NOT NULL,
+          "SupplierBillId" uuid NOT NULL,
+          "LineNumber" integer NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "BilledQuantity" numeric(18,3) NOT NULL,
+          "BilledUnitCost" numeric(18,4) NOT NULL,
+          "LineSubTotal" numeric(18,2) NOT NULL,
+          "LineTaxRate" numeric(5,4) NOT NULL,
+          "LineTaxAmount" numeric(18,2) NOT NULL,
+          "LineTotal" numeric(18,2) NOT NULL,
+          "MatchedGoodsReceiptLineItemId" uuid,
+          "MatchState" character varying(50) NOT NULL,
+          "MatchedQuantity" numeric(18,3),
+          "MatchedUnitCost" numeric(18,4),
+          "VarianceQuantity" numeric(18,3),
+          "VarianceUnitCost" numeric(18,4),
+          "DiscrepancyApprovalTokenId" uuid,
+          "MatchResolvedAt" timestamp with time zone,
+          "MatchResolvedByUserId" uuid,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_supplier_bill_line_items" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_supplier_bill_line_items_goods_receipt_line_items_MatchedGo~" FOREIGN KEY ("MatchedGoodsReceiptLineItemId") REFERENCES goods_receipt_line_items ("Id") ON DELETE RESTRICT,
+          CONSTRAINT "FK_supplier_bill_line_items_supplier_bills_SupplierBillId" FOREIGN KEY ("SupplierBillId") REFERENCES supplier_bills ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_purchase_return_line_items_PurchaseReturnId_LineNumber" ON purchase_return_line_items ("PurchaseReturnId", "LineNumber");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_returns_SupplierId" ON purchase_returns ("SupplierId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_purchase_returns_TenantId_ReturnNumber" ON purchase_returns ("TenantId", "ReturnNumber");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_purchase_returns_TenantId_SupplierId_ReturnDate" ON purchase_returns ("TenantId", "SupplierId", "ReturnDate");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_supplier_bill_line_items_MatchedGoodsReceiptLineItemId" ON supplier_bill_line_items ("MatchedGoodsReceiptLineItemId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_supplier_bill_line_items_SupplierBillId_LineNumber" ON supplier_bill_line_items ("SupplierBillId", "LineNumber");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_supplier_bills_SupplierId" ON supplier_bills ("SupplierId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_supplier_bills_TenantId_SupplierId_BillNumber" ON supplier_bills ("TenantId", "SupplierId", "BillNumber") WHERE "State" <> 'Voided';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_supplier_ledgers_SupplierId" ON supplier_ledgers ("SupplierId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_supplier_ledgers_TenantId_SupplierId_OccurredAt" ON supplier_ledgers ("TenantId", "SupplierId", "OccurredAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_supplier_payments_SupplierId" ON supplier_payments ("SupplierId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_supplier_payments_TenantId_SupplierId_PaymentDate" ON supplier_payments ("TenantId", "SupplierId", "PaymentDate");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261112064704_C4_SupplierBillFoundation', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261112070322_C4_ApprovalTokenGeneralization'.
+Applying migration '20261112070322_C4_ApprovalTokenGeneralization'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE manager_approval_tokens RENAME TO approval_tokens;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DROP INDEX "IX_manager_approval_tokens_SaleId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER INDEX "IX_manager_approval_tokens_TenantId_CashierUserId_ConsumedAt" RENAME TO "IX_approval_tokens_TenantId_CashierUserId_ConsumedAt";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE approval_tokens ADD "Purpose" character varying(50);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE approval_tokens ADD "ReferenceEntityType" character varying(50);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE approval_tokens ADD "ReferenceEntityId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE approval_tokens SET "Purpose" = 'SaleDiscount' WHERE "Purpose" IS NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE approval_tokens SET "ReferenceEntityType" = 'Sale', "ReferenceEntityId" = "SaleId" WHERE "SaleId" IS NOT NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE approval_tokens SET "Purpose" = 'SaleDiscount' WHERE "Purpose" IS NULL;
+      ALTER TABLE approval_tokens ALTER COLUMN "Purpose" SET NOT NULL;
+      ALTER TABLE approval_tokens ALTER COLUMN "Purpose" SET DEFAULT 'SaleDiscount';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE approval_tokens DROP COLUMN "SaleId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_approval_tokens_ReferenceEntityType_ReferenceEntityId" ON approval_tokens ("ReferenceEntityType", "ReferenceEntityId") WHERE "ReferenceEntityId" IS NOT NULL AND "ConsumedAt" IS NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261112070322_C4_ApprovalTokenGeneralization', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261112131517_PhaseD_CustomerCreditStoreCreditCollections'.
+Applying migration '20261112131517_PhaseD_CustomerCreditStoreCreditCollections'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sales ADD "CreditApprovalId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE credit_limit_approvals (
+          "Id" uuid NOT NULL,
+          "CustomerId" uuid NOT NULL,
+          "RequestedAmount" numeric(18,2) NOT NULL,
+          "ApprovedAmount" numeric(18,2),
+          "State" integer NOT NULL,
+          "RequestedAt" timestamp with time zone NOT NULL,
+          "RequestedByUserId" uuid NOT NULL,
+          "ApprovedAt" timestamp with time zone,
+          "ApprovedByUserId" uuid,
+          "RejectionReason" character varying(500),
+          "ApprovalTokenId" uuid,
+          "ExpiresAt" timestamp with time zone,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_credit_limit_approvals" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_credit_limit_approvals_approval_tokens_ApprovalTokenId" FOREIGN KEY ("ApprovalTokenId") REFERENCES approval_tokens ("Id") ON DELETE RESTRICT,
+          CONSTRAINT "FK_credit_limit_approvals_customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES customers ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE customer_collections (
+          "Id" uuid NOT NULL,
+          "CustomerId" uuid NOT NULL,
+          "Amount" numeric(18,2) NOT NULL,
+          "AppliedAmount" numeric(18,2) NOT NULL,
+          "UnappliedAmount" numeric(18,2) NOT NULL,
+          "PaymentMode" integer NOT NULL,
+          "ReferenceNumber" character varying(100),
+          "CollectedAt" timestamp with time zone NOT NULL,
+          "CollectedByUserId" uuid NOT NULL,
+          "IdempotencyKey" uuid,
+          "ReversedAt" timestamp with time zone,
+          "ReversedByUserId" uuid,
+          "ReversalApprovalTokenId" uuid,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_customer_collections" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_customer_collections_approval_tokens_ReversalApprovalTokenId" FOREIGN KEY ("ReversalApprovalTokenId") REFERENCES approval_tokens ("Id") ON DELETE RESTRICT,
+          CONSTRAINT "FK_customer_collections_customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES customers ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE customer_ledgers (
+          "Id" uuid NOT NULL,
+          "CustomerId" uuid NOT NULL,
+          "State" integer NOT NULL,
+          "AmountDelta" numeric(18,2) NOT NULL,
+          "BalanceAfter" numeric(18,2) NOT NULL,
+          "ReferenceType" character varying(50) NOT NULL,
+          "ReferenceId" uuid,
+          "PostedAt" timestamp with time zone NOT NULL,
+          "CreatedByUserId" uuid NOT NULL,
+          "Notes" character varying(500),
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_customer_ledgers" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_customer_ledgers_customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES customers ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE store_credit_accounts (
+          "Id" uuid NOT NULL,
+          "CustomerId" uuid NOT NULL,
+          "CurrentBalance" numeric(18,2) NOT NULL,
+          "RowVersion" bigint NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_store_credit_accounts" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_store_credit_accounts_customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES customers ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE store_credit_ledgers (
+          "Id" uuid NOT NULL,
+          "CustomerId" uuid NOT NULL,
+          "AmountDelta" numeric(18,2) NOT NULL,
+          "BalanceAfter" numeric(18,2) NOT NULL,
+          "ReferenceType" character varying(50) NOT NULL,
+          "ReferenceId" uuid,
+          "PostedAt" timestamp with time zone NOT NULL,
+          "CreatedByUserId" uuid NOT NULL,
+          "Notes" character varying(500),
+          "ExpiresAt" timestamp with time zone,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_store_credit_ledgers" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_store_credit_ledgers_customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES customers ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE customer_collection_allocations (
+          "Id" uuid NOT NULL,
+          "CustomerCollectionId" uuid NOT NULL,
+          "CustomerLedgerId" uuid NOT NULL,
+          "AppliedAmount" numeric(18,2) NOT NULL,
+          "ReversedAt" timestamp with time zone,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_customer_collection_allocations" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_customer_collection_allocations_customer_collections_Custom~" FOREIGN KEY ("CustomerCollectionId") REFERENCES customer_collections ("Id") ON DELETE CASCADE,
+          CONSTRAINT "FK_customer_collection_allocations_customer_ledgers_CustomerLe~" FOREIGN KEY ("CustomerLedgerId") REFERENCES customer_ledgers ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_sales_CreditApprovalId" ON sales ("CreditApprovalId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_credit_limit_approvals_ApprovalTokenId" ON credit_limit_approvals ("ApprovalTokenId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_credit_limit_approvals_CustomerId" ON credit_limit_approvals ("CustomerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_credit_limit_approvals_TenantId_CustomerId_State" ON credit_limit_approvals ("TenantId", "CustomerId", "State");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_credit_limit_approvals_TenantId_State_ExpiresAt" ON credit_limit_approvals ("TenantId", "State", "ExpiresAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collection_allocations_CustomerCollectionId" ON customer_collection_allocations ("CustomerCollectionId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collection_allocations_CustomerLedgerId" ON customer_collection_allocations ("CustomerLedgerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collection_allocations_TenantId_CustomerCollection~" ON customer_collection_allocations ("TenantId", "CustomerCollectionId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collection_allocations_TenantId_CustomerLedgerId" ON customer_collection_allocations ("TenantId", "CustomerLedgerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collections_CustomerId" ON customer_collections ("CustomerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collections_ReversalApprovalTokenId" ON customer_collections ("ReversalApprovalTokenId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collections_TenantId_CustomerId_CollectedAt" ON customer_collections ("TenantId", "CustomerId", "CollectedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_customer_collections_TenantId_IdempotencyKey" ON customer_collections ("TenantId", "IdempotencyKey") WHERE "IdempotencyKey" IS NOT NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collections_TenantId_ReversedAt" ON customer_collections ("TenantId", "ReversedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_ledgers_CustomerId" ON customer_ledgers ("CustomerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_ledgers_ReferenceType_ReferenceId" ON customer_ledgers ("ReferenceType", "ReferenceId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_ledgers_TenantId_CustomerId_PostedAt" ON customer_ledgers ("TenantId", "CustomerId", "PostedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_store_credit_accounts_CustomerId" ON store_credit_accounts ("CustomerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_store_credit_accounts_TenantId_CustomerId" ON store_credit_accounts ("TenantId", "CustomerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_store_credit_ledgers_CustomerId" ON store_credit_ledgers ("CustomerId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_store_credit_ledgers_ReferenceType_ReferenceId" ON store_credit_ledgers ("ReferenceType", "ReferenceId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_store_credit_ledgers_TenantId_CustomerId_PostedAt" ON store_credit_ledgers ("TenantId", "CustomerId", "PostedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sales ADD CONSTRAINT "FK_sales_approval_tokens_CreditApprovalId" FOREIGN KEY ("CreditApprovalId") REFERENCES approval_tokens ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261112131517_PhaseD_CustomerCreditStoreCreditCollections', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261116061714_PhaseE_ShiftsCashCloseBusinessDay'.
+Applying migration '20261116061714_PhaseE_ShiftsCashCloseBusinessDay'.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE shifts (
+          "Id" uuid NOT NULL,
+          "StoreId" uuid NOT NULL,
+          "CashierUserId" uuid NOT NULL,
+          "OpenedByUserId" uuid NOT NULL,
+          "OpenedAt" timestamp with time zone NOT NULL,
+          "BusinessDate" date NOT NULL,
+          "OpeningFloat" numeric(18,2) NOT NULL,
+          "Status" integer NOT NULL DEFAULT 0,
+          "ClosedAt" timestamp with time zone,
+          "ClosedByUserId" uuid,
+          "CurrentCloseId" uuid,
+          "ReopenedAt" timestamp with time zone,
+          "ReopenedByUserId" uuid,
+          "ReopenReason" character varying(500),
+          "ReopenApprovalTokenId" uuid,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_shifts" PRIMARY KEY ("Id"),
+          CONSTRAINT fk_shifts_cashier_user FOREIGN KEY ("CashierUserId") REFERENCES "Users" ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_shifts_closed_by_user FOREIGN KEY ("ClosedByUserId") REFERENCES "Users" ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_shifts_opened_by_user FOREIGN KEY ("OpenedByUserId") REFERENCES "Users" ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_shifts_reopen_approval_token FOREIGN KEY ("ReopenApprovalTokenId") REFERENCES approval_tokens ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_shifts_reopened_by_user FOREIGN KEY ("ReopenedByUserId") REFERENCES "Users" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE shop_configurations (
+          "Id" uuid NOT NULL,
+          "BusinessDayCutoffLocal" time NOT NULL DEFAULT TIME '04:00:00',
+          "TimezoneId" character varying(64) NOT NULL DEFAULT 'Asia/Kolkata',
+          "CashierCashVarianceLimit" numeric(18,2) NOT NULL DEFAULT 100.0,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_shop_configurations" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE cash_movements (
+          "Id" uuid NOT NULL,
+          "ShiftId" uuid NOT NULL,
+          "Type" integer NOT NULL,
+          "Reason" integer NOT NULL,
+          "Amount" numeric(18,2) NOT NULL,
+          "ReasonDetail" character varying(500),
+          "BusinessDate" date NOT NULL,
+          "OccurredAt" timestamp with time zone NOT NULL,
+          "RecordedByUserId" uuid NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_cash_movements" PRIMARY KEY ("Id"),
+          CONSTRAINT ck_cash_movements_amount_positive CHECK ("Amount" > 0),
+          CONSTRAINT ck_cash_movements_other_reason CHECK ("Reason" <> 5 OR ("ReasonDetail" IS NOT NULL AND LENGTH("ReasonDetail") > 0)),
+          CONSTRAINT fk_cash_movements_recorded_by_user FOREIGN KEY ("RecordedByUserId") REFERENCES "Users" ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_cash_movements_shift FOREIGN KEY ("ShiftId") REFERENCES shifts ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE shift_closes (
+          "Id" uuid NOT NULL,
+          "ShiftId" uuid NOT NULL,
+          "Version" integer NOT NULL,
+          "ExpectedCash" numeric(18,2) NOT NULL,
+          "CountedCash" numeric(18,2) NOT NULL,
+          "Variance" numeric(18,2) NOT NULL,
+          "VarianceReason" character varying(500),
+          "VarianceApprovalTokenId" uuid,
+          "BusinessDatesTouched" character varying(200) NOT NULL,
+          "ClosedAt" timestamp with time zone NOT NULL,
+          "ClosedByUserId" uuid NOT NULL,
+          "SupersedesCloseId" uuid,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_shift_closes" PRIMARY KEY ("Id"),
+          CONSTRAINT ck_shift_closes_variance CHECK ("Variance" = "CountedCash" - "ExpectedCash"),
+          CONSTRAINT fk_shift_closes_closed_by_user FOREIGN KEY ("ClosedByUserId") REFERENCES "Users" ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_shift_closes_shift FOREIGN KEY ("ShiftId") REFERENCES shifts ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_shift_closes_supersedes FOREIGN KEY ("SupersedesCloseId") REFERENCES shift_closes ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_shift_closes_variance_approval_token FOREIGN KEY ("VarianceApprovalTokenId") REFERENCES approval_tokens ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_cash_movements_RecordedByUserId" ON cash_movements ("RecordedByUserId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_cash_movements_ShiftId" ON cash_movements ("ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX ix_cash_movements_tenant_businessdate ON cash_movements ("TenantId", "BusinessDate");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX ix_cash_movements_tenant_shift_occurred ON cash_movements ("TenantId", "ShiftId", "OccurredAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shift_closes_ClosedByUserId" ON shift_closes ("ClosedByUserId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shift_closes_SupersedesCloseId" ON shift_closes ("SupersedesCloseId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX ix_shift_closes_tenant_closedat ON shift_closes ("TenantId", "ClosedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shift_closes_VarianceApprovalTokenId" ON shift_closes ("VarianceApprovalTokenId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_shift_closes_shift_version ON shift_closes ("ShiftId", "Version");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shifts_CashierUserId" ON shifts ("CashierUserId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shifts_ClosedByUserId" ON shifts ("ClosedByUserId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shifts_OpenedByUserId" ON shifts ("OpenedByUserId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shifts_ReopenApprovalTokenId" ON shifts ("ReopenApprovalTokenId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shifts_ReopenedByUserId" ON shifts ("ReopenedByUserId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX ix_shifts_tenant_businessdate_store ON shifts ("TenantId", "BusinessDate", "StoreId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_shifts_open_per_cashier ON shifts ("TenantId", "StoreId", "CashierUserId") WHERE "Status" = 0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_shop_configurations_tenant ON shop_configurations ("TenantId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261116061714_PhaseE_ShiftsCashCloseBusinessDay', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261118062949_C4_P0_ReturnRefundCorrections'.
+Applying migration '20261118062949_C4_P0_ReturnRefundCorrections'.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DROP INDEX "IX_RefundTransactions_SaleReturnId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE shop_configurations ADD "CashierReturnApprovalLimit" numeric(18,2) NOT NULL DEFAULT 1000.0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturns" ADD "ReturnApprovalTokenId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_SaleReturns_ReturnApprovalTokenId" ON "SaleReturns" ("ReturnApprovalTokenId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_RefundTransactions_TenantId_SaleReturnId" ON "RefundTransactions" ("TenantId", "SaleReturnId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX ux_refund_transactions_legacy_one_per_return ON "RefundTransactions" ("SaleReturnId") WHERE "RefundReservationId" IS NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "SaleReturns" ADD CONSTRAINT "FK_SaleReturns_approval_tokens_ReturnApprovalTokenId" FOREIGN KEY ("ReturnApprovalTokenId") REFERENCES approval_tokens ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261118062949_C4_P0_ReturnRefundCorrections', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261118065029_C4_ApprovalTokenSupersede'.
+Applying migration '20261118065029_C4_ApprovalTokenSupersede'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DROP INDEX "IX_approval_tokens_ReferenceEntityType_ReferenceEntityId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE approval_tokens ADD "SupersededAt" timestamp with time zone;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_approval_tokens_ReferenceEntityType_ReferenceEntityId" ON approval_tokens ("ReferenceEntityType", "ReferenceEntityId") WHERE "ReferenceEntityId" IS NOT NULL AND "ConsumedAt" IS NULL AND "SupersededAt" IS NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261118065029_C4_ApprovalTokenSupersede', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261118071521_C4_P0_6_ShiftAttribution'.
+Applying migration '20261118071521_C4_P0_6_ShiftAttribution'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DROP INDEX uq_shifts_open_per_cashier;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE supplier_payments ADD "ShiftId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE shop_configurations ADD "StoreId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sales ADD "ShiftId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundTransactions" ADD "ShiftId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE customer_collections ADD "ShiftId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_supplier_payments_ShiftId" ON supplier_payments ("ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_supplier_payments_TenantId_ShiftId" ON supplier_payments ("TenantId", "ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_shifts_open_per_cashier ON shifts ("TenantId", "CashierUserId") WHERE "Status" = 0;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_sales_ShiftId" ON sales ("ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_sales_TenantId_ShiftId" ON sales ("TenantId", "ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_RefundTransactions_ShiftId" ON "RefundTransactions" ("ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_RefundTransactions_TenantId_ShiftId" ON "RefundTransactions" ("TenantId", "ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collections_ShiftId" ON customer_collections ("ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_customer_collections_TenantId_ShiftId" ON customer_collections ("TenantId", "ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE customer_collections ADD CONSTRAINT fk_customer_collections_shift FOREIGN KEY ("ShiftId") REFERENCES shifts ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundTransactions" ADD CONSTRAINT fk_refund_transactions_shift FOREIGN KEY ("ShiftId") REFERENCES shifts ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sales ADD CONSTRAINT fk_sales_shift FOREIGN KEY ("ShiftId") REFERENCES shifts ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE supplier_payments ADD CONSTRAINT fk_supplier_payments_shift FOREIGN KEY ("ShiftId") REFERENCES shifts ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261118071521_C4_P0_6_ShiftAttribution', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261118072701_C4_P0_5_PriceOverride'.
+Applying migration '20261118072701_C4_P0_5_PriceOverride'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "ListUnitPriceSnapshot" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261118072701_C4_P0_5_PriceOverride', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261118095641_C4_P0_5_SaleVoid'.
+Applying migration '20261118095641_C4_P0_5_SaleVoid'.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sales ADD "VoidedAt" timestamp with time zone;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE sale_voids (
+          "Id" uuid NOT NULL,
+          "SaleId" uuid NOT NULL,
+          "Reason" character varying(500) NOT NULL,
+          "VoidedAt" timestamp with time zone NOT NULL,
+          "VoidedByUserId" uuid NOT NULL,
+          "ApprovalTokenId" uuid NOT NULL,
+          "ShiftId" uuid,
+          "GrandTotal" numeric(18,2) NOT NULL,
+          "CashReturned" numeric(18,2) NOT NULL,
+          "NonCashReturned" numeric(18,2) NOT NULL,
+          "CreditReversed" numeric(18,2) NOT NULL,
+          "StoreCreditReissued" numeric(18,2) NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_sale_voids" PRIMARY KEY ("Id"),
+          CONSTRAINT fk_sale_voids_approval_token FOREIGN KEY ("ApprovalTokenId") REFERENCES approval_tokens ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_sale_voids_sale FOREIGN KEY ("SaleId") REFERENCES sales ("Id") ON DELETE RESTRICT,
+          CONSTRAINT fk_sale_voids_shift FOREIGN KEY ("ShiftId") REFERENCES shifts ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_sale_voids_ApprovalTokenId" ON sale_voids ("ApprovalTokenId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_sale_voids_ShiftId" ON sale_voids ("ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_sale_voids_TenantId_ShiftId" ON sale_voids ("TenantId", "ShiftId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_sale_voids_TenantId_VoidedAt" ON sale_voids ("TenantId", "VoidedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX ux_sale_voids_sale ON sale_voids ("SaleId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261118095641_C4_P0_5_SaleVoid', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261120070907_C4_P0_B_HistoricalGstInvoiceSnapshot'.
+Applying migration '20261120070907_C4_P0_B_HistoricalGstInvoiceSnapshot'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoices ADD "GstTypeSnapshot" integer;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoices ADD "LegalBusinessNameSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE invoices ADD "SupplierGstinSnapshot" text;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261120070907_C4_P0_B_HistoricalGstInvoiceSnapshot', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261123104816_C4_P1E_RefundConfirmationStatus'.
+Applying migration '20261123104816_C4_P1E_RefundConfirmationStatus'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundTransactions" ADD "ConfirmationNote" character varying(500);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundTransactions" ADD "ConfirmationStatus" character varying(20) NOT NULL DEFAULT '';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundTransactions" ADD "ConfirmedAt" timestamp with time zone;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundTransactions" ADD "ConfirmedByUserId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261123104816_C4_P1E_RefundConfirmationStatus', '10.0.14');
+Applying migration '20261123115333_C4_P0D_ExchangeCreditSchema'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261123115333_C4_P0D_ExchangeCreditSchema'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE payment_splits ADD "ExchangeSaleReturnId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "ExchangeTransactions" ALTER COLUMN "ReplacementQuantity" TYPE numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "ExchangeTransactions" ADD "ExchangeCreditApplied" numeric(18,2);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "ExchangeTransactions" ADD "ReplacementSaleId" uuid;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_payment_splits_ExchangeSaleReturnId" ON payment_splits ("ExchangeSaleReturnId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_ExchangeTransactions_ReplacementSaleId" ON "ExchangeTransactions" ("ReplacementSaleId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "ExchangeTransactions" ADD CONSTRAINT "FK_ExchangeTransactions_sales_ReplacementSaleId" FOREIGN KEY ("ReplacementSaleId") REFERENCES sales ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE payment_splits ADD CONSTRAINT "FK_payment_splits_SaleReturns_ExchangeSaleReturnId" FOREIGN KEY ("ExchangeSaleReturnId") REFERENCES "SaleReturns" ("Id") ON DELETE RESTRICT;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261123115333_C4_P0D_ExchangeCreditSchema', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261123130512_C4_P0C_RefundSettlementAttemptTracking'.
+Applying migration '20261123130512_C4_P0C_RefundSettlementAttemptTracking'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundReservations" ADD "SettlementAttemptedAt" timestamp with time zone;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261123130512_C4_P0C_RefundSettlementAttemptTracking', '10.0.14');
+Applying migration '20261204120000_C4_A03_RefundReservationAllocationKind'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261204120000_C4_A03_RefundReservationAllocationKind'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "RefundReservations" ADD "AllocationKind" character varying(20);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261204120000_C4_A03_RefundReservationAllocationKind', '10.0.14');
+Applying migration '20261216062600_W1_OrganizationScope'.info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261216062600_W1_OrganizationScope'.
+
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE legal_entities (
+          "Id" uuid NOT NULL,
+          "Name" character varying(150) NOT NULL,
+          "Gstin" character varying(15),
+          "IsActive" boolean NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_legal_entities" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE shops (
+          "Id" uuid NOT NULL,
+          "LegalEntityId" uuid NOT NULL,
+          "Code" character varying(20) NOT NULL,
+          "Name" character varying(150) NOT NULL,
+          "IsActive" boolean NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_shops" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_shops_legal_entities_LegalEntityId" FOREIGN KEY ("LegalEntityId") REFERENCES legal_entities ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE counters (
+          "Id" uuid NOT NULL,
+          "ShopId" uuid NOT NULL,
+          "Code" character varying(20) NOT NULL,
+          "Name" character varying(150) NOT NULL,
+          "IsActive" boolean NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_counters" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_counters_shops_ShopId" FOREIGN KEY ("ShopId") REFERENCES shops ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE godowns (
+          "Id" uuid NOT NULL,
+          "ShopId" uuid NOT NULL,
+          "Code" character varying(20) NOT NULL,
+          "Name" character varying(150) NOT NULL,
+          "IsActive" boolean NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_godowns" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_godowns_shops_ShopId" FOREIGN KEY ("ShopId") REFERENCES shops ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_counters_shop_code ON counters ("ShopId", "Code");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_godowns_shop_code ON godowns ("ShopId", "Code");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_legal_entities_tenant_name ON legal_entities ("TenantId", "Name");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_shops_LegalEntityId" ON shops ("LegalEntityId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_shops_tenant_code ON shops ("TenantId", "Code");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261216062600_W1_OrganizationScope', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261216091623_W1_ShopGrants'.
+Applying migration '20261216091623_W1_ShopGrants'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE user_shop_grants (
+          "Id" uuid NOT NULL,
+          "UserId" uuid NOT NULL,
+          "ShopId" uuid NOT NULL,
+          "Capability" integer NOT NULL,
+          "GrantedByUserId" uuid NOT NULL,
+          "ExpiresAt" timestamp with time zone,
+          "RevokedAt" timestamp with time zone,
+          "RevokedByUserId" uuid,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_user_shop_grants" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_user_shop_grants_shops_ShopId" FOREIGN KEY ("ShopId") REFERENCES shops ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_user_shop_grants_ShopId" ON user_shop_grants ("ShopId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX ix_user_shop_grants_user_shop ON user_shop_grants ("UserId", "ShopId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261216091623_W1_ShopGrants', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261216111756_W1_Settings'.
+Applying migration '20261216111756_W1_Settings'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE configuration_values (
+          "Id" uuid NOT NULL,
+          "Key" character varying(100) NOT NULL,
+          "Level" integer NOT NULL,
+          "ScopeId" uuid NOT NULL,
+          "Value" character varying(2000),
+          "Version" integer NOT NULL,
+          "IsCurrent" boolean NOT NULL,
+          "ChangedByUserId" uuid NOT NULL,
+          "SupersededAt" timestamp with time zone,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_configuration_values" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_configuration_values_current ON configuration_values ("TenantId", "Key", "Level", "ScopeId") WHERE "IsCurrent";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_configuration_values_version ON configuration_values ("TenantId", "Key", "Level", "ScopeId", "Version");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261216111756_W1_Settings', '10.0.14');
+Applying migration '20261218071646_W1_Units'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261218071646_W1_Units'.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE units_of_measure (
+          "Id" uuid NOT NULL,
+          "Code" character varying(10) NOT NULL,
+          "Name" character varying(50) NOT NULL,
+          "DecimalPlaces" integer NOT NULL,
+          "IsActive" boolean NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_units_of_measure" PRIMARY KEY ("Id"),
+          CONSTRAINT ck_units_of_measure_decimal_places CHECK ("DecimalPlaces" BETWEEN 0 AND 3)
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_units_of_measure_tenant_code ON units_of_measure ("TenantId", "Code");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261218071646_W1_Units', '10.0.14');
+Applying migration '20261218074137_W1_ItemUnits'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261218074137_W1_ItemUnits'.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE product_variant_units (
+          "Id" uuid NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "UnitOfMeasureId" uuid NOT NULL,
+          "Factor" numeric(18,6) NOT NULL,
+          "IsBase" boolean NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_product_variant_units" PRIMARY KEY ("Id"),
+          CONSTRAINT ck_product_variant_units_base_factor_one CHECK (NOT "IsBase" OR "Factor" = 1),
+          CONSTRAINT ck_product_variant_units_factor_positive CHECK ("Factor" > 0),
+          CONSTRAINT "FK_product_variant_units_ProductVariants_ProductVariantId" FOREIGN KEY ("ProductVariantId") REFERENCES "ProductVariants" ("Id") ON DELETE RESTRICT,
+          CONSTRAINT "FK_product_variant_units_units_of_measure_UnitOfMeasureId" FOREIGN KEY ("UnitOfMeasureId") REFERENCES units_of_measure ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX ix_product_variant_units_unit ON product_variant_units ("UnitOfMeasureId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_product_variant_units_one_base ON product_variant_units ("ProductVariantId") WHERE "IsBase";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_product_variant_units_variant_unit ON product_variant_units ("ProductVariantId", "UnitOfMeasureId");
+Applying migration '20261218082056_W1_LineUnits'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261218074137_W1_ItemUnits', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261218082056_W1_LineUnits'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE stock_entries ADD "EnteredQuantity" numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE stock_entries ADD "EnteredUnitCode" character varying(10);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE stock_entries ADD "EnteredUnitFactor" numeric(18,6);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE purchase_order_line_items ADD "EnteredQuantity" numeric(18,3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE purchase_order_line_items ADD "EnteredUnitCode" character varying(10);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE purchase_order_line_items ADD "EnteredUnitFactor" numeric(18,6);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261218082056_W1_LineUnits', '10.0.14');
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261218091110_W1_Rates'.
+Applying migration '20261218091110_W1_Rates'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE variant_rate_changes (
+          "Id" uuid NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "Slot" integer NOT NULL,
+          "OldPrice" numeric(18,2),
+          "NewPrice" numeric(18,2),
+          "ChangedByUserId" uuid NOT NULL,
+          "ChangedAt" timestamp with time zone NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_variant_rate_changes" PRIMARY KEY ("Id"),
+          CONSTRAINT ck_variant_rate_changes_slot CHECK ("Slot" BETWEEN 1 AND 5),
+          CONSTRAINT "FK_variant_rate_changes_ProductVariants_ProductVariantId" FOREIGN KEY ("ProductVariantId") REFERENCES "ProductVariants" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE variant_rates (
+          "Id" uuid NOT NULL,
+          "ProductVariantId" uuid NOT NULL,
+          "Slot" integer NOT NULL,
+          "Price" numeric(18,2) NOT NULL,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_variant_rates" PRIMARY KEY ("Id"),
+          CONSTRAINT ck_variant_rates_price CHECK ("Price" >= 0),
+          CONSTRAINT ck_variant_rates_slot CHECK ("Slot" BETWEEN 1 AND 5),
+          CONSTRAINT "FK_variant_rates_ProductVariants_ProductVariantId" FOREIGN KEY ("ProductVariantId") REFERENCES "ProductVariants" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX ix_variant_rate_changes_variant_time ON variant_rate_changes ("ProductVariantId", "ChangedAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX uq_variant_rates_variant_slot ON variant_rates ("ProductVariantId", "Slot");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261218091110_W1_Rates', '10.0.14');
+Applying migration '20261218113630_W1_SaleLineRate'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261218113630_W1_SaleLineRate'.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "RateNameSnapshot" character varying(30);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE sale_items ADD "RateSlotSnapshot" integer;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261218113630_W1_SaleLineRate', '10.0.14');
+Applying migration '20261218165013_W1_SupportAccess'.info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261218165013_W1_SupportAccess'.
+
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      ALTER TABLE "Users" ADD "IsSupportAccount" boolean NOT NULL DEFAULT FALSE;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE support_access_grants (
+          "Id" uuid NOT NULL,
+          "UserId" uuid NOT NULL,
+          "GrantedByUserId" uuid NOT NULL,
+          "Reason" character varying(300) NOT NULL,
+          "StartsAt" timestamp with time zone NOT NULL,
+          "EndsAt" timestamp with time zone NOT NULL,
+          "RevokedAt" timestamp with time zone,
+          "RevokedByUserId" uuid,
+          "CreatedAt" timestamp with time zone NOT NULL,
+          "UpdatedAt" timestamp with time zone,
+          "TenantId" uuid NOT NULL,
+          CONSTRAINT "PK_support_access_grants" PRIMARY KEY ("Id"),
+          CONSTRAINT ck_support_access_grants_period CHECK ("EndsAt" > "StartsAt"),
+          CONSTRAINT "FK_support_access_grants_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX ix_support_access_grants_user_end ON support_access_grants ("TenantId", "UserId", "EndsAt");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_support_access_grants_UserId" ON support_access_grants ("UserId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261218165013_W1_SupportAccess', '10.0.14');
+Done.

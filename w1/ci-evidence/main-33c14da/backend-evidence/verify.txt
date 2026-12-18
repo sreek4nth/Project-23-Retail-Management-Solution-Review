@@ -1,0 +1,2 @@
+total=628 executed=628 passed=628 failed=0 error=0 notExecuted=0
+RESULT: PASS (every test executed and passed)

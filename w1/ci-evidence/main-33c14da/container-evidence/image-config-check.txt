@@ -1,0 +1,3 @@
+/app/appsettings.json
+2
+no Development settings in image

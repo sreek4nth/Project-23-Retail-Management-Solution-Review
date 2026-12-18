@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="199" failures="0" errors="0" time="2.545115827">
+    <testsuite name="src/components/ShopSwitcher.test.tsx" timestamp="2026-12-18T18:03:11.481Z" hostname="runnervmdxvd2" tests="2" failures="0" errors="0" skipped="0" time="0.040029145">
+        <testcase classname="src/components/ShopSwitcher.test.tsx" name="ShopSwitcher &gt; lets the user change shop when no bill is open" time="0.033483294">
+        </testcase>
+        <testcase classname="src/components/ShopSwitcher.test.tsx" name="ShopSwitcher &gt; locks the shop and says why while a bill is open" time="0.004931243">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/billing/BillingCartPanel.rates.test.tsx" timestamp="2026-12-18T18:03:11.482Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.129888448">
+        <testcase classname="src/components/billing/BillingCartPanel.rates.test.tsx" name="BillingCartPanel rates &gt; lists the selling price and the item rates with their names" time="0.08870397">
+        </testcase>
+        <testcase classname="src/components/billing/BillingCartPanel.rates.test.tsx" name="BillingCartPanel rates &gt; tells which rate was chosen (undefined = selling price)" time="0.015030174">
+        </testcase>
+        <testcase classname="src/components/billing/BillingCartPanel.rates.test.tsx" name="BillingCartPanel rates &gt; shows the chosen rate price on the line" time="0.010789829">
+        </testcase>
+        <testcase classname="src/components/billing/BillingCartPanel.rates.test.tsx" name="BillingCartPanel rates &gt; has no Rate list when the user may not choose rates or the item has none" time="0.01371088">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/billing/SearchLimitNote.test.tsx" timestamp="2026-12-18T18:03:11.483Z" hostname="runnervmdxvd2" tests="2" failures="0" errors="0" skipped="0" time="0.00676253">
+        <testcase classname="src/components/billing/SearchLimitNote.test.tsx" name="SearchLimitNote &gt; shows nothing when the list is complete" time="0.003623717">
+        </testcase>
+        <testcase classname="src/components/billing/SearchLimitNote.test.tsx" name="SearchLimitNote &gt; tells the user to type more when the list is full" time="0.002014437">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/catalog/ItemUnitSelect.test.tsx" timestamp="2026-12-18T18:03:11.484Z" hostname="runnervmdxvd2" tests="5" failures="0" errors="0" skipped="0" time="0.084341831">
+        <testcase classname="src/components/catalog/ItemUnitSelect.test.tsx" name="ItemUnitSelect &gt; shows nothing for an item without units" time="0.039981156">
+        </testcase>
+        <testcase classname="src/components/catalog/ItemUnitSelect.test.tsx" name="ItemUnitSelect &gt; lists the base unit first and the extra units with their factor" time="0.020191995">
+        </testcase>
+        <testcase classname="src/components/catalog/ItemUnitSelect.test.tsx" name="ItemUnitSelect &gt; shows the quantity in the base unit for another unit" time="0.009414064">
+        </testcase>
+        <testcase classname="src/components/catalog/ItemUnitSelect.test.tsx" name="ItemUnitSelect &gt; tells which unit was chosen (null = base unit)" time="0.008245081">
+        </testcase>
+        <testcase classname="src/components/catalog/ItemUnitSelect.test.tsx" name="ItemUnitSelect &gt; chooses the saved unit again when editing a line" time="0.004261756">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/catalog/PriceHistoryPanel.test.tsx" timestamp="2026-12-18T18:03:11.484Z" hostname="runnervmdxvd2" tests="3" failures="0" errors="0" skipped="0" time="0.116955348">
+        <testcase classname="src/components/catalog/PriceHistoryPanel.test.tsx" name="PriceHistoryPanel &gt; shows what the item was sold and bought at" time="0.058377827">
+        </testcase>
+        <testcase classname="src/components/catalog/PriceHistoryPanel.test.tsx" name="PriceHistoryPanel &gt; shows only one customer after clicking the name, and all again after Show all" time="0.032369497">
+        </testcase>
+        <testcase classname="src/components/catalog/PriceHistoryPanel.test.tsx" name="PriceHistoryPanel &gt; shows only one supplier after clicking the name" time="0.024361665">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/catalog/ProductForm.test.tsx" timestamp="2026-12-18T18:03:11.485Z" hostname="runnervmdxvd2" tests="2" failures="0" errors="0" skipped="0" time="0.120414702">
+        <testcase classname="src/components/catalog/ProductForm.test.tsx" name="ProductForm brand &gt; is optional by default" time="0.084145072">
+        </testcase>
+        <testcase classname="src/components/catalog/ProductForm.test.tsx" name="ProductForm brand &gt; is required when the company setting is on" time="0.034419937">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/catalog/VariantRatesPanel.test.tsx" timestamp="2026-12-18T18:03:11.485Z" hostname="runnervmdxvd2" tests="3" failures="0" errors="0" skipped="0" time="0.104710746">
+        <testcase classname="src/components/catalog/VariantRatesPanel.test.tsx" name="VariantRatesPanel &gt; shows the five rates with the names from settings, and the changes" time="0.070444105">
+        </testcase>
+        <testcase classname="src/components/catalog/VariantRatesPanel.test.tsx" name="VariantRatesPanel &gt; saves all five slots; an empty rate is sent as none" time="0.026524159">
+        </testcase>
+        <testcase classname="src/components/catalog/VariantRatesPanel.test.tsx" name="VariantRatesPanel &gt; is read only for a cashier, without the change history" time="0.00586731">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/catalog/VariantUnitsPanel.test.tsx" timestamp="2026-12-18T18:03:11.486Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.124668345">
+        <testcase classname="src/components/catalog/VariantUnitsPanel.test.tsx" name="VariantUnitsPanel &gt; sets the base unit first" time="0.071809459">
+        </testcase>
+        <testcase classname="src/components/catalog/VariantUnitsPanel.test.tsx" name="VariantUnitsPanel &gt; adds an extra unit with its factor" time="0.022217255">
+        </testcase>
+        <testcase classname="src/components/catalog/VariantUnitsPanel.test.tsx" name="VariantUnitsPanel &gt; shows the server reason when a factor is refused" time="0.020777906">
+        </testcase>
+        <testcase classname="src/components/catalog/VariantUnitsPanel.test.tsx" name="VariantUnitsPanel &gt; shows units without change buttons to a cashier" time="0.007954153">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/returns/ExchangeProductPicker.test.tsx" timestamp="2026-12-18T18:03:11.487Z" hostname="runnervmdxvd2" tests="20" failures="0" errors="0" skipped="0" time="0.209923108">
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="parseVariantSearchResponse (A03 — defensive response validation) &gt; returns the array unchanged when the response is a valid array" time="0.002249472">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="parseVariantSearchResponse (A03 — defensive response validation) &gt; returns [] for an HTML string (the SPA-fallback failure mode that blanked the page)" time="0.000843452">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="parseVariantSearchResponse (A03 — defensive response validation) &gt; returns [] for a non-array object (e.g. a paginated { items: [...] } envelope)" time="0.000266713">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="parseVariantSearchResponse (A03 — defensive response validation) &gt; returns [] for null/undefined" time="0.000367872">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="parseVariantSearchResponse (A03 — defensive response validation) &gt; returns [] for an empty array unchanged (identity, not re-wrapped)" time="0.000221627">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="isSelectableVariant (A03 — only sellable, in-stock variants are selectable) &gt; is true when quantityAvailable &gt; 0" time="0.000239142">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="isSelectableVariant (A03 — only sellable, in-stock variants are selectable) &gt; is false when quantityAvailable is 0" time="0.00031243">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="isSelectableVariant (A03 — only sellable, in-stock variants are selectable) &gt; is false when quantityAvailable is negative" time="0.000219103">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; uses the existing working search endpoint (productSearchService.search), not a one-off API call" time="0.102365563">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; renders valid search results correctly" time="0.01128354">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; does NOT crash when the API returns an HTML string (the SPA-fallback failure mode)" time="0.010470879">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; does NOT crash when the API returns a malformed object instead of an array" time="0.007576206">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; renders empty results safely with no matches" time="0.005630481">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; shows a graceful error message, not a crash, when the search call rejects" time="0.004734351">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; selecting a valid (in-stock) replacement item still works" time="0.010849115">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; does not allow selecting an out-of-stock variant" time="0.009668618">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — replacement search (A03 regression) &gt; selecting a replacement item with a selling price fills in GST fields used by the preview (A03 GST-reconciliation fix)" time="0.012037295">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — GST-inclusive preview total (A03 GST-reconciliation fix) &gt; shows the GST-exclusive-priced selected variant total with GST included, not the bare selling price" time="0.010708859">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — GST-inclusive preview total (A03 GST-reconciliation fix) &gt; does not re-add GST on top of an already tax-inclusive price" time="0.009680404">
+        </testcase>
+        <testcase classname="src/components/returns/ExchangeProductPicker.test.tsx" name="ExchangeProductPicker — GST-inclusive preview total (A03 GST-reconciliation fix) &gt; scales the GST-inclusive preview total with quantity" time="0.006866861">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/hooks/useKeyboardShortcuts.test.ts" timestamp="2026-12-18T18:03:11.489Z" hostname="runnervmdxvd2" tests="7" failures="0" errors="0" skipped="0" time="0.004229929">
+        <testcase classname="src/hooks/useKeyboardShortcuts.test.ts" name="isTextEntry &gt; returns true for input, textarea, select" time="0.001557754">
+        </testcase>
+        <testcase classname="src/hooks/useKeyboardShortcuts.test.ts" name="isTextEntry &gt; returns true for contentEditable elements" time="0.000175178">
+        </testcase>
+        <testcase classname="src/hooks/useKeyboardShortcuts.test.ts" name="isTextEntry &gt; returns false for other elements" time="0.000203209">
+        </testcase>
+        <testcase classname="src/hooks/useKeyboardShortcuts.test.ts" name="eventToShortcut &gt; returns plain key when no modifiers" time="0.000335834">
+        </testcase>
+        <testcase classname="src/hooks/useKeyboardShortcuts.test.ts" name="eventToShortcut &gt; returns Ctrl+Backspace when only Ctrl held" time="0.000161979">
+        </testcase>
+        <testcase classname="src/hooks/useKeyboardShortcuts.test.ts" name="eventToShortcut &gt; orders modifiers as Ctrl, Shift, Alt, Meta" time="0.000151743">
+        </testcase>
+        <testcase classname="src/hooks/useKeyboardShortcuts.test.ts" name="eventToShortcut &gt; matches the shortcut map for F-keys" time="0.000123442">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/admin/OrganizationPage.test.tsx" timestamp="2026-12-18T18:03:11.491Z" hostname="runnervmdxvd2" tests="3" failures="0" errors="0" skipped="0" time="0.043007092">
+        <testcase classname="src/pages/admin/OrganizationPage.test.tsx" name="OrganizationPage &gt; shows the structure and the add buttons to the owner" time="0.034973913">
+        </testcase>
+        <testcase classname="src/pages/admin/OrganizationPage.test.tsx" name="OrganizationPage &gt; shows the structure to a manager without add buttons" time="0.004524573">
+        </testcase>
+        <testcase classname="src/pages/admin/OrganizationPage.test.tsx" name="OrganizationPage &gt; does not load the structure for a cashier" time="0.00182715">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/admin/StaffAccessPage.test.tsx" timestamp="2026-12-18T18:03:11.491Z" hostname="runnervmdxvd2" tests="3" failures="0" errors="0" skipped="0" time="0.093234902">
+        <testcase classname="src/pages/admin/StaffAccessPage.test.tsx" name="StaffAccessPage &gt; shows current access to the owner" time="0.057940668">
+        </testcase>
+        <testcase classname="src/pages/admin/StaffAccessPage.test.tsx" name="StaffAccessPage &gt; does not load anything for a manager" time="0.003447847">
+        </testcase>
+        <testcase classname="src/pages/admin/StaffAccessPage.test.tsx" name="StaffAccessPage &gt; removes access only after the owner confirms" time="0.030092844">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/admin/SupportAccessPage.test.tsx" timestamp="2026-12-18T18:03:11.492Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.161673459">
+        <testcase classname="src/pages/admin/SupportAccessPage.test.tsx" name="SupportAccessPage &gt; lists support accounts, and offers other staff (not the owner) to mark" time="0.052559919">
+        </testcase>
+        <testcase classname="src/pages/admin/SupportAccessPage.test.tsx" name="SupportAccessPage &gt; gives support access with hours and a reason" time="0.038452645">
+        </testcase>
+        <testcase classname="src/pages/admin/SupportAccessPage.test.tsx" name="SupportAccessPage &gt; stops open support access" time="0.047495211">
+        </testcase>
+        <testcase classname="src/pages/admin/SupportAccessPage.test.tsx" name="SupportAccessPage &gt; asks before marking a staff account" time="0.021647768">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/billing/POSBillingPage.keyboard.test.tsx" timestamp="2026-12-18T18:03:11.492Z" hostname="runnervmdxvd2" tests="10" failures="0" errors="0" skipped="0" time="0.007963066">
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="scanToCart &gt; returns ok=false with message for empty barcode" time="0.002856586">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="scanToCart &gt; calls addToCart and returns ok=true when a match has stock" time="0.000769973">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="scanToCart &gt; returns out-of-stock error and does not call addToCart" time="0.000321753">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="scanToCart &gt; returns lookup-failed error when search throws" time="0.000510372">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="scanToCart &gt; trims whitespace from barcode before searching" time="0.000266643">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="shortcut handlers - branch selection &gt; F9 invokes completeSale when not blocked" time="0.000228997">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="shortcut handlers - branch selection &gt; F9 is a no-op when completeBlocked" time="0.000169499">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="shortcut handlers - branch selection &gt; Esc prefers closing the draft picker over the invoice when both are open" time="0.000214325">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="shortcut handlers - branch selection &gt; Esc closes the invoice when draft picker is closed" time="0.00031958">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.keyboard.test.tsx" name="shortcut handlers - branch selection &gt; Esc is a no-op when neither overlay is open" time="0.000605441">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/billing/POSBillingPage.recovery.test.tsx" timestamp="2026-12-18T18:03:11.494Z" hostname="runnervmdxvd2" tests="2" failures="0" errors="0" skipped="0" time="0.004533426">
+        <testcase classname="src/pages/billing/POSBillingPage.recovery.test.tsx" name="C2 Correction A — uncertain checkout recovery &gt; 404 on lookup does NOT clear the pending operation" time="0.002334518">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.recovery.test.tsx" name="C2 Correction A — uncertain checkout recovery &gt; Dismiss requires window.confirm before clearing" time="0.000368602">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/billing/POSBillingPage.reprice.test.tsx" timestamp="2026-12-18T18:03:11.494Z" hostname="runnervmdxvd2" tests="3" failures="0" errors="0" skipped="0" time="0.004405788">
+        <testcase classname="src/pages/billing/POSBillingPage.reprice.test.tsx" name="C3 reprice acknowledgement — frontend branch selection &gt; reprice_acknowledgement_required shows reprice banner and does not set pending operation" time="0.001961138">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.reprice.test.tsx" name="C3 reprice acknowledgement — frontend branch selection &gt; 5xx failure still sets pending operation (C2 path preserved)" time="0.000428051">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.reprice.test.tsx" name="C3 reprice acknowledgement — frontend branch selection &gt; definite 400 failure (non-reprice) does not set pending operation" time="0.000238221">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/billing/POSBillingPage.validation.test.tsx" timestamp="2026-12-18T18:03:11.494Z" hostname="runnervmdxvd2" tests="2" failures="0" errors="0" skipped="0" time="0.003478572">
+        <testcase classname="src/pages/billing/POSBillingPage.validation.test.tsx" name="C2 Correction B — validation failure blocks checkout &gt; catch branch sets draftIsValid = false and populates warnings" time="0.001603351">
+        </testcase>
+        <testcase classname="src/pages/billing/POSBillingPage.validation.test.tsx" name="C2 Correction B — validation failure blocks checkout &gt; completeBlocked formula blocks when !draftIsValid" time="0.000303457">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/catalog/CatalogImportPage.test.tsx" timestamp="2026-12-18T18:03:11.495Z" hostname="runnervmdxvd2" tests="15" failures="0" errors="0" skipped="0" time="0.01304549">
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="catalogImportCsv - parseCsvLine &gt; splits comma-separated cells" time="0.004356395">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="catalogImportCsv - parseCsvLine &gt; honours quoted cells containing commas" time="0.000233454">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="catalogImportCsv - parseCsvLine &gt; unescapes doubled quotes inside a quoted cell" time="0.00020403">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="catalogImportCsv - parseCsv &gt; parses one valid row into a typed ImportRowInput" time="0.001321196">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="catalogImportCsv - parseCsv &gt; coerces numeric fields and leaves blank stock_quantity undefined" time="0.000331498">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="catalogImportCsv - parseCsv &gt; coerces tax_inclusive variants to boolean" time="0.000239252">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="catalogImportCsv - parseCsv &gt; returns empty array for header-only input and handles trailing newlines" time="0.001433331">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="catalogImportCsv - parseCsv &gt; preserves quoting through a full-row parse" time="0.00036648">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="CatalogImportPage - canCommit derivation &gt; is false when preview is null" time="0.001504766">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="CatalogImportPage - canCommit derivation &gt; is false when zero valid rows" time="0.000225642">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="CatalogImportPage - canCommit derivation &gt; is false while committing" time="0.000100728">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="CatalogImportPage - canCommit derivation &gt; is false once committed" time="0.000080158">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="CatalogImportPage - canCommit derivation &gt; is true when preview has valid rows, not committing, not committed" time="0.000064445">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="CatalogImportPage - commit outcome color mapping &gt; uses a distinct color for Conflict (DEF-C3-04)" time="0.000372148">
+        </testcase>
+        <testcase classname="src/pages/catalog/CatalogImportPage.test.tsx" name="CatalogImportPage - commit outcome color mapping &gt; covers every declared ImportCommitOutcome value" time="0.000174137">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/catalog/ProductsPage.inlineCreate.test.tsx" timestamp="2026-12-18T18:03:11.497Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.365467665">
+        <testcase classname="src/pages/catalog/ProductsPage.inlineCreate.test.tsx" name="ProductsPage: add a category or brand inside the product form &gt; adds a category and selects it" time="0.263160734">
+        </testcase>
+        <testcase classname="src/pages/catalog/ProductsPage.inlineCreate.test.tsx" name="ProductsPage: add a category or brand inside the product form &gt; adds a brand and selects it" time="0.049361695">
+        </testcase>
+        <testcase classname="src/pages/catalog/ProductsPage.inlineCreate.test.tsx" name="ProductsPage: add a category or brand inside the product form &gt; shows the server error and keeps the box open" time="0.026360898">
+        </testcase>
+        <testcase classname="src/pages/catalog/ProductsPage.inlineCreate.test.tsx" name="ProductsPage: add a category or brand inside the product form &gt; does not save an empty name" time="0.025033764">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/catalog/ProductsPage.test.tsx" timestamp="2026-12-18T18:03:11.497Z" hostname="runnervmdxvd2" tests="2" failures="0" errors="0" skipped="0" time="0.187246103">
+        <testcase classname="src/pages/catalog/ProductsPage.test.tsx" name="ProductsPage &gt; loads the first page, then the next page" time="0.096844964">
+        </testcase>
+        <testcase classname="src/pages/catalog/ProductsPage.test.tsx" name="ProductsPage &gt; keeps &quot;price includes GST&quot; when a product is edited" time="0.089038473">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/catalog/UnitsPage.test.tsx" timestamp="2026-12-18T18:03:11.498Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.099162716">
+        <testcase classname="src/pages/catalog/UnitsPage.test.tsx" name="UnitsPage &gt; lists active and inactive units" time="0.044491718">
+        </testcase>
+        <testcase classname="src/pages/catalog/UnitsPage.test.tsx" name="UnitsPage &gt; adds a unit" time="0.022400798">
+        </testcase>
+        <testcase classname="src/pages/catalog/UnitsPage.test.tsx" name="UnitsPage &gt; edits the name but not the code" time="0.025611665">
+        </testcase>
+        <testcase classname="src/pages/catalog/UnitsPage.test.tsx" name="UnitsPage &gt; shows only the list to a cashier" time="0.005299675">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/inventory/StockEntryPage.test.tsx" timestamp="2026-12-18T18:03:11.498Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.233215917">
+        <testcase classname="src/pages/inventory/StockEntryPage.test.tsx" name="StockEntryPage item search &gt; searches only after 2 letters" time="0.103853444">
+        </testcase>
+        <testcase classname="src/pages/inventory/StockEntryPage.test.tsx" name="StockEntryPage item search &gt; fills the last cost price of the chosen item" time="0.081528163">
+        </testcase>
+        <testcase classname="src/pages/inventory/StockEntryPage.test.tsx" name="StockEntryPage item search &gt; leaves the cost at 0 and tells the user when it cannot be loaded" time="0.024817416">
+        </testcase>
+        <testcase classname="src/pages/inventory/StockEntryPage.test.tsx" name="StockEntryPage item search &gt; lets the user choose another item" time="0.020813259">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/inventory/StockEntryPage.units.test.tsx" timestamp="2026-12-18T18:03:11.499Z" hostname="runnervmdxvd2" tests="2" failures="0" errors="0" skipped="0" time="0.215913733">
+        <testcase classname="src/pages/inventory/StockEntryPage.units.test.tsx" name="StockEntryPage units &gt; sends a quantity in boxes as enteredQuantity with the unit" time="0.152273848">
+        </testcase>
+        <testcase classname="src/pages/inventory/StockEntryPage.units.test.tsx" name="StockEntryPage units &gt; sends the base quantity as before when the base unit is used" time="0.061781309">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/returns/ProcessExchangePage.test.tsx" timestamp="2026-12-18T18:03:11.499Z" hostname="runnervmdxvd2" tests="7" failures="0" errors="0" skipped="0" time="0.005856754">
+        <testcase classname="src/pages/returns/ProcessExchangePage.test.tsx" name="computeExchangeTotals - A03 reported scenario (GST-exclusive replacement) &gt; prices the replacement GST-inclusive at ₹1,680.00, not the pre-tax ₹1,500.00" time="0.002420815">
+        </testcase>
+        <testcase classname="src/pages/returns/ProcessExchangePage.test.tsx" name="computeExchangeTotals - A03 reported scenario (GST-exclusive replacement) &gt; computes the difference as ₹1,261.05, matching the backend customerOwes — not the previously-reported ₹1,081.05" time="0.000432036">
+        </testcase>
+        <testcase classname="src/pages/returns/ProcessExchangePage.test.tsx" name="computeExchangeTotals - A03 reported scenario (GST-exclusive replacement) &gt; auto-filling the payment split with the corrected difference reconciles cleanly (no more false &quot;overpaid by ₹180&quot;)" time="0.000359139">
+        </testcase>
+        <testcase classname="src/pages/returns/ProcessExchangePage.test.tsx" name="computeExchangeTotals - A03 reported scenario (GST-exclusive replacement) &gt; the old pre-tax estimate would have under-collected and been correctly rejected as short, demonstrating the bug was real" time="0.000381301">
+        </testcase>
+        <testcase classname="src/pages/returns/ProcessExchangePage.test.tsx" name="computeExchangeTotals - GST-inclusive replacement &gt; does not double-tax a replacement whose price already includes GST" time="0.000250208">
+        </testcase>
+        <testcase classname="src/pages/returns/ProcessExchangePage.test.tsx" name="computeExchangeTotals - zero-GST replacement &gt; charges no GST when the replacement variant has gstRate 0" time="0.000189559">
+        </testcase>
+        <testcase classname="src/pages/returns/ProcessExchangePage.test.tsx" name="computeExchangeTotals - no replacement selected &gt; returns a zero estimate and a negative difference equal to -returnValue" time="0.000280473">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/settings/SettingsPage.test.tsx" timestamp="2026-12-18T18:03:11.500Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.087334138">
+        <testcase classname="src/pages/settings/SettingsPage.test.tsx" name="SettingsPage &gt; lets a cashier change only personal settings" time="0.048911347">
+        </testcase>
+        <testcase classname="src/pages/settings/SettingsPage.test.tsx" name="SettingsPage &gt; shows the value and where it comes from" time="0.00758513">
+        </testcase>
+        <testcase classname="src/pages/settings/SettingsPage.test.tsx" name="SettingsPage &gt; clears a personal setting with null" time="0.017976111">
+        </testcase>
+        <testcase classname="src/pages/settings/SettingsPage.test.tsx" name="SettingsPage &gt; lets the owner choose all shops" time="0.010979828">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/billing/creditSaleValidator.test.ts" timestamp="2026-12-18T18:03:11.501Z" hostname="runnervmdxvd2" tests="6" failures="0" errors="0" skipped="0" time="0.005798599">
+        <testcase classname="src/services/billing/creditSaleValidator.test.ts" name="getCreditSaleError (G-02) &gt; allows a sale wholly on credit (no payments)" time="0.002056669">
+        </testcase>
+        <testcase classname="src/services/billing/creditSaleValidator.test.ts" name="getCreditSaleError (G-02) &gt; allows part payment that leaves a positive credit portion" time="0.000370095">
+        </testcase>
+        <testcase classname="src/services/billing/creditSaleValidator.test.ts" name="getCreditSaleError (G-02) &gt; rejects payments that cover the whole bill" time="0.00029858">
+        </testcase>
+        <testcase classname="src/services/billing/creditSaleValidator.test.ts" name="getCreditSaleError (G-02) &gt; rejects a zero/negative split" time="0.000494469">
+        </testcase>
+        <testcase classname="src/services/billing/creditSaleValidator.test.ts" name="getCreditSaleError (G-02) &gt; still applies tender field rules" time="0.000427379">
+        </testcase>
+        <testcase classname="src/services/billing/creditSaleValidator.test.ts" name="getCreditSaleError (G-02) &gt; rejects a zero grand total" time="0.000303928">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/billing/discountThreshold.test.ts" timestamp="2026-12-18T18:03:11.502Z" hostname="runnervmdxvd2" tests="9" failures="0" errors="0" skipped="0" time="0.007908626">
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="requiresManagerApproval — per-component &gt; returns false for undefined type" time="0.002018031">
+        </testcase>
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="requiresManagerApproval — per-component &gt; returns false for percentage discounts at or below 10%" time="0.000595337">
+        </testcase>
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="requiresManagerApproval — per-component &gt; returns true for percentage discounts above 10%" time="0.000252091">
+        </testcase>
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="requiresManagerApproval — per-component &gt; returns false for fixed discounts of 10% or below of base" time="0.000566584">
+        </testcase>
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="requiresManagerApproval — per-component &gt; returns true for fixed discounts above 10% of base — closes the bypass" time="0.000240494">
+        </testcase>
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="requiresManagerApproval — per-component &gt; returns false when base is zero, negative, or non-finite" time="0.000225342">
+        </testcase>
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="requiresManagerApproval — per-component &gt; returns false for non-finite or negative discount values" time="0.000514037">
+        </testcase>
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="approvalReason &gt; percentage: mentions the value and the limit" time="0.000538713">
+        </testcase>
+        <testcase classname="src/services/billing/discountThreshold.test.ts" name="approvalReason &gt; fixed: mentions the raw amount, the effective percent, and the limit" time="0.000779127">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/billing/paymentValidator.test.ts" timestamp="2026-12-18T18:03:11.503Z" hostname="runnervmdxvd2" tests="19" failures="0" errors="0" skipped="0" time="0.008738026">
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - sum checks &gt; rejects empty splits" time="0.00215986">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - sum checks &gt; rejects non-positive amounts" time="0.000443453">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - sum checks &gt; rejects when sum exceeds grand total" time="0.000280342">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - sum checks &gt; rejects when sum is short of grand total" time="0.000387651">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - sum checks &gt; accepts when sum matches within tolerance" time="0.000222478">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - cash tender &gt; requires cashReceived for cash" time="0.000240654">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - cash tender &gt; rejects cashReceived less than amount" time="0.000248406">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - cash tender &gt; accepts cashReceived equal to amount (no change)" time="0.000212743">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - cash tender &gt; accepts cashReceived greater than amount (with change)" time="0.000242798">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - cash tender &gt; rejects inconsistent changeGiven" time="0.000416112">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - UPI and Card &gt; requires referenceNumber for UPI" time="0.000335173">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - UPI and Card &gt; requires operator for UPI" time="0.000200516">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - UPI and Card &gt; rejects whitespace-only reference or operator" time="0.000185893">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - UPI and Card &gt; accepts UPI with reference and operator" time="0.000109922">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - UPI and Card &gt; accepts Card with reference and operator" time="0.000129201">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - mixed splits &gt; accepts cash + UPI split when both valid" time="0.000119326">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="getReconciliationError - mixed splits &gt; rejects mixed split when only the UPI half is invalid" time="0.000145915">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="isReconciled &gt; returns true for fully valid single cash split" time="0.000216128">
+        </testcase>
+        <testcase classname="src/services/billing/paymentValidator.test.ts" name="isReconciled &gt; returns false when tender rules fail" time="0.000104124">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/billing/priceOverride.test.ts" timestamp="2026-12-18T18:03:11.506Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.00389803">
+        <testcase classname="src/services/billing/priceOverride.test.ts" name="priceOverride &gt; uses the override when set, else the catalogue price" time="0.001495913">
+        </testcase>
+        <testcase classname="src/services/billing/priceOverride.test.ts" name="priceOverride &gt; detects any overridden line" time="0.000226563">
+        </testcase>
+        <testcase classname="src/services/billing/priceOverride.test.ts" name="priceOverride &gt; parses typed prices: blank clears, invalid is null" time="0.000579523">
+        </testcase>
+        <testcase classname="src/services/billing/priceOverride.test.ts" name="selling rates &gt; uses the rate as list price and the override above it" time="0.000279592">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/billing/saleCalculator.test.ts" timestamp="2026-12-18T18:03:11.506Z" hostname="runnervmdxvd2" tests="5" failures="0" errors="0" skipped="0" time="0.005509864">
+        <testcase classname="src/services/billing/saleCalculator.test.ts" name="calculateSale - GST-exclusive single line (A03 exchange scenario) &gt; computes the exact ₹1,500 @ 12% GST-exclusive case from the A03 report: net 1500.00, tax 180.00, grand total 1680.00" time="0.003039166">
+        </testcase>
+        <testcase classname="src/services/billing/saleCalculator.test.ts" name="calculateSale - GST-exclusive single line (A03 exchange scenario) &gt; scales with quantity" time="0.000239833">
+        </testcase>
+        <testcase classname="src/services/billing/saleCalculator.test.ts" name="calculateSale - GST-inclusive single line &gt; backs GST out of a tax-inclusive price instead of adding it on top" time="0.000276437">
+        </testcase>
+        <testcase classname="src/services/billing/saleCalculator.test.ts" name="calculateSale - zero-GST single line &gt; charges no tax when gstRate is 0" time="0.000159595">
+        </testcase>
+        <testcase classname="src/services/billing/saleCalculator.test.ts" name="calculateSale - zero-GST single line &gt; charges no tax when gstRate is 0 even if marked tax-inclusive" time="0.000155238">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/billing/salesService.recovery.test.ts" timestamp="2026-12-18T18:03:11.507Z" hostname="runnervmdxvd2" tests="3" failures="0" errors="0" skipped="0" time="0.007674081">
+        <testcase classname="src/services/billing/salesService.recovery.test.ts" name="C2 Correction A (final) — unresolved operation identity &gt; lost response (5xx) preserves the original key across a changed cart" time="0.004048803">
+        </testcase>
+        <testcase classname="src/services/billing/salesService.recovery.test.ts" name="C2 Correction A (final) — unresolved operation identity &gt; lost response (network error) preserves the original key across a changed cart" time="0.000710977">
+        </testcase>
+        <testcase classname="src/services/billing/salesService.recovery.test.ts" name="C2 Correction A (final) — unresolved operation identity &gt; after a successful post, the next sale uses a NEW key" time="0.001157104">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/billing/salesService.test.ts" timestamp="2026-12-18T18:03:11.507Z" hostname="runnervmdxvd2" tests="6" failures="0" errors="0" skipped="0" time="0.005640136">
+        <testcase classname="src/services/billing/salesService.test.ts" name="salesService idempotency signature (DEF-C1-07) &gt; reuses the same key even when payment method changes after a failed attempt (C2 Correction A)" time="0.002585337">
+        </testcase>
+        <testcase classname="src/services/billing/salesService.test.ts" name="salesService idempotency signature (DEF-C1-07) &gt; reuses the same key even when item quantity changes after a failed attempt (C2 Correction A)" time="0.000365157">
+        </testcase>
+        <testcase classname="src/services/billing/salesService.test.ts" name="salesService idempotency signature (DEF-C1-07) &gt; reuses the same key even when a discount changes after a failed attempt (C2 Correction A)" time="0.000299391">
+        </testcase>
+        <testcase classname="src/services/billing/salesService.test.ts" name="salesService idempotency signature (DEF-C1-07) &gt; reuses the same key when the exact same cart is retried after failure" time="0.000395693">
+        </testcase>
+        <testcase classname="src/services/billing/salesService.test.ts" name="salesService idempotency signature (DEF-C1-07) &gt; produces the same key regardless of key order" time="0.000405057">
+        </testcase>
+        <testcase classname="src/services/billing/salesService.test.ts" name="salesService idempotency signature (DEF-C1-07) &gt; clears the key after a successful post" time="0.000338078">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/organization/accessExpiry.test.ts" timestamp="2026-12-18T18:03:11.508Z" hostname="runnervmdxvd2" tests="3" failures="0" errors="0" skipped="0" time="0.003529669">
+        <testcase classname="src/services/organization/accessExpiry.test.ts" name="access expiry &gt; an empty date means no expiry" time="0.001376267">
+        </testcase>
+        <testcase classname="src/services/organization/accessExpiry.test.ts" name="access expiry &gt; access works until the end of the chosen day" time="0.000691108">
+        </testcase>
+        <testcase classname="src/services/organization/accessExpiry.test.ts" name="access expiry &gt; refuses yesterday but accepts today" time="0.000220104">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/organization/organizationValidator.test.ts" timestamp="2026-12-18T18:03:11.508Z" hostname="runnervmdxvd2" tests="4" failures="0" errors="0" skipped="0" time="0.005186079">
+        <testcase classname="src/services/organization/organizationValidator.test.ts" name="getOrganizationError &gt; needs a name" time="0.001856013">
+        </testcase>
+        <testcase classname="src/services/organization/organizationValidator.test.ts" name="getOrganizationError &gt; accepts a legal entity without GSTIN or code" time="0.000541768">
+        </testcase>
+        <testcase classname="src/services/organization/organizationValidator.test.ts" name="getOrganizationError &gt; checks the GSTIN shape" time="0.000457394">
+        </testcase>
+        <testcase classname="src/services/organization/organizationValidator.test.ts" name="getOrganizationError &gt; checks the code for shops, godowns and counters" time="0.000558473">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/purchaseReturns/purchaseReturnValidator.test.ts" timestamp="2026-12-18T18:03:11.509Z" hostname="runnervmdxvd2" tests="6" failures="0" errors="0" skipped="0" time="0.005905997">
+        <testcase classname="src/services/purchaseReturns/purchaseReturnValidator.test.ts" name="getPurchaseReturnError &gt; accepts a quantity within the remaining eligible quantity" time="0.001905195">
+        </testcase>
+        <testcase classname="src/services/purchaseReturns/purchaseReturnValidator.test.ts" name="getPurchaseReturnError &gt; blocks more than the remaining eligible quantity" time="0.000484644">
+        </testcase>
+        <testcase classname="src/services/purchaseReturns/purchaseReturnValidator.test.ts" name="getPurchaseReturnError &gt; blocks more than the stock on hand" time="0.00023059">
+        </testcase>
+        <testcase classname="src/services/purchaseReturns/purchaseReturnValidator.test.ts" name="getPurchaseReturnError &gt; requires at least one line" time="0.000515639">
+        </testcase>
+        <testcase classname="src/services/purchaseReturns/purchaseReturnValidator.test.ts" name="getPurchaseReturnError &gt; requires a reason and manager approval" time="0.000411416">
+        </testcase>
+        <testcase classname="src/services/purchaseReturns/purchaseReturnValidator.test.ts" name="getPurchaseReturnError &gt; rejects negative or malformed quantities" time="0.000368583">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/returns/returnsService.exchangeIdempotency.test.ts" timestamp="2026-12-18T18:03:11.510Z" hostname="runnervmdxvd2" tests="5" failures="0" errors="0" skipped="0" time="0.010175604">
+        <testcase classname="src/services/returns/returnsService.exchangeIdempotency.test.ts" name="returnsService.processExchange idempotency (C4 Step 5.4) &gt; sends an Idempotency-Key header" time="0.003506453">
+        </testcase>
+        <testcase classname="src/services/returns/returnsService.exchangeIdempotency.test.ts" name="returnsService.processExchange idempotency (C4 Step 5.4) &gt; lost response (5xx) keeps the key and the retry reuses it" time="0.001770478">
+        </testcase>
+        <testcase classname="src/services/returns/returnsService.exchangeIdempotency.test.ts" name="returnsService.processExchange idempotency (C4 Step 5.4) &gt; network failure (no response) keeps the key" time="0.000456232">
+        </testcase>
+        <testcase classname="src/services/returns/returnsService.exchangeIdempotency.test.ts" name="returnsService.processExchange idempotency (C4 Step 5.4) &gt; definite rejection (4xx) clears the key so the next attempt is new" time="0.002071861">
+        </testcase>
+        <testcase classname="src/services/returns/returnsService.exchangeIdempotency.test.ts" name="returnsService.processExchange idempotency (C4 Step 5.4) &gt; does not touch the pending sale key" time="0.00042056">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/settings/settingScopes.test.ts" timestamp="2026-12-18T18:03:11.510Z" hostname="runnervmdxvd2" tests="3" failures="0" errors="0" skipped="0" time="0.004038468">
+        <testcase classname="src/services/settings/settingScopes.test.ts" name="buildOwnerScopes &gt; always offers all shops" time="0.00173843">
+        </testcase>
+        <testcase classname="src/services/settings/settingScopes.test.ts" name="buildOwnerScopes &gt; lists each legal entity, shop and counter" time="0.000738257">
+        </testcase>
+        <testcase classname="src/services/settings/settingScopes.test.ts" name="buildOwnerScopes &gt; works for a legal entity without shops" time="0.00022421">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shop/selectShop.test.ts" timestamp="2026-12-18T18:03:11.511Z" hostname="runnervmdxvd2" tests="5" failures="0" errors="0" skipped="0" time="0.003649695">
+        <testcase classname="src/shop/selectShop.test.ts" name="selectShop &gt; uses the saved shop when it is still allowed" time="0.001618725">
+        </testcase>
+        <testcase classname="src/shop/selectShop.test.ts" name="selectShop &gt; ignores a saved shop the user can no longer see" time="0.000232692">
+        </testcase>
+        <testcase classname="src/shop/selectShop.test.ts" name="selectShop &gt; picks the only shop automatically" time="0.000184662">
+        </testcase>
+        <testcase classname="src/shop/selectShop.test.ts" name="selectShop &gt; does not guess when there are several shops" time="0.000166866">
+        </testcase>
+        <testcase classname="src/shop/selectShop.test.ts" name="selectShop &gt; returns null when the user has no shop" time="0.000165744">
+        </testcase>
+    </testsuite>
+</testsuites>

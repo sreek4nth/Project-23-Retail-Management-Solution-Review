@@ -1,0 +1,13 @@
+commit=33c14da7868a37cf845c2004c198edbebb6e80a6
+retail-api:33c14da7868a37cf845c2004c198edbebb6e80a6 id=sha256:2ee5422fb9fd10c9716e3016846e3ba6ee62f4b0b28af833a8c382ebf22d837b created=2026-12-18T18:05:44.632276226Z
+retail-migrator:33c14da7868a37cf845c2004c198edbebb6e80a6 id=sha256:08fb7dd8366bf6e6872f7032094b9f591f4694c940087b4c842104945bb67c4e created=2026-12-18T18:06:00.261575701Z
+
+REPOSITORY                                   TAG                                        DIGEST                                                                    IMAGE ID       CREATED                  SIZE
+retail-migrator                              33c14da7868a37cf845c2004c198edbebb6e80a6   <none>                                                                    08fb7dd8366b   Less than a second ago   372MB
+retail-api                                   33c14da7868a37cf845c2004c198edbebb6e80a6   <none>                                                                    2ee5422fb9fd   16 seconds ago           247MB
+ghcr.io/github/gh-aw-firewall/squid          latest                                     sha256:ccc189ace632f3f42fa2ee1e77feb67d438e0975c591520da3f473c132e6216d   4c45093b75f9   2 weeks ago              57.3MB
+ghcr.io/github/gh-aw-firewall/agent          latest                                     sha256:fef2443688fc8991d995b935963ef82cec704a867d5e53146f13e86819484059   6e8b1a030c06   2 weeks ago              1.04GB
+ghcr.io/github/gh-aw-firewall/api-proxy      latest                                     sha256:3293e5813a4e51bf1c5a1b22a762a25033d3ccc5f3582acb2572ad68045ce0e7   00a76fa7c38c   2 weeks ago              376MB
+ghcr.io/github/gh-aw-mcpg                    latest                                     sha256:3f6567e6db31d820e43031fa17a745e5a056fd074604192a884ac12a443ff5c1   bb046d3e0e67   2 weeks ago              187MB
+ghcr.io/dependabot/dependabot-updater-core   latest                                     sha256:b2d988a0d27059fb36c3c5fe804b2e075844efb8959cfee9aee7ece7bdfaf2c0   151f0aecd116   3 weeks ago              846MB
+ghcr.io/github/github-mcp-server             latest                                     sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6   f590a28965b6   3 weeks ago              51.1MB
