@@ -10,7 +10,7 @@ Prepared 18 Dec 2026 by the FDE engineer (Sreekanth) with the AI developer. This
 | W1 start | `d134166` "Import accepted C4 baseline unchanged" (old ID `dc3319e`, see `CREDENTIAL_REMOVAL_COMMIT_MAP.md`) |
 | **Final tested commit** | `33c14da7868a37cf845c2004c198edbebb6e80a6` (`main`, merge of PR #20) |
 | Final CI run | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Code/actions/runs/50356030210 (push to `main`, Success) |
-| Evidence | `w1/ci-evidence/main-33c14da/` (backend TRX, migrations log, frontend JUnit, container smoke, Repomix hash and file lists) |
+| Evidence | `w1/ci-evidence/main-33c14da/` (backend TRX, migrations log, frontend JUnit, container smoke, Repomix hash and file lists); `w1/manual-check-2026-12-19/` (manual check of the complete application, 24 screenshots) |
 | Repomix | `code-repomix-33c14da….xml`, SHA-256 `7da1df3d96277e8ea6cd821e82602b55915156d7579450027c4c45934301a721`, 1,040 of 1,142 tracked files, security check clean |
 | Backend tests | **628 / 628** passed, none skipped (W0 baseline 491; slice 1 512) |
 | Migrations | **52** on a fresh database (C4 43 + 9 W1) |
@@ -93,14 +93,14 @@ PR numbers restarted when the repository was re-created on 16 Dec (credential re
 
 ## 6. Gap register
 
-`gap-analysis/GAP_REGISTER.csv`: GAP-W1-001 to GAP-W1-030. Fixed in W1: 022, 029. Open decisions: 018 (hosting), 024 (cost visibility), 028 (MFA). Planned later: 021, 026, 027 and the W2/W3/W5 items. New with this submission: **GAP-W1-030** (CI uses .NET SDK 11.0.100 although `10.0.x` is requested; no `global.json`).
+`gap-analysis/GAP_REGISTER.csv`: GAP-W1-001 to GAP-W1-036. Fixed in W1: 022, 029. Open decisions: 018 (hosting), 024 (cost visibility), 028 (MFA). Planned later: 021, 026, 027 and the W2/W3/W5 items. New with this submission: **GAP-W1-030** (CI uses .NET SDK 11.0.100 although `10.0.x` is requested; no `global.json`) and **GAP-W1-031 to 036** from the manual check (menu icon, page padding, stale Rates help text, receipt name, no return to login on 401, UTC times in support audit text). All non-blocking; no fix made.
 
 Status note for the reviewer: GAP-W1-008 to 017 still say "implemented on branch w1/slice-1-cloud-readiness … not closed". That branch was merged (`fd640a6`), and the same checks pass in the final run. The statuses are left unchanged for the reviewer to decide.
 
 ## 7. What is not verified
 
 1. All test results are CI (GitHub-hosted runner) and the engineer laptop. No independent reviewer run yet.
-2. **Manual run of the complete application (real API and database) on the engineer laptop for the final commit: PENDING.** Screens were checked per slice in a browser against a mocked API (AI developer); CI smoke checks that the API starts, the SPA is served and the API needs login.
+2. Manual run of the complete application (real API and local PostgreSQL) on the engineer laptop for `33c14da`: **DONE 19 Dec 2026**, `w1/manual-check-2026-12-19/W1_MANUAL_CHECK.md` (16 workflow steps passed; 6 non-blocking findings GAP-W1-031 to 036; one rule, brand-required refusal, not tried manually). Before that, screens were checked per slice in a browser against a mocked API.
 3. Search performance at the agreed catalogue size (GAP-W0-002) is not measured.
 4. All values that depend on DEC-01/03/04/06/10 are configuration or test data only.
 
