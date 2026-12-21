@@ -54,3 +54,9 @@
 | W2-8 | Stock movements, count approval, minimum stock | NR-14/15; W2-03 |
 | W2-9 | Estimate/invoice PDF and print preview | NR-21; W2-04 |
 | W2-10 | Keyboard flows; W2-01..08 run; manual check; Repomix; one review | UX-03; W2-05 |
+
+## Slice log
+
+| Slice | Code commit / PR / merge | CI on merge | Gaps |
+|---|---|---|---|
+| W2-1 billing integrity | `1a05ccd` / PR #21 / `bdabd39` | backend 630/630 (0 skipped), 52 migrations, frontend 207/207 | Closed GAP-W0-001, W0-005, W0-006, W1-034. Opened GAP-W2-004 (receipt return text, DEC-09). Disclosed addition: Products page search timer no longer undoes a quick "Next" click (regression test). |
