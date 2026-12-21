@@ -60,3 +60,7 @@
 | Slice | Code commit / PR / merge | CI on merge | Gaps |
 |---|---|---|---|
 | W2-1 billing integrity | `1a05ccd` / PR #21 / `bdabd39` | backend 630/630 (0 skipped), 52 migrations, frontend 207/207 | Closed GAP-W0-001, W0-005, W0-006, W1-034. Opened GAP-W2-004 (receipt return text, DEC-09). Disclosed addition: Products page search timer no longer undoes a quick "Next" click (regression test). |
+| W2-2a shop and counter on transactions | `ca1ca9c`+`e9c3f55` / PR #22 / `2841e11` | backend 634/634, 53 migrations (W2_ShopCounterOnTransactions), frontend 214/214 | GAP-W1-021 partly fixed (godown stock -> W2-8). Disclosed: Refund check done here (planned W2-3); my-scope lists active counters; held bills not stamped (posting is checked). Opened GAP-W2-005 (no staff user creation), GAP-W2-006 (anonymous signup, escalated), GAP-W2-007 (collections/supplier payments not shop-scoped). |
+| W2-2b safe retry for returns | `875e8d7` / PR #23 / `33997f1` | backend 636/636, 53 migrations, frontend 217/217 | GAP-W2-003 closed (failed/uncertain view -> W2-7); wording about sale key corrected. |
+
+Plan change (21 Dec 2026): godown stock (was W2-2c) and the ManageStock check move to W2-8 (same requirement NR-14), so units in billing (W2-4) and rate integrity (W2-5) follow sir's priority order.
