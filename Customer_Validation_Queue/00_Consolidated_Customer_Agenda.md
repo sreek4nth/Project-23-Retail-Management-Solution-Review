@@ -31,3 +31,20 @@ NO_NEW_CUSTOMER_QUESTIONS. W0 findings that need customer input are already cove
 | DEC-10 Cloud/migration | Owner + accountant | Blocking for hosting/migration | Before approved hosting or migration | Catalogue size/volume needed for NR-04 search performance (GAP-W0-002) | NONE |
 
 Status: all open; none treated as approved. NO_NEW_CUSTOMER_QUESTIONS for W0.
+
+## W2 (20 Dec 2026): decisions W2 depends on, with development defaults
+
+Development continues without waiting (reviewer W2 decision item 7). Defaults are for development and synthetic tests only; they are not customer rules.
+
+| Decision | Owner | Classification | Dependent gate | Development default (fallback) |
+|---|---|---|---|---|
+| DEC-01 Shops/GST entities | Owner + accountant | Blocking for cross-entity posting | Cross-entity transactions | Each shop posts under its one legal entity; cross-entity excluded |
+| DEC-02 Estimates (selected lines, repeats) | Owner | Blocking for final estimate rules | W2-01 acceptance with customer data | Any subset of lines may be converted; each estimate line converts at most once |
+| DEC-03 Rate names/precedence | Owner | Blocking for price precedence | W2-07 | W1 settings (`catalog.rate_name_1..5`); cashier cannot choose rate by default |
+| DEC-04 Purchase costing | Owner + accountant | Blocking for costing rules | W3 | Unchanged C4 costing |
+| DEC-06 Stock/units/minimums | Owner/operator | Blocking for real stock conversion | W2-03/04 | Exact unit conversion; existing stock moved to a default godown per shop |
+| DEC-07 FY invoice numbering | Owner + accountant | Blocking for numbering change | W2-07 year rollover | **No numbering change**: existing C4 series kept; invoices record shop and counter |
+| DEC-09 Print/receipt layout | Operator | Blocking for print sign-off | W5 | Basic PDF/print preview; approved store identity from configuration |
+| DEC-10 Hosting/migration | Owner + accountant | Blocking for hosting | B5 / W6 | Isolated compose only |
+| Cost-price visibility (GAP-W1-024) | Owner | Needs confirmation | W2-3 | Hidden server-side unless explicitly permitted |
+| MFA mechanism (GAP-W1-028) | Owner | Production gate | W6/W7 | Not built; gate retained |
