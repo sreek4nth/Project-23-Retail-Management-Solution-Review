@@ -7,9 +7,9 @@
 | Code repository | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Code (public) |
 | Review repository | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Review (public) |
 | Accepted start SHA | `33c14da7868a37cf845c2004c198edbebb6e80a6` (W1 final; Repomix SHA-256 `7da1df3d…a721`, 1,040 files) |
-| Final tested SHA | pending |
-| Instructions repository URL / full SHA | **UNRESOLVED** (not supplied) |
-| Product Owner / reviewer | **UNRESOLVED** (reviewer posts as maintainer `me2unni`) |
+| Final tested SHA | `6b6e5daa2e479d6f54f52381df8c8f5e3705e9f6` (PR #36, CI run #117). Repomix archive SHA-256 `4451f64df2fad857be2fede2c76a3ec604845e3b523f3d8e7d4ab3333261e001`; extracted Repomix XML SHA-256 `2a0ec95e389db89c1fc70076f337e01b753b40278c53aff6b4df3c0cbc1b455a` (two different values: archive vs XML); 1,126 files |
+| Instructions repository URL / full SHA | **UNRESOLVED** - maintainer-owned governance item (W2 review decision section 9); not supplied |
+| Product Owner / reviewer | **UNRESOLVED** - maintainer-owned governance item (W2 review decision section 9); reviewer posts as maintainer `me2unni` |
 | Mandatory inputs read | Set 01 W2 feeder and validation cases W2-01..08; Set 02/03/04 as applicable; **Progressive UI/UX Feeder v1.0** (20 Dec 2026, mandatory supplement; Section 10 prompt appended) |
 | Set 05 | Received 20 Dec 2026: `Retail_Management_Solution_Set_05_GitHub_Workstream_Posts_W0-W7_v1.2.0.zip`, SHA-256 `90aa5531633ed87f16252a39ec8e34756497b25c4dacf02c43deb90c514368f7` (archive provenance; not a Git commit). Completion comment will use `98_Workstream_Completion_Comment_Template.md` |
 | Execution | AS WRITTEN (no split or sequence change requested) |
@@ -81,3 +81,22 @@ Development defaults used in W2-8 (DEC-06 not approved, in Customer_Validation_Q
 Development defaults used in W2-6 (DEC-02 not approved, in Customer_Validation_Queue): any subset of lines may be billed, each line once; estimates do not reserve stock and do not expire; a billed line cannot be edited (copy the estimate instead); no price override on estimate lines.
 
 Plan change (21 Dec 2026): godown stock (was W2-2c) and the ManageStock check move to W2-8 (same requirement NR-14), so units in billing (W2-4) and rate integrity (W2-5) follow sir's priority order.
+
+## W2 review decision (21 Dec 2026, discussion #3)
+
+**PASS WITH ACCEPTED LIMITATIONS - W3 PROGRESSION AUTHORIZED.** Accepted W1 baseline `33c14da7868a37cf845c2004c198edbebb6e80a6`; W2 final tested commit `6b6e5daa2e479d6f54f52381df8c8f5e3705e9f6` (main, PR #36, CI run #117). Reviewer verified: backend 650/650, frontend 258/258, 59 PostgreSQL migrations, production build, container smoke test, Repomix 1,126 files, archive SHA-256 verified, direct source and test inspection.
+
+Reviewer disposition by check (recorded as given; limitations are **not** converted to PASS):
+
+| Check | Reviewer disposition | Carried as |
+|---|---|---|
+| W2-01 | PARTIAL - 20-line, mixed-tender and applicable charge scenarios outstanding | GAP-W2-010, GAP-W2-011 |
+| W2-02 | PASS | - |
+| W2-03 | PARTIAL - direct godown receiving and receiving-scope authorization open | GAP-W2-009 (W3-1) |
+| W2-04 | PASS for tested scenarios; estimate issuer snapshot limitation retained | GAP-W2-012 |
+| W2-05 | PARTIAL - integrated failure-state and usability evidence outstanding | GAP-W2-016 |
+| W2-06 | PARTIAL - previous-price and remaining integrated scenarios | GAP-W2-013 |
+| W2-07 | PARTIAL - year rollover and backdating NOT_RUN pending DEC-07 | GAP-W2-015 |
+| W2-08 | PARTIAL - remaining operator-facing filters and diagnostic scenarios | GAP-W2-014 |
+
+Gap targets set by the reviewer are recorded in `gap-analysis/GAP_REGISTER.csv` (approval_ref "W2 review decision 21 Dec 2026"). Reviewer instruction kept for W3: do not enable receiving workflows for unauthorized shop scopes while GAP-W2-009 is open. Manual evidence (developer-reported) published in `w2/manual-check-2026-12-21/` (README index, PDF, 14 screenshots). The safeguards acknowledged in section 4 (tax-inclusive billing fix, estimate lineage, concurrent conversion protection, deterministic locking, return replay, duplicate-posting prevention, operation status, server-side cost visibility, shop/counter enforcement) are to be preserved in later phases; applicable inherited defects shared with Project 24 in `shared/P23_to_P24_W2_findings.md`.

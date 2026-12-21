@@ -57,3 +57,31 @@ W2-8 (21 Dec 2026) adds these questions under DEC-06 (development defaults, not 
 | DEC-06b Selling with no stock at the shop | Owner | Blocking for shop stock rule | W2-03 | Allowed: the sale is checked against the business stock; the shop shows below zero in red |
 | DEC-06c Who approves a stock count | Owner | Needs confirmation | W2-03 | Owner or manager with stock permission; not the person who counted (owner may) |
 | DEC-06d Receiving at a godown | Operator | Needs confirmation | GAP-W2-009 | Receive at the main place, then transfer |
+
+## W2 review decision (21 Dec 2026): retained
+
+Reviewer: retain DEC-01, DEC-02, DEC-03, DEC-04, DEC-06 (including the supplementary unit questions DEC-06a..06d), DEC-07, DEC-09 and DEC-10, plus cost-price visibility and MFA mechanism confirmation. Development defaults remain acceptable for isolated synthetic testing only; they are **not** approved commercial policies. All rows above stay open.
+
+## W3 entry (21 Dec 2026): questions W3 depends on, with development defaults
+
+W3 post: "Implement approved DEC-04/05/06 ... do not guess whether discounts stack or which tax is recoverable." None is approved. Development continues on synthetic data; each rule below is built as a setting with no assumed customer value, and every W3 check depending on it stays PARTIAL until the answer and an accountant-approved worksheet are recorded.
+
+| Question | Owner | Classification | Dependent gate | Development default (fallback) |
+|---|---|---|---|---|
+| DEC-04a Free quantity: cost basis of free units (spread over paid + free, or zero cost) | Accountant | Blocking for costing | W3-01 | Setting; synthetic worksheet marked "not approved" |
+| DEC-04b Bill (trade) discount and scheme discount: do they stack, and in which order | Accountant | Blocking for costing | W3-01 | Setting; no stacking assumed |
+| DEC-04c Freight and other charges: allocated by value or by quantity; part of stock cost or expense | Accountant | Blocking for costing | W3-01 | Setting; synthetic worksheet |
+| DEC-04d Recoverable tax (GST input credit): which tax is excluded from stock cost | Accountant | Blocking for costing | W3-01 | Setting; C4 behaviour unchanged until answered |
+| DEC-04e Rounding remainder: which line or account takes it | Accountant | Blocking for costing | W3-01 | Setting; remainder recorded separately, never lost |
+| DEC-04f Later cash discount: credit note, payment discount or cost reduction; time limit | Accountant | Blocking for settlement | W3-02 | Recorded once on the supplier ledger only; no stock cost change |
+| DEC-04g Purchase return cost: original bill cost or current average | Accountant | Blocking for costing | W3-01 | C4 behaviour unchanged |
+| DEC-04h Does a supplier bill change stock cost after the goods receipt | Accountant | Blocking for costing | W3-01 | Setting; C4 behaviour unchanged (receipt cost) |
+| DEC-05a Approved supplier templates: which suppliers and layouts, with sample documents | Operator | Blocking for agreed template posting | W3-03 / W3-05 | Synthetic sample suppliers and documents only |
+| DEC-05b Scan quality accepted for conventional OCR (resolution, pages, file types, size) | Operator | Blocking for scan posting | W3-05 | Limits as settings; synthetic scans |
+| DEC-05c Required fields and mappings; supplier item aliases | Operator | Blocking for template activation | W3-05 | Synthetic mapping per sample |
+| DEC-05d Duplicate and unclear documents: what counts as the same bill; who corrects | Operator | Blocking for intake rules | W3-03 | Same supplier + bill number, or same file checksum, is a duplicate; owner/manager corrects |
+| DEC-05e Paid AI provider: needed or not | Owner | Commercial decision | W3-06 | OFF; fake test provider only; no paid calls |
+| DEC-06d (update) Receiving at a godown | Operator | Needs confirmation | GAP-W2-009 (W3-1) | Receipt place can be chosen where the user has stock permission; default remains the main place |
+| Colourant charge rule (GAP-W2-011) | Owner | Needs decision | W2-01 dependent acceptance | Not built |
+
+NO_NEW_CUSTOMER_QUESTIONS does not apply: the rows above are new for W3.

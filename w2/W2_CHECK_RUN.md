@@ -28,3 +28,8 @@ Menu agrees with server (W1-04, GAP-W1-007): W2-10 hides from cashiers the six m
 2. Keyboard only POS: search, add, choose rate, tender, F9 complete; repeat with a lost connection (stop the API after posting) and retry - one invoice (Operation status shows Posted).
 3. Hold a bill with a customer and an estimate line, recall it, remove a line, complete - one invoice, estimate line marked billed.
 4. Log in as cashier: menu has no manager-only items; Stock count shows no Approve button.
+
+## Reviewer disposition (W2 review decision, 21 Dec 2026)
+
+The reviewer accepted W2 with limitations. Where this run says "PASS with limits", the reviewer's disposition is binding: W2-01, W2-03, W2-05, W2-06, W2-07 and W2-08 are **PARTIAL**; W2-02 is PASS; W2-04 is PASS for the tested scenarios. Outstanding scenarios are carried in the gap register (GAP-W2-009 to GAP-W2-016) for their dependent acceptance or production gates; see `w2/W2_ENTRY_RECORD.md`. Repomix: archive SHA-256 `4451f64df2fad857be2fede2c76a3ec604845e3b523f3d8e7d4ab3333261e001`; extracted XML SHA-256 `2a0ec95e389db89c1fc70076f337e01b753b40278c53aff6b4df3c0cbc1b455a`.
+
