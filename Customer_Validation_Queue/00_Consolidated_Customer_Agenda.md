@@ -48,3 +48,12 @@ Development continues without waiting (reviewer W2 decision item 7). Defaults ar
 | DEC-10 Hosting/migration | Owner + accountant | Blocking for hosting | B5 / W6 | Isolated compose only |
 | Cost-price visibility (GAP-W1-024) | Owner | Needs confirmation | W2-3 | Hidden server-side unless explicitly permitted |
 | MFA mechanism (GAP-W1-028) | Owner | Production gate | W6/W7 | Not built; gate retained |
+
+W2-8 (21 Dec 2026) adds these questions under DEC-06 (development defaults, not customer rules):
+
+| Question | Owner | Classification | Dependent gate | Development default (fallback) |
+|---|---|---|---|---|
+| DEC-06a Where existing stock starts | Owner/operator | Blocking for real stock conversion | W2-03 acceptance | At the main place (first shop by code); move to godowns with a stock transfer. (The W2 entry default said a default godown per shop.) |
+| DEC-06b Selling with no stock at the shop | Owner | Blocking for shop stock rule | W2-03 | Allowed: the sale is checked against the business stock; the shop shows below zero in red |
+| DEC-06c Who approves a stock count | Owner | Needs confirmation | W2-03 | Owner or manager with stock permission; not the person who counted (owner may) |
+| DEC-06d Receiving at a godown | Operator | Needs confirmation | GAP-W2-009 | Receive at the main place, then transfer |
