@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Phase post | W3 · Purchasing costing and supplier document reading (Approval draft). Discussion URL: **TO RECORD** (to be added when the W3 discussion link is confirmed). Content checked 21 Dec 2026 against Set 05 `W3_GitHub_Phase_Post.md`: same text (formatting differences only) |
+| Phase post | W3 · Purchasing costing and supplier document reading (Approval draft). Discussion: https://github.com/Redsky-LLP/Project-23---Retail-Management-Solution/discussions/4. Content checked 21 Dec 2026 against Set 05 `W3_GitHub_Phase_Post.md`: same text (formatting differences only) |
 | Authorization | W2 review 21 Dec 2026: PASS WITH ACCEPTED LIMITATIONS - W3 PROGRESSION AUTHORIZED (discussion #3) |
 | Code repository | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Code (public) |
 | Review repository | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Review (public) |
@@ -13,7 +13,7 @@
 | Product Owner / reviewer | **UNRESOLVED** - maintainer-owned governance item; reviewer posts as maintainer `me2unni` |
 | Set 05 | Archive `Retail_Management_Solution_Set_05_GitHub_Workstream_Posts_W0-W7_v1.2.0.zip`, SHA-256 `90aa5531633ed87f16252a39ec8e34756497b25c4dacf02c43deb90c514368f7` (archive provenance; not a Git commit) |
 | Mandatory inputs read | Set 02 `phase-feeders/W3_Implementation_Feeder.md`; Set 02 `03_Sales_Purchasing_and_Accounts.md` (purchasing and draft intake), `08_Data_API_and_Worked_Contracts.md` (purchase and landed cost; W3 landed-cost worked example; ingestion states), `11_Supplier_Invoice_Template_and_Provider_Contract.md`, `07_Enterprise_UI_UX_and_Workspace_Contract.md` (purchase operator workspace); Set 01 `03_Decision_Register.md` (DEC-04/05/06), `08_Launch_Additions_Traceability.md` (ADM-09, DOC-01..18, ENG-11, OPS-09, OPS-10); Set 05 `99_Adaptive_Execution_Approval_Guide.md`, `98_Workstream_Completion_Comment_Template.md`; Progressive UI/UX Feeder v1.0 (continuing). Set 02 `09`/`10`, Set 03 guardrails and Set 04 W3 validation cases to be applied per slice |
-| Execution | **AS WRITTEN**: the slices below follow the post's implementation order. The split into slices is disclosed here (as accepted for W2); no sequence, scope, architecture or business-rule change is proposed |
+| Execution | **AS WRITTEN**, slices W3-0..W3-10 **approved** by the W3 entry review (21 Dec 2026, discussion #4: "APPROVED - PROCEED WITH W3"), provided the published W3 objectives, requirements, architecture and acceptance criteria stay unchanged |
 | Data | Synthetic only. No deployment, no customer data, no external or paid AI calls |
 
 ## Six-axis pre-coding scan (Set 05 `99_Adaptive_Execution_Approval_Guide.md`, against `6b6e5da`)
@@ -72,6 +72,20 @@
 | Paid / external AI provider | Not approved (excluded unless separately approved) | Default OFF; fake test double only; no live provider claim |
 | W3 discussion URL, instructions SHA, Product Owner/reviewer | Open (maintainer-owned) | Recorded as UNRESOLVED |
 
+## W3 entry review (21 Dec 2026, discussion #4) - APPROVED, PROCEED WITH W3
+
+| Item | Reviewer direction | How it is applied |
+|---|---|---|
+| Slices | W3-0..W3-10 approved; proceed without further intermediate approvals | One consolidated W3 completion review at the end |
+| DEC-04 | Build configurable costing with explicitly identified synthetic fixtures; synthetic worksheets and defaults are **not** accountant-approved policy | Affected scenarios stay PARTIAL / BLOCKED / NOT_RUN until the customer and accountant decide; questions DEC-04a..h in the Customer Validation Queue |
+| DEC-05 | Use representative synthetic digital PDFs and scans; record real supplier document compatibility as an outstanding customer validation | DEC-05a..e in the queue |
+| PdfPig / Tesseract | Approved within W3 scope, subject to licence verification, security and maintainability assessment, container/Linux compatibility, bounded processing and resources, no paid or external AI dependency, manual entry and reviewed-draft fallback kept | Assessment recorded with W3-6 / W3-7 before the libraries are used |
+| Posting | No autonomous financial posting | Drafts post only after human approval through the normal purchase command |
+| Baseline / governance | Continue from `6b6e5da`; instructions SHA and owner/reviewer stay maintainer-owned | Recorded as UNRESOLVED; not delaying work |
+| Continuity | Keep UI/UX feeder, all accepted integrity, stock, authorization, idempotency and recovery safeguards; maintain the gap register; no scope expansion | Applied per slice |
+
+No production deployment or live financial transactions are authorized.
+
 Reviewer constraint carried from the W2 decision: affected receiving workflows are not enabled for unauthorized shop scopes while GAP-W2-009 is open (W3-1 closes it first).
 
 ## Slice log
@@ -79,3 +93,13 @@ Reviewer constraint carried from the W2 decision: affected receiving workflows a
 | Slice | Commit / PR / merge | CI | Notes |
 |---|---|---|---|
 | W3-0 entry record and W2 housekeeping | review repo only | - | Gap register targets from the W2 review; GAP-W2-010..016 (outstanding W2 scenarios) and GAP-W2-017..019 (walkthrough 21 Dec 2026) added; customer questions for W3; `shared/P23_to_P24_W2_findings.md` |
+| W3-1 receiving place | PR #37, merge `301ec5f` | backend 653, 60 migrations, frontend 262 | Receipt names its shop/godown; ManageStock checked for that place; keyed and journalled. Closes GAP-W2-009, GAP-W2-019 |
+| W3-2 quantities and direct purchase | PR #38, merge `0069d36` (CI #127) | 656 / 61 / 266 | Ordered, received, billed, billing-on-hold, returned, net received; direct purchase posts stock once and payable once. Fix 1: tax rate % stored as fraction (CI #122 had failed 3 tests). Fix 2: GAP-W1-025 test dated by India day |
+| W3-3 cost components | PR #39, merge `ad06131` | 659 / 62 | Free quantity, line and bill discount, freight, other charges, rounding; costing settings (DEC-04, default not_set); allocation frozen per bill; costing page. Closes GAP-W2-017, GAP-W2-018 |
+| W3-4 supplier terms and cash discount | PR #40, merge `cb622cd` | 662 / 63 / 273 | Terms frozen on each bill; later cash discount once; reversal once (row locks, retries); settlement view |
+| W3-5 supplier document intake | PR #41, merge `9d7f8e2` | 665 / 64 / 278 | PDF/PNG/JPEG by first bytes, size and page limits, SHA-256 duplicate, draft versions, approve exact version, post once via direct purchase, reject, processing log. Fix 1: change tracking through DbContext |
+| W3-6 templates, aliases, PDF text | PR #42, merge `596e663` | 672 / 65 / 281 | Versioned supplier templates (NonBacktracking patterns), try without saving, item aliases learned on approval, PdfPig 0.1.16 text reading (bounded; assessment `w3/W3-6_PDF_READER_ASSESSMENT.md`) |
+| W3-7 OCR | PR #43, merge `accaf19` (CI #143) | 681 / 66 / 282 | Tesseract as a separate process (limits, pixel check), scanned-PDF images via PdfPig, unsure words block approval; OFF by default (assessment `w3/W3-7_OCR_ASSESSMENT.md`). Fixes 1-2: compile only. CI installs Tesseract; image check in container job |
+| W3-8 review workspace | PR #44, merge `0029b1b` (CI #146) | 684 / 66 / 283 | Server review figures: matching with suggestions (never auto-chosen), paid/free, stock now/after, server vs printed total (difference blocks approval), costing preview (not saved), review queue counts, oldest first |
+| W3-9 optional provider boundary | PR pending | expected 690 / 67 / 285 | Typed adapter boundary, server allow list (empty), credential reference only, test before enable, call/cost limits, usage log, fake test double; default OFF. Fix 1: compile only |
+| W3-10 checks and evidence | review repo | - | `w3/W3_CHECK_RUN.md`, gap register (GAP-W3-001..006; closures), completion comment draft, manual check list |
