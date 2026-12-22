@@ -8,7 +8,7 @@
 | Review repository | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Review (public) |
 | Start SHA | `e3f73a9af08379b75f7d1d557cf402bcde01a52f` (W3 submitted, PR #46, CI #152: backend 691/691, 67 migrations, frontend 285/285). W3 is acknowledged, not formally closed (independent verification pending) |
 | Start Repomix | sanitized code-only, CI #152: artifact digest `sha256:a793005b7b78e441917e3ca8af9fc6ebe2e4e2b69a61f85449b3cc67574fc9f5`; XML SHA-256 `b9da02cf1e4e85d8840c421cdff599e51cea73d2d2a816b5c245d7c8b2640e77`; 1,205 of 1,308 tracked files (developer-reported; not reviewer-verified) |
-| Final tested SHA | pending |
+| Final tested SHA | `1285026d64388ea65a0504b499fcc66b61974ea9` (PR #56, W4-9a), CI #182: backend 718/718, 74 migrations, frontend 314/314 |
 | Instructions repository URL / full SHA | **UNRESOLVED** - maintainer-owned governance item (W3 review section 10). The Set 05 archive checksum is provenance only, not a Git commit |
 | Product Owner / reviewer | **UNRESOLVED** - maintainer-owned governance item |
 | Mandatory inputs read | Set 05 `W4_GitHub_Phase_Post.md`; Set 02 `phase-feeders/W4_Implementation_Feeder.md`, `03_Sales_Purchasing_and_Accounts.md` (shared fulfilment requires DEC-01; finance and closing), `08_Data_API_and_Worked_Contracts.md` (W4 shared delivery and settlement reversal examples), `07_Enterprise_UI_UX_and_Workspace_Contract.md` (delivery staff and accounts/cashier workspaces), `09_Store_POS_and_Hardware_Contract.md` (tender dialog); Set 01 `03_Decision_Register.md` (DEC-01, DEC-07), `08_Launch_Additions_Traceability.md` (ADM-11, ADM-12, CTL-02/03/04/06/07/09, ENG-15, OPS-07/08); Set 04 W4 validation cases; W0 inherited gaps G-19, G-20; Progressive UI/UX Feeder v1.0 (continuing). Set 03 guardrails applied per slice |
@@ -68,4 +68,13 @@ Each slice: branch from `main`, tests for allowed and denied paths, CI green, me
 
 | Slice | Commit / PR / merge | CI | Notes |
 |---|---|---|---|
-| W4-0 W3 follow-ups and entry | code PR pending; review repo | - | PDF text reading default OFF (GAP-W3-001) with a test that the PDF reader is not called; review records |
+| W4-0 W3 follow-ups and entry | PR #47, merge 6b9dad9; review 236ed79 | green (691 / 67 / 285) | PDF text reading default OFF (GAP-W3-001) with a test that the PDF reader is not called; review records |
+| W4-1 per-entity books | PR #48, merge 1679876 | #158 (695 / 69 / 287) | ShopId + LegalEntityId on customer/supplier ledgers, collections, supplier payments; backfill; reports per entity + consolidated |
+| W4-2 receivables | PR #49, merge 9c1e274 | #161 (699 / 69 / 289) | G-20 fixed (reversal not a new charge); chosen dues; over-allocation refused; UPI/card reference once; opening due per entity |
+| W4-3 payables | PR #50, merge 9bd0312 | #164 (703 / 70 / 291) | G-19 fixed (no supplier payment above owed, DEC-07b); bill allocations; non-cash reversal once; old C4 tests that encoded G-19 corrected |
+| W4-4 expenses and DayBook | PR #51, merge 46a426c | #167 (706 / 71 / 294) | Expenses (neutral label); printable DayBook per shop/day; drawer / non-cash / credit apart; close versions; late posting as a traceable change |
+| W4-5 cashier close | PR #52, merge f593896 | #170 (709 / 72 / 297) | Note-by-note count; UPI payee setting (text, empty by default); UPI/card Recorded / Matched / Exception with history |
+| W4-6 cross-shop delivery | PR #53, merge b51430d | #173 (712 / 73 / 299) | Task from bill; scoped list without prices; stock leaves supplying place once; failed attempt stays pending; cross-entity refused (DEC-01); void blocked |
+| W4-7 returns and approvals | PR #54, merge cedb3cb | #176 (715 / 74 / 303) | Return linked to delivery, goods back to the chosen place once; pending-delivery goods not returnable; over-limit credit needs a second approver bound to the sale (gap: before W4 any token was accepted); exception list |
+| W4-8 workspaces (UX-05) | PR #55, merge 4f13534 | #179 (718 / 74 / 309, read from the run page) | Operation ID on W4 postings (posted_operations claim) and "Check status" on a lost answer; no stale / mixed-shop data; denied state; narrow width; keyboard |
+| W4-9a manual-check fixes | PR #56, merge 1285026 | #182 (718 / 74 / 314, read from the run page) | F-01 credit above the limit reaches the second-person approval; F-02..F-09, F-12 small fixes from `w4/manual-check-2026-12-23`; no migration |
