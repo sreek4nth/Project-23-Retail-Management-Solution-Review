@@ -85,3 +85,24 @@ W3 post: "Implement approved DEC-04/05/06 ... do not guess whether discounts sta
 | Colourant charge rule (GAP-W2-011) | Owner | Needs decision | W2-01 dependent acceptance | Not built |
 
 NO_NEW_CUSTOMER_QUESTIONS does not apply: the rows above are new for W3.
+
+## W3 review (22 Dec 2026): retained
+
+Reviewer (discussions/4, section 7): retain DEC-04a..h, DEC-05a..e, DEC-06d and the W1/W2 items. Development fixtures and configurable mechanisms are acceptable for authorized synthetic testing only; they are not approved customer accounting policies. Customer and accountant decisions are Product Owner / project lead responsibilities.
+
+## W4 entry (22 Dec 2026): questions W4 depends on, with development defaults
+
+| Question | Owner | Classification | Dependent gate | Approved fallback (development default) |
+|---|---|---|---|---|
+| DEC-01a Legal/GST structure of each shop and who owns the stock at each step of a cross-shop delivery | Owner + accountant | Blocking for cross-entity posting | W4-01, W4-06 | Same-entity delivery only in synthetic tests; cross-entity delivery blocked ("waiting for DEC-01") |
+| DEC-01b Worked example: Shop 1 invoice delivered by Shop 2, with the B2B counterpart documents (series, tax, timing) and a return of one unit | Owner + accountant | Blocking for cross-entity posting | W4-01, W4-04, W4-06 | Synthetic example marked NOT APPROVED, tests only |
+| DEC-01c What Shop 2 staff may see of the Shop 1 customer (name, phone, address) | Owner | Needs decision | W4-04 | Minimum: invoice number, items, quantities, delivery place; customer phone/address hidden |
+| DEC-01d Group report: how counterpart (inter-shop) sales are removed from group totals | Accountant | Blocking for group totals | W4-01 | Group totals count the retail invoice only; counterpart rows listed separately, not added |
+| DEC-07a Customer overpayment / advance: keep as advance, refund, or refuse | Owner + accountant | Blocking for advances | W4-02 | Refused; unapplied part not accepted |
+| DEC-07b Supplier overpayment / advance (G-19) | Owner + accountant | Blocking for advances | W4-02 | Refused (payment above the amount owed is rejected) |
+| DEC-07c Which invoices a receipt pays when the customer does not say (oldest first?) | Owner + accountant | Needs confirmation | W4-02 | Oldest first (FIFO), as in C4; staff can choose invoices |
+| DEC-07d Expense categories and who may record cash expenses | Owner + accountant | Needs decision | W4-03 | One neutral category "Other expense"; manager/owner only |
+| DEC-07e Cash variance limit needing approval, and how a late posting after day close is handled | Owner + accountant | Needs decision | W4-03, W4-05 | C4 variance limit setting; late posting shown as a correction to the closed day, never silently added |
+| DEC-07f Denominations counted at close (notes and coins) | Owner | Needs confirmation | W4-05 | ₹2000 (legacy), 500, 200, 100, 50, 20, 10, coins total |
+| DEC-07g UPI merchant ID / QR to show per shop or counter | Owner | Needs decision | W4-05 | None shown until configured; recorded UPI is "recorded, not verified" |
+| DEC-07h Credit limit rules (per customer, per entity, approval) | Owner + accountant | Needs confirmation | W4-06 | C4 credit limit with manager approval; per entity once DEC-01 is decided |
