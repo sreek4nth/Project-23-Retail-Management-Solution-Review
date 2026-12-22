@@ -4,7 +4,7 @@ Template: Set 05 `98_Workstream_Completion_Comment_Template.md`.
 
 **Workstream:** W4 - cross-shop delivery and shop accounts: requirements NR-03, NR-09 (W4 part), NR-10, NR-14 (W4 parts), NR-16, NR-17, NR-18, UX-05; launch additions ADM-11, ADM-12, CTL-02, CTL-03, CTL-04, CTL-06, CTL-07, CTL-09, ENG-15, OPS-07, OPS-08; inherited gaps G-19, G-20; checks W4-01..W4-06.
 
-**Governing revision and post:** Set 05 `W4_GitHub_Phase_Post.md`; W4 phase post on Redsky-LLP discussions (URL to be recorded). Authorization: W3 consolidated engineering review, 22 Dec 2026 (discussions/4): "W3 DEVELOPMENT MILESTONE ACKNOWLEDGED - INDEPENDENT W4 PROGRESSION AUTHORIZED"; one consolidated W4 completion review, no intermediate approvals.
+**Governing revision and post:** Set 05 `W4_GitHub_Phase_Post.md`; W4 phase post https://github.com/Redsky-LLP/Project-23---Retail-Management-Solution/discussions/5. Authorization: W3 consolidated engineering review, 22 Dec 2026 (discussions/4): "W3 DEVELOPMENT MILESTONE ACKNOWLEDGED - INDEPENDENT W4 PROGRESSION AUTHORIZED"; one consolidated W4 completion review, no intermediate approvals.
 
 **Repositories:**
 - Code: https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Code (branch `main`)

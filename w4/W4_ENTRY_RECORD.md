@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Phase post | W4 · Cross-shop delivery and shop accounts (Approval draft), Set 05 `W4_GitHub_Phase_Post.md`. Discussion URL: **to be recorded** (the W4 post on Redsky-LLP discussions) |
+| Phase post | W4 · Cross-shop delivery and shop accounts (Approval draft), Set 05 `W4_GitHub_Phase_Post.md`. Discussion URL: https://github.com/Redsky-LLP/Project-23---Retail-Management-Solution/discussions/5 (completion comment posted 23 Dec 2026) |
 | Authorization | W3 consolidated engineering review, 22 Dec 2026 (discussions/4): "W3 DEVELOPMENT MILESTONE ACKNOWLEDGED - INDEPENDENT W4 PROGRESSION AUTHORIZED"; no additional intermediate approvals for work covered by the published W4 instructions; one consolidated W4 completion review |
 | Code repository | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Code (public) |
 | Review repository | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Review (public) |
