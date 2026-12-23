@@ -1,0 +1,9 @@
+Backup-BoutiquePOS.ps1 -DatabaseName boutiquepos_c1 (laptop, PostgreSQL 18, W5-7 script fix)
+Backing up 'boutiquepos_c1' to 'backups\boutiquepos_backup_20261223_192303.sql'...
+Backup complete: backups\boutiquepos_backup_20261223_192303.sql (16620.8 KB)
+Record this backup:
+  Ran at (UTC): 2026-12-23 13:53
+  Size (bytes): 17019717
+  SHA-256:      e46a4a1624235ebf5b1a6a2a3a31de03ccf68fdd849c20757b2d4f42dbb38a42
+Note: the backups/ folder is git-ignored; the dump stays on the laptop.
+Note: backup recorded with 'When it ran' 23/12/2026 19:31 IST; the script ran at 13:53 UTC = 19:23 IST (8-minute entry difference, the SHA-256 and size match).

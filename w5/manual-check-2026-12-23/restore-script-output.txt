@@ -1,0 +1,8 @@
+Restore-BoutiquePOS.ps1 -BackupFile .\backups\boutiquepos_backup_20261223_192303.sql (laptop, PostgreSQL 18)
+Backup SHA-256: e46a4a1624235ebf5b1a6a2a3a31de03ccf68fdd849c20757b2d4f42dbb38a42
+Target: boutiquepos_c1_restoretest (separate copy; live database not touched)
+Restore complete (psql ON_ERROR_STOP=1).
+Ran at (UTC): 2026-12-23 14:06
+Bills in copy: 1974
+Migrations in copy: script printed an error (Windows PowerShell 5.1 strips the double quotes from the -c argument);
+  checked by hand with the SQL on standard input: 79  (matches CI #203: migrations applied 79). Script fixed in W5-7.

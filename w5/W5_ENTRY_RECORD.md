@@ -8,7 +8,7 @@
 | Review repository | https://github.com/sreek4nth/Project-23-Retail-Management-Solution-Review (public) |
 | Start SHA | `1285026d64388ea65a0504b499fcc66b61974ea9` (W4 submitted, PR #56, CI #182: backend 718/718, 74 migrations, frontend 314/314). W4 is acknowledged, not formally closed (independent verification pending) |
 | Start Repomix | sanitized code-only, CI #182: artifact digest `sha256:54699b53123f433b004db192b27bb75d36cdeacbbc48c7ed85044347bf45f562`; XML SHA-256 `76c56571af83b7a72035a9c0d9e545af6f5d6398809113dc4917575b2826297f`; 1,276 of 1,379 tracked files (developer-reported; not reviewer-verified) |
-| Final tested SHA | pending |
+| Final tested SHA | `acbf4062473093cf002502848358eaca5daa4d7e` (PR #64, W5-7), CI #206: backend 728/728, 79 migrations, frontend 346/346; Repomix XML SHA-256 `d63544c1d1163cfe5df83bc99fd7928076b53b62bcb0722aea89a89a97bf0c1e` (1336 of 1439 tracked); artifact digest `sha256:2e794d3d19b5aad16f030cbe61a33be6be1205813aa5c00c6774e21cd0d56573` (developer-reported; not reviewer-verified) |
 | Instructions repository URL / full SHA | **UNRESOLVED** - maintainer-owned governance item. The Set 05 archive checksum is provenance only, not a Git commit |
 | Product Owner / reviewer | **UNRESOLVED** - maintainer-owned governance item |
 | Mandatory inputs read | Set 05 `W5_GitHub_Phase_Post.md`; Set 02 `phase-feeders/W5_Implementation_Feeder.md`, `03_Sales_Purchasing_and_Accounts.md` (finance), `04_Migration_Continuity_and_Operator_Screens.md` (bulk, printing), `07_Enterprise_UI_UX_and_Workspace_Contract.md` (W5), `09_Store_POS_and_Hardware_Contract.md`, `10_Administration_Configuration_and_Operations.md`, `11_Supplier_Invoice_Template_and_Provider_Contract.md` as applicable; Set 01 `03_Decision_Register.md` (DEC-08, DEC-09), `08_Launch_Additions_Traceability.md` (ADM-13..18, HW-06, HW-09, HW-10, HW-11, HW-14, OPS-17, OPS-18, OPS-20); Set 04 W5 validation cases; Progressive UI/UX Feeder (continuing); W4 review carry-overs |
@@ -66,4 +66,30 @@ Each slice: branch from `main`, tests for allowed and denied paths, CI green, me
 
 | Slice | Commit / PR / merge | CI | Notes |
 |---|---|---|---|
-| W5-0 W4 follow-ups and entry | branch `w5/slice-0-w4-followups`, commit `13cd460` | pending | Delivery refused when the supplying place lacks stock; UPI QR picture per shop (migration `W5_0_UpiQrImages`); review records |
+| W5-0 W4 follow-ups and entry | PR #57, merge b72e375; review ec2db13 | #185 (721 / 75 / 318, read from the run page) | Delivery refused when the supplying place lacks stock; UPI QR picture per shop (migration `W5_0_UpiQrImages`); review records |
+| W5-1 painter commission | PR #58, merge 7bee504 | #188 (722 / 76 / 322, read from the run page) | Painters, bill link, rule versions (owner; none = nothing earned), ledger from posted bills/returns/voids, manual payout once (migration `W5_1_Commission`) |
+| W5-2 business reports | PR #59, merge 97dde75 | #191 (all 4 jobs green; laptop 723 / 326) | Shop / entity / group scope on sales, returns, purchases, brand/category, fast movers, stock; date basis stated; bounded; drill-down to posted documents (no migration) |
+| W5-3 print and share | PR #60, merge 0d783b5 | #194 (all 4 jobs green; laptop 724 / 332) | Same posted invoice as numbered copies (Original, Reprint n), reprint reason switch (default off), print profiles (format, 58/80 mm, footer), test print (audit only), manual WhatsApp/copy share (nothing sent by the system), shop check on print/history/share (migration `W5_3_PrintCopies`) |
+| W5-4 import/export jobs | PR #61, merge fbf3f30 | #197 (all 4 jobs green; laptop 725 / 335) | Catalog import/export as bounded jobs: receipt, rejection log (safe CSV), replay once by operation ID, one job at a time (billing not blocked), opening stock only with main-shop stock rights, export without cost for users without cost access and with only the manager's shops' stock; row limit setting (migration `W5_4_BulkJobs`; first laptop build failed once on a ChangeTracker call, fixed before merge) |
+| W5-5 owner dashboard and branding | PR #62, merge 4cdeb18 | #200 (all 4 jobs green; laptop frontend 341, no backend change) | Owner/manager dashboard from the scoped W5-2 reports (posted records only, scope and date basis shown, each figure opens its report, empty/failure states, narrow width); old product name removed from screens (login placeholders, integrations text, return approval text, role names) with a guard test; cashier view unchanged |
+| W5-6 backup status and diagnostics | PR #63, merge d6d35f2 | #203 (all 4 jobs green; laptop 728 / 345) | Backup and restore-test evidence recorded by the owner (status from records only; recovery verified only by a recorded restore test of the latest backup; policy settings default not_set, DEC-10), backup/restore scripts print SHA-256 (restore into a separate test DB), redacted diagnostic export for the owner with refusals audited (migration `W5_6_BackupRecords`) |
+
+## W5 final CI (code repository `main` after W5-6)
+
+| Item | Value | Source |
+|---|---|---|
+| Commit | `d6d35f281ce311213f4c9090d88d2bf1b49e861d` (PR #63 merge) | CI #203 Repomix summary |
+| Backend | total=728 executed=728 passed=728 failed=0; migrations applied: 79 | CI #203 backend summary (screenshot) |
+| Frontend | tests=345 failures=0 errors=0 | CI #203 frontend summary (screenshot) |
+| Repomix XML SHA-256 | `81775eb621d4382f32c5298af838795be720b6f28c3b66b04fbfc0e110c42550` (`code-repomix-d6d35f2…861d.xml`); included=1336 of tracked=1439 | CI #203 Repomix summary (developer-reported; not reviewer-verified) |
+| Repomix artifact digest | `sha256:b8dd5cb4f97b35daa86c7813337e5b1441647122b3e…` (shortened on the run page; not recorded in full. The final run is CI #206 above) | CI #203 artifacts list |
+
+The Repomix XML SHA-256 and the artifact digest are archive checksums; they are not the Git commit SHA.
+
+## W5-7 check run and manual-check fixes
+
+| Slice | Commit / PR / merge | CI | Notes |
+|---|---|---|---|
+| W5-7 check run and fixes | PR #64, merge acbf406 | #206 | Manual check 23 Dec 2026 (27 items, `w5/manual-check-2026-12-23/`); fixes F-01..F-08: report tabs readable, stale figures cleared on a scope change (new test), Copy text button readable, "Paper: A4" on the A4 test print, import preview shows SKU/code, backup form accepts a pasted "SHA-256:" line, backup/restore scripts find any PostgreSQL version and the restore refuses a non-`restoretest` target, restore migration count works on PowerShell 5.1. No backend change, no migration. Laptop: tsc clean, vitest 88 files / 346 tests |
+
+Check run: `w5/W5_CHECK_RUN.md`. Requirement trace: `w5/W5_REQUIREMENT_TRACE.md`. Completion comment: `w5/W5_COMPLETION_COMMENT.md`.
