@@ -1,0 +1,13 @@
+.\Restore-BoutiquePOS.ps1 -BackupFile "backups\boutiquepos_backup_20261224_160353.sql"
+Backup SHA-256: a56f059c114b57a2912b53c18d9117a5614c37e02565ff017db4fcba49386bc0
+Creating target database 'boutiquepos_c1_restoretest'...
+DROP DATABASE
+CREATE DATABASE
+Restoring 'backups\boutiquepos_backup_20261224_160353.sql' into 'boutiquepos_c1_restoretest'...
+... (CREATE TABLE / COPY / ALTER TABLE / CREATE INDEX lines omitted) ...
+Restore complete. Target DB: boutiquepos_c1_restoretest
+Record this restore test:
+  Ran at (UTC):          2026-12-24 10:39
+  Restored backup SHA-256: a56f059c114b57a2912b53c18d9117a5614c37e02565ff017db4fcba49386bc0
+  Migrations in copy:    80
+  Bills in copy:         2814

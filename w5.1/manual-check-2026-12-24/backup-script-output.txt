@@ -1,0 +1,7 @@
+PS C:\Users\hp\Downloads\p23-code> .\Backup-BoutiquePOS.ps1
+Backing up 'boutiquepos_c1' to 'backups\boutiquepos_backup_20261224_160353.sql'...
+Backup complete: backups\boutiquepos_backup_20261224_160353.sql (23068.8 KB)
+Record this backup:
+  Ran at (UTC): 2026-12-24 10:34
+  Size (bytes): 23622440
+  SHA-256:      a56f059c114b57a2912b53c18d9117a5614c37e02565ff017db4fcba49386bc0

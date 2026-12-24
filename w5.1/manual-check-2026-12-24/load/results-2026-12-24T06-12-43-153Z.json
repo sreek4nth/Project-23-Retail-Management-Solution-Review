@@ -1,0 +1,67 @@
+{
+  "phase": "W5.1-03",
+  "script": "scripts/load/counter-load.mjs",
+  "environment": {
+    "api": "http://localhost:5210/api",
+    "node": "v24.21.0",
+    "os": "Windows_NT 10.0.19045",
+    "cpus": 4,
+    "memoryGb": 9
+  },
+  "load": {
+    "counters": 4,
+    "billsPerCounter": 10,
+    "sameUserForAllCounters": true,
+    "item": {
+      "sku": "EMU-20L-WHT",
+      "quantityAvailableAtStart": 213
+    }
+  },
+  "started": "2026-12-24T06:12:43.153Z",
+  "finished": "2026-12-24T06:12:50.196Z",
+  "measures": {
+    "lookup": {
+      "count": 40,
+      "p50Ms": 14,
+      "p95Ms": 79,
+      "maxMs": 157,
+      "errors": 0,
+      "errorKinds": []
+    },
+    "scanToCart": {
+      "count": 40,
+      "p50Ms": 12,
+      "p95Ms": 49,
+      "maxMs": 85,
+      "errors": 0,
+      "errorKinds": []
+    },
+    "posting": {
+      "count": 40,
+      "p50Ms": 180,
+      "p95Ms": 4172,
+      "maxMs": 5150,
+      "errors": 0,
+      "errorKinds": []
+    }
+  },
+  "exactlyOnce": [
+    {
+      "check": "same ID sent again",
+      "ok": true,
+      "detail": "HTTP 200/200"
+    },
+    {
+      "check": "same ID sent twice at once",
+      "ok": true,
+      "detail": "HTTP 200/200"
+    },
+    {
+      "check": "answer lost, sent again with the same ID",
+      "ok": false,
+      "detail": "HTTP 200, lookup 200"
+    }
+  ],
+  "target": "No approved target: times are recorded only (GAP-W5-002, DEC-10).",
+  "note": "Times are measured by this script on the same machine as the server (network to a real counter not included). Synthetic data only."
+}
