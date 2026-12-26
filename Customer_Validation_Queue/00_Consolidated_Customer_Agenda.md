@@ -126,3 +126,19 @@ Development continued without waiting (W4 review: one consolidated W5 completion
 | DEC-10a Backup policy: how often, how long to keep, who takes the backup and where (platform), who tests a restore | Owner + delivery owner | Blocking for continuity sign-off | W5-07, hosting (B5 / W6) | As built in W5-6: `backup.frequency` = not set and `backup.retention_days` = 0 by default; the owner records backups and restore tests from the scripts' output; nothing is called overdue without a policy; recovery is "verified" only by a recorded restore test of the latest backup |
 
 NO_NEW_CUSTOMER_QUESTIONS does not apply: DEC-09b..e and DEC-10a are new for W5 (DEC-09b/e refine the W0/W2 DEC-09 rows; DEC-10a refines DEC-10).
+
+## W6 (26 Dec 2026): questions W6 depends on, with development defaults
+
+Development continued without waiting (W5.1 review: one consolidated W6 completion review). Defaults are for development and synthetic tests only; they are not customer rules.
+
+| Question | Owner | Classification | Dependent gate | Approved fallback (development default) |
+|---|---|---|---|---|
+| DEC-10b Shop size for performance: number of items, customers, bills per day and counters; the shop computer and network | Owner + delivery owner | Blocking for performance qualification | W6-03 performance, gate G-10 (GAP-W5-002, GAP-W6-005) | Scripts ready (W6-3); placeholders 3000 items / 2000 customers are not customer numbers; proposed targets not approved |
+| DEC-10c Old-system (Xenia) export: files, columns, opening date, and who approves the opening balances | Owner + accountant | Blocking for migration | W6-01, gate G-05 | Opening import (W6-1a/1b) takes customers, suppliers, customer / supplier dues and opening stock by shop / godown from CSV with preview and replay; synthetic files only |
+| DEC-10d Backup off the shop PC: where the second copy goes (other disk, USB, cloud), how often, how long kept, who tests a restore | Owner + delivery owner | Blocking for continuity sign-off | W6-02, gate G-06 (GAP-W5.1-003) | Daily scheduled backup with a SHA-checked second copy to a folder the owner chooses; retention by days; nothing overdue without a policy |
+| DEC-11 Statutory documents: are GST e-invoice and e-way bill required for these entities; any other required document | Owner + accountant (Nandu's CA) | Blocking for affected live invoicing | W6-05, gate G-11 | Each entity's own name and GSTIN on its invoices (F-84); no e-invoice / e-way bill integration |
+| DEC-12 Staff switch-off: does the owner need a screen to switch staff logins off and change roles before go-live | Owner | Needs decision | W6-04, GAP-W6-006 | Server already refuses a switched-off user (F-48); no screen; removing all shop grants hides shop data |
+| DEC-13 Selling below zero at a shop: allowed (today: yes, shown in red on Stock by place) or refused | Owner | Needs decision | AT-06 | Allowed; stock by place shows negative with a note; whole-business stock unchanged |
+| DEC-01e Second entity GSTIN and invoice series: confirm the GSTIN of each entity and whether each entity needs its own invoice number series | Owner + accountant | Blocking for second-entity billing | W6-05, GAP-W6-004 | One series for the business; an entity without a GSTIN cannot bill (refused) |
+
+NO_NEW_CUSTOMER_QUESTIONS does not apply: DEC-10b..d refine DEC-10; DEC-11..13 are new; DEC-01e refines DEC-01.
