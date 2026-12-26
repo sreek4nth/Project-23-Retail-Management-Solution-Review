@@ -9,7 +9,7 @@
 | Start SHA | `99ad2175b3574e46ea29d8785c3a65eafb8e1724` (W5.1 final, PR #73, CI #234: backend 736/736, 80 migrations, frontend 386) |
 | Start Repomix | sanitized code-only, CI #234: artifact `repomix-99ad2175b3574e46ea29d8785c3a65eafb8e1724`; extracted XML SHA-256 `57478621760b45eebfe5f08f5cfb41c55bb335346508f992c40493a2421aea2b` (1385 of 1488 tracked files; exclusion manifest in the artifact); artifact digest `sha256:af1711965a46d02d5f9d6bc3d3286d9f30799ebe5e806532e318af5a0470454b` (an artifact checksum, not a commit SHA). Developer-reported; not reviewer-verified |
 | W5.1 review evidence | Review commits `9e8f064` (W5.1 completion records) and `836f079` (discussion URL); full SHAs recorded in the W6 completion package |
-| Final tested SHA | pending (recorded at W6 completion) |
+| Final tested SHA | `122d2e9912903ad42e20082e770a3556a11fe46b` (PR #82, CI #261) |
 | Instructions repository URL / full SHA | **UNRESOLVED** - maintainer reconciliation item. The Set 05 archive checksum is provenance only and is not substituted for a Git commit |
 | Product Owner / reviewer | Product Lead (reviewer of W5.1); formal assignment **UNRESOLVED** |
 | Mandatory inputs read | Set 05 `W6_GitHub_Phase_Post.md`; Set 02 `phase-feeders/W6_Implementation_Feeder.md`, `04_Migration_Continuity_and_Operator_Screens.md`, `07_Enterprise_UI_UX_and_Workspace_Contract.md`, `09_Store_POS_and_Hardware_Contract.md`, `10_Administration_Configuration_and_Operations.md`, `11_Supplier_Invoice_Template_and_Provider_Contract.md` (as applicable); Set 01 `08_Launch_Additions_Traceability.md`; Set 04 `06_Customer_Acceptance_AT01_AT10.md`, `08_Release_Readiness_Checklist.md`; Set 03 guardrails; W5.1 review |
@@ -59,11 +59,14 @@ Source check against `99ad217` (developer, 24 Dec 2026). Reproduction details an
 
 | Slice | Content | Checks / IDs | Merge and CI |
 |---|---|---|---|
-| W6-0a | Cross-track corrections: F-79 server authorization, F-48 session validity, Stock Entry key (F-01 class), F-84 invoice identity per legal entity; tests | W6-03; NR-22, NR-25 | pending |
-| W6-0b | GAP-W5-001 shop-limited manager validation (tests and manual) and any restriction found | W6-03, W6-04 | pending |
-| W6-1 | Opening data: preview, rejects, idempotent import of parties, stock by place and value, opening dues; entity reconciliation report | W6-01; NR-23, NR-24 | pending |
-| W6-2 | Recovery and operations: isolated restore and restart rehearsal script, backup automation and off-machine copy mechanism, missing-backup warning (as assessed), lost response / concurrency rehearsal | W6-02; NR-22, NR-24 | pending |
-| W6-3 | Representative performance qualification and proposed targets | W6-02, W6-03; NR-22 | pending |
-| W6-4 | Cumulative regression, AT-01..10 component runs with synthetic samples, role journeys, release-readiness and gate list | W6-03, W6-04, W6-05; NR-25, UX-07, NR-09, NR-21 | pending |
+| W6-0a | Cross-track corrections: F-79 server authorization, F-48 session validity (session version, migration 81), Stock Entry key (F-01 class); tests | W6-03; NR-22, NR-25 | PR #74, `8414cf3d2b7c56281dc7406d462b4292f8ffd3df`, CI #237: backend 743/743, 81 migrations, frontend 388 |
+| W6-0b | GAP-W5-001: shifts, collections history, open dues limited to the user's shops; 35-probe HTTP test | W6-03, W6-04 | PR #75, `c3e188efa86d66f9d31594d48e285f5061b27aeb`, CI #240 |
+| W6-F84 | F-84 invoice identity per legal entity; owner edits entity name / GSTIN | W6-03, W6-05 | PR #76, `9bc92be36cf4cb2cff3ea23f4e6f97885819f981`, CI #243 (laptop 748 / 745 + 3 CI-only) |
+| W6-1a | Opening import: customers, suppliers, customer and supplier dues (preview, import, replay, rejection log) | W6-01; NR-23, NR-24 | PR #77, `9e96222f4dadd6e9fefa14ff9eb8d20a157060d5`, CI #246 |
+| W6-1b | Opening stock by shop / godown with unit cost | W6-01 | PR #78, `73cc056530382b37e9f49205ff6e69d47371fc44`, CI green: 752/752, 81 migrations (run number not recorded) |
+| W6-2 | Backup second copy and retention, scheduled task, receipt, no-recent-backup warning, restore count comparison and isolated service steps, runbook | W6-02; NR-22, NR-24 | PR #79, `fdb8e2fead5e547a707dec15da0564b8ab2b723f`, CI #252 (laptop 752 / 749 + 3, frontend 401) |
+| W6-3 | Synthetic volume and read-load scripts, proposed (not approved) targets | W6-02, W6-03; NR-22 | PR #80, `79bdc61353aed7b9d340cab5e1d08bedf29ffd9a`, CI #255 |
+| W6-4 | AT-01..AT-10 component evidence step in CI, acceptance rehearsal and role journey sheet, release gate list | W6-03, W6-04, W6-05; NR-25, UX-07 | PR #81, `19904946204e39f3027dda7d21a4b22f96ad8d3b`, CI #258 |
+| W6-5 | Fixes from the manual check (Void on another shop's bill, restore script, backup form, icon, perf doc, seed batches) | W6-02, W6-04 | PR #82, `122d2e9912903ad42e20082e770a3556a11fe46b`, CI #261 (PR run #260); laptop frontend 404 |
 
 Slices are an execution order only. A blocked external dependency is recorded with its exact blocker and the affected release gate stays open; unaffected work continues.

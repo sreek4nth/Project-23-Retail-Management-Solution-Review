@@ -1,0 +1,29 @@
+Restore complete. Target DB: boutiquepos_c1_restoretest
+Record this restore test:
+  Ran at (UTC):          2026-12-26 06:22
+  Restored backup SHA-256: d4f9cab70c55a6c9d0e0a6cc8c475a2d8b47ebe33a5138429714e7720a672413
+  Migrations in copy:    81
+  Bills in copy:         3614
+Counts (copy / live 'boutiquepos_c1'):
+  __EFMigrationsHistory          81 / 81         same
+  sales                        3614 / 3614       same
+  invoices                     1603 / 1603       same
+  sale_items                   3031 / 3031       same
+  customers                    3443 / 3443       same
+  Suppliers                    1516 / 1516       same
+  customer_ledgers             2189 / 2189       same
+  supplier_ledgers             1396 / 1396       same
+  supplier_bills                753 / 753        same
+  inventory_stocks             3655 / 3655       same
+  inventory_ledger             3059 / 3059       same
+  location_stocks              1134 / 1134       same
+  posted_operations            2726 / 2726       same
+  audit_logs                   1753 / 1754       DIFFERENT
+1 count(s) differ: check whether anything was posted after the backup was taken.
+To start an isolated service on this copy (new PowerShell window, in the backend folder):
+  $sec = Read-Host "DB password" -AsSecureString
+  $pw  = [System.Net.NetworkCredential]::new('', $sec).Password
+  $env:ConnectionStrings__DefaultConnection = "Host=localhost;Port=5432;Database=boutiquepos_c1_restoretest;Username=postgres;Password=$pw"
+  Remove-Variable pw, sec
+  dotnet run --project BoutiquePOS.API --no-launch-profile --urls http://localhost:5299
+  Then open http://localhost:5299/health/ready - it must answer Healthy.

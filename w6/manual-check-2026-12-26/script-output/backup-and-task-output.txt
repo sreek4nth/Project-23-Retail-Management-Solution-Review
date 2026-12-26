@@ -1,0 +1,42 @@
+# Laptop, 26 Dec 2026 (IST). Synthetic demo database boutiquepos_c1. Passwords typed hidden (Read-Host -AsSecureString); none shown.
+
+PS> .\Backup-BoutiquePOS.ps1 -CopyTo "C:\Users\hp\BoutiquePOS-backup-copy"
+Backing up 'boutiquepos_c1' to 'backups\boutiquepos_backup_20261226_105545.sql'...
+Backup complete: backups\boutiquepos_backup_20261226_105545.sql (29585.2 KB)
+Second copy checked: C:\Users\hp\BoutiquePOS-backup-copy
+Record this backup:
+  Ran at (UTC): 2026-12-26 05:25
+  Size (bytes): 30295240
+  SHA-256:      e54d7e8aa12d2a0ad305a35505eb5b93a1e6a894873189409dc185ce7bb829c7
+  Copy:         C:\Users\hp\BoutiquePOS-backup-copy (SHA-256 checked)
+
+PS> .\Register-BackupTask.ps1 -At 21:30 -CopyTo "C:\Users\hp\BoutiquePOS-backup-copy" -KeepDays 30
+Database password for postgres (stored only in your Windows profile): ********
+Password file created for this Windows user only: C:\Users\hp\AppData\Roaming\postgresql\pgpass.conf
+Scheduled task 'BoutiquePOS daily backup' runs every day at 21:30.
+  Backups:      C:\Users\hp\Downloads\p23-code\backups
+  Second copy:  C:\Users\hp\BoutiquePOS-backup-copy (checked by SHA-256 each run)
+  Clean-up:     backup files older than 30 days
+
+PS> Start-ScheduledTask -TaskName 'BoutiquePOS daily backup'
+PS> Get-ScheduledTaskInfo -TaskName 'BoutiquePOS daily backup' | Select-Object LastRunTime, LastTaskResult
+LastRunTime         LastTaskResult
+26-12-2026 11:23:53              0
+
+PS> dir .\backups
+23-12-2026 19:23   17019717 boutiquepos_backup_20261223_192303.sql   (before W6-2, no receipt)
+24-12-2026 16:04   23622440 boutiquepos_backup_20261224_160353.sql   (before W6-2, no receipt)
+26-12-2026 10:55        382 boutiquepos_backup_20261226_105545.json
+26-12-2026 10:55   30295240 boutiquepos_backup_20261226_105545.sql
+26-12-2026 11:23        382 boutiquepos_backup_20261226_112315.json
+26-12-2026 11:23   30295240 boutiquepos_backup_20261226_112315.sql
+(11:23 backup SHA-256, from the receipt / restore: d4f9cab70c55a6c9d0e0a6cc8c475a2d8b47ebe33a5138429714e7720a672413)
+
+Note: the second copy is on the same C: drive (rehearsal only; off-machine storage is DEC-10 / GAP-W5.1-003).
+
+# Restore: Restore-BoutiquePOS.ps1 at that time (before W6-5) refused without PGPASSWORD although pgpass.conf existed
+# ("Set PGPASSWORD or pass -DbPassword."); run again with PGPASSWORD set from Read-Host -AsSecureString. Fixed in W6-5.
+# Isolated service: started with --no-launch-profile it ran as Production and refused the placeholder JWT secret
+# ("JWT secret is a known placeholder value") - the W1 guard working; started again with a random one-time
+# Jwt__Secret in that window and --no-build. Printed steps fixed in W6-5.
+# http://localhost:5299/health/ready -> {"status":"ready","service":"BoutiquePOS API","database":"connected","time":"2026-12-26T06:36:26.1818207Z"}

@@ -1,0 +1,3 @@
+sku,shop_code,godown_code,quantity,unit_cost,as_of_date,reference
+W6CHK-01,C1,,5,100,2026-12-01,W6 check
+W6CHK-01,,G1,3,100,2026-12-01,W6 check
