@@ -142,3 +142,19 @@ Development continued without waiting (W5.1 review: one consolidated W6 completi
 | DEC-01e Second entity GSTIN and invoice series: confirm the GSTIN of each entity and whether each entity needs its own invoice number series | Owner + accountant | Blocking for second-entity billing | W6-05, GAP-W6-004 | One series for the business; an entity without a GSTIN cannot bill (refused) |
 
 NO_NEW_CUSTOMER_QUESTIONS does not apply: DEC-10b..d refine DEC-10; DEC-11..13 are new; DEC-01e refines DEC-01.
+
+## W6 corrections (27 Dec 2026): reconciliation of the W6 decision rows
+
+After the W6 review (26 Dec) and the bounded corrections on `450bc55` (CI #264). No customer rule was inferred; defaults stay development defaults.
+
+| Row | What changed | Still needed from the customer / accountant | Gate |
+|---|---|---|---|
+| DEC-01e Second entity GSTIN and series | W6-C05: an unknown or unresolved shop / entity is refused; an entity without GSTIN cannot bill; no fallback to another GSTIN | Each entity's GSTIN; one series or one per entity | G-11 / multi-entity billing (GAP-W6-004) |
+| DEC-10b Shop size for performance | W6-C01 measured on the developer laptop (synthetic): 1000-item import 13.7 s; screens unaffected | Items, customers, bills per day, counters; the shop computer and network; approval of targets | G-10 (GAP-W5-002, GAP-W6-005) |
+| DEC-10c Xenia export and opening balances | W6-C03 opening stock re-checked under lock; W6-C04 opening supplier dues are payables only, not purchases, no tax | Export files and columns, opening date; **accountant: classification and approval of opening customer / supplier balances and opening stock value** | G-05 (GAP-W6-008, GAP-W6-009) |
+| DEC-10d Backup off the shop PC | No change | Where, how often, how long, who tests a restore | G-06 |
+| DEC-11 Statutory documents | No change | e-invoice / e-way bill applicability (Nandu's CA) | G-11 |
+| DEC-12 Staff switch-off | **Screen built (W6-C06):** owner switches logins off / on and changes Manager / Cashier with a reason and audit; the question "is a screen needed" is answered by the review | Who may hold which role, and who switches staff off (operational policy) | G-02 (GAP-W6-002, GAP-W6-006) |
+| DEC-13 Selling below zero | No change | Allowed or refused | AT-06 |
+
+NO_NEW_CUSTOMER_QUESTIONS: the accountant classification for W6-C04 is part of DEC-10c; nothing new is asked.
