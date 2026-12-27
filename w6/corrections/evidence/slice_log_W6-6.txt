@@ -1,0 +1,10 @@
+W6-6 commit a96d844 on w6-6 (base origin/main 122d2e9): C01..C06. Expected backend 762 (+10), frontend 406 (+2). Not compiled here.
+W6-6 MERGED: PR #83, main 450bc55195be4c93bd8bb36383100daf04e11636, CI #264 green (4 jobs, 5m7s).
+ backend total=762 passed=762 failed=0 notExecuted=0, migrations 81; frontend 406/0/0 (node v24.22.3, npm 11.19.1)
+ AT: 01 11cls/47, 02 10/66, 03 12/101, 04 13/48, 05 5/29, 06 8/20, 07 13/91, 08 7/18, 09 16/71 COMPONENT_PASS; 10 NO_AUTOMATED_TEST; all AT acceptance NOT_RUN
+ Repomix XML sha256 b56cfa22e23b48a33840d66bb7132934e3eb401bf5c3f67d43ba2417239e350f included=1421 tracked=1529; artifact digest sha256:ed9afef20eeee61d6bda10311fb2083dcc04635bc5ccd5b9118682132e140e2a
+ Laptop: first full run 757/2 failed (test-only issues: C03 wrapped exception, C02 items probe brand default) -> fix1 -> 5/5; frontend 406.
+W6-C01 laptop measurement 2026-12-27 13:34 IST on boutiquepos_c1_restoretest, SQL log Warning, main 450bc55:
+ 100: preview 534ms import 4896ms (20.4 r/s); 250: 42/5876 (42.5); 500: 70/8855 (56.5); 1000: 99/13728 (72.8). All HTTP 200.
+ During import p95 <= 36ms all reads (itemSearch/scan/dashboard/stockAtMainPlace), max 157ms (scan, batch 100), errors 0.
+ Results file import-timing-results-2026-12-27T08-02-52-700Z.json. Billing during import (counter-load) NOT_RUN. 3000+ not run. No pre-fix baseline with log off (not a controlled before/after).

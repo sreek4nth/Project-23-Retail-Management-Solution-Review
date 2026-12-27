@@ -15,3 +15,14 @@ For applicability review only. Nothing here is a Project 24 requirement; no code
 | **Isolated service on a restored copy refuses the placeholder JWT secret in Production.** Use a random one-time key for that window; never weaken the guard. | Any app with a placeholder-secret guard. | P23 F-W6M-02 |
 | **PowerShell env names with dots need `${env:...}`.** `$env:Logging__LogLevel__Microsoft.EntityFrameworkCore...` fails; `${env:...}` works. | Any Windows runbook setting .NET logging by environment. | P23 code `docs/w6/Performance_W6-3.md` |
 | **AT rows mapped to test classes in CI.** A per-run table marks COMPONENT_PASS / PARTIAL / FAIL and keeps acceptance NOT_RUN; a mapped class with no tests fails the step. | Any project tracing acceptance rows to automated evidence. | P23 code `scripts/acceptance/` |
+
+## Added after the W6 corrections (27 Dec 2026, `450bc55`)
+
+| Finding | Why it may apply to Project 24 | Where recorded |
+|---|---|---|
+| **Bulk import cost grew with the square of the batch.** Each row was saved in up to three round trips and every saved row stayed tracked, so each save rescanned all earlier rows. One save per row and clearing tracked rows made 1000 rows take 13.7 s on a laptop with screens unaffected. SQL console logging also slows imports heavily. | Any ORM import loop that saves per row inside one long unit of work. | P23 GAP-W6-005, W6-C01 |
+| **Staff lifecycle needs an operator path.** Switch off / on and role change by the owner, with reason and audit; the session check makes it take effect at the next request; switching on never revives old sessions. | Any app whose deactivation exists only in the database. | P23 GAP-W6-006, W6-C06 |
+| **Prove visibility before proving absence.** A shop-scope probe is only evidence if an authorised user sees the marker first; this caught a report that hid the marker by its default grouping. | Any data-scope test that checks "not present". | P23 GAP-W5-001, W6-C02 |
+| **Opening stock: decide, then re-check under the lock.** Eligibility decided at planning must be re-checked when the row lock is held. | Any two-step migration (plan, then post) on live data. | P23 GAP-W6-009, W6-C03 |
+| **Opening supplier dues are not purchases.** Reusing the bill mechanism for opening balances counted them as purchases in reports. | Any reuse of purchase documents for opening balances. | P23 GAP-W6-008, W6-C04 |
+| **No GSTIN fallback for an unresolved entity.** Refuse instead of taking the main GST settings. | Any multi-entity invoice identity with a default. | P23 GAP-W6-004, W6-C05 |

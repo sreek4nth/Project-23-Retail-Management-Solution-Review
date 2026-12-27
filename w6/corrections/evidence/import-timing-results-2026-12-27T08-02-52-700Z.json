@@ -1,0 +1,291 @@
+{
+  "script": "import-timing.mjs (W6-C01)",
+  "startedAt": "2026-12-27T08:02:52.700Z",
+  "finishedAt": "2026-12-27T08:03:46.934Z",
+  "runId": "12270802",
+  "machine": {
+    "platform": "win32 10.0.19045",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Core(TM) i3-6006U CPU @ 2.00GHz",
+    "memoryGb": 9
+  },
+  "note": "Synthetic data on a local isolated copy. Proposed targets are not approved; none is applied here.",
+  "results": [
+    {
+      "batchSize": 100,
+      "previewMs": 534,
+      "commitMs": 4896,
+      "imported": 100,
+      "rowsPerSecond": 20.4,
+      "status": 200,
+      "error": null,
+      "idle": {
+        "itemSearch": {
+          "count": 28,
+          "p50Ms": 18,
+          "p95Ms": 73,
+          "maxMs": 1276,
+          "errors": 0
+        },
+        "scanLookup": {
+          "count": 28,
+          "p50Ms": 15,
+          "p95Ms": 45,
+          "maxMs": 55,
+          "errors": 0
+        },
+        "dashboard": {
+          "count": 28,
+          "p50Ms": 26,
+          "p95Ms": 43,
+          "maxMs": 979,
+          "errors": 0
+        },
+        "stockAtMainPlace": {
+          "count": 28,
+          "p50Ms": 24,
+          "p95Ms": 27,
+          "maxMs": 423,
+          "errors": 0
+        }
+      },
+      "during": {
+        "itemSearch": {
+          "count": 61,
+          "p50Ms": 16,
+          "p95Ms": 33,
+          "maxMs": 48,
+          "errors": 0
+        },
+        "scanLookup": {
+          "count": 61,
+          "p50Ms": 15,
+          "p95Ms": 21,
+          "maxMs": 157,
+          "errors": 0
+        },
+        "dashboard": {
+          "count": 61,
+          "p50Ms": 26,
+          "p95Ms": 36,
+          "maxMs": 85,
+          "errors": 0
+        },
+        "stockAtMainPlace": {
+          "count": 60,
+          "p50Ms": 24,
+          "p95Ms": 34,
+          "maxMs": 47,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "batchSize": 250,
+      "previewMs": 42,
+      "commitMs": 5876,
+      "imported": 250,
+      "rowsPerSecond": 42.5,
+      "status": 200,
+      "error": null,
+      "idle": {
+        "itemSearch": {
+          "count": 54,
+          "p50Ms": 22,
+          "p95Ms": 31,
+          "maxMs": 86,
+          "errors": 0
+        },
+        "scanLookup": {
+          "count": 54,
+          "p50Ms": 14,
+          "p95Ms": 20,
+          "maxMs": 68,
+          "errors": 0
+        },
+        "dashboard": {
+          "count": 54,
+          "p50Ms": 25,
+          "p95Ms": 34,
+          "maxMs": 36,
+          "errors": 0
+        },
+        "stockAtMainPlace": {
+          "count": 54,
+          "p50Ms": 26,
+          "p95Ms": 35,
+          "maxMs": 41,
+          "errors": 0
+        }
+      },
+      "during": {
+        "itemSearch": {
+          "count": 71,
+          "p50Ms": 21,
+          "p95Ms": 24,
+          "maxMs": 35,
+          "errors": 0
+        },
+        "scanLookup": {
+          "count": 71,
+          "p50Ms": 14,
+          "p95Ms": 20,
+          "maxMs": 34,
+          "errors": 0
+        },
+        "dashboard": {
+          "count": 70,
+          "p50Ms": 23,
+          "p95Ms": 29,
+          "maxMs": 31,
+          "errors": 0
+        },
+        "stockAtMainPlace": {
+          "count": 70,
+          "p50Ms": 25,
+          "p95Ms": 29,
+          "maxMs": 33,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "batchSize": 500,
+      "previewMs": 70,
+      "commitMs": 8855,
+      "imported": 500,
+      "rowsPerSecond": 56.5,
+      "status": 200,
+      "error": null,
+      "idle": {
+        "itemSearch": {
+          "count": 58,
+          "p50Ms": 24,
+          "p95Ms": 28,
+          "maxMs": 36,
+          "errors": 0
+        },
+        "scanLookup": {
+          "count": 57,
+          "p50Ms": 13,
+          "p95Ms": 17,
+          "maxMs": 18,
+          "errors": 0
+        },
+        "dashboard": {
+          "count": 57,
+          "p50Ms": 23,
+          "p95Ms": 27,
+          "maxMs": 29,
+          "errors": 0
+        },
+        "stockAtMainPlace": {
+          "count": 57,
+          "p50Ms": 26,
+          "p95Ms": 28,
+          "maxMs": 29,
+          "errors": 0
+        }
+      },
+      "during": {
+        "itemSearch": {
+          "count": 112,
+          "p50Ms": 22,
+          "p95Ms": 27,
+          "maxMs": 40,
+          "errors": 0
+        },
+        "scanLookup": {
+          "count": 112,
+          "p50Ms": 13,
+          "p95Ms": 17,
+          "maxMs": 28,
+          "errors": 0
+        },
+        "dashboard": {
+          "count": 112,
+          "p50Ms": 20,
+          "p95Ms": 26,
+          "maxMs": 31,
+          "errors": 0
+        },
+        "stockAtMainPlace": {
+          "count": 112,
+          "p50Ms": 23,
+          "p95Ms": 30,
+          "maxMs": 40,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "batchSize": 1000,
+      "previewMs": 99,
+      "commitMs": 13728,
+      "imported": 1000,
+      "rowsPerSecond": 72.8,
+      "status": 200,
+      "error": null,
+      "idle": {
+        "itemSearch": {
+          "count": 58,
+          "p50Ms": 29,
+          "p95Ms": 32,
+          "maxMs": 33,
+          "errors": 0
+        },
+        "scanLookup": {
+          "count": 58,
+          "p50Ms": 13,
+          "p95Ms": 18,
+          "maxMs": 37,
+          "errors": 0
+        },
+        "dashboard": {
+          "count": 58,
+          "p50Ms": 19,
+          "p95Ms": 23,
+          "maxMs": 28,
+          "errors": 0
+        },
+        "stockAtMainPlace": {
+          "count": 58,
+          "p50Ms": 23,
+          "p95Ms": 27,
+          "maxMs": 35,
+          "errors": 0
+        }
+      },
+      "during": {
+        "itemSearch": {
+          "count": 165,
+          "p50Ms": 27,
+          "p95Ms": 32,
+          "maxMs": 55,
+          "errors": 0
+        },
+        "scanLookup": {
+          "count": 164,
+          "p50Ms": 16,
+          "p95Ms": 20,
+          "maxMs": 28,
+          "errors": 0
+        },
+        "dashboard": {
+          "count": 164,
+          "p50Ms": 18,
+          "p95Ms": 22,
+          "maxMs": 31,
+          "errors": 0
+        },
+        "stockAtMainPlace": {
+          "count": 164,
+          "p50Ms": 22,
+          "p95Ms": 26,
+          "maxMs": 35,
+          "errors": 0
+        }
+      }
+    }
+  ]
+}
