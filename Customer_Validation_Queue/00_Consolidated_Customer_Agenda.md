@@ -158,3 +158,11 @@ After the W6 review (26 Dec) and the bounded corrections on `450bc55` (CI #264).
 | DEC-13 Selling below zero | No change | Allowed or refused | AT-06 |
 
 NO_NEW_CUSTOMER_QUESTIONS: the accountant classification for W6-C04 is part of DEC-10c; nothing new is asked.
+
+## W7 preparation (27 Dec 2026): what the cutover and handover need
+
+| Question | Owner | Classification | Dependent gate | Approved fallback (development default) |
+|---|---|---|---|---|
+| DEC-14 Cutover and support: the cutover date and freeze time; the one person who decides pause or rollback on the day; support owner and contacts; support hours, response times and warranty start (commercial terms); who attends training and when | Owner + Product Lead | Blocking for cutover (W7-01, W7-02) | W7-01, W7-02, G-15, G-16 | NONE - no cutover; documents carry UNRESOLVED placeholders (`docs/w7/`) |
+
+NO_NEW_CUSTOMER_QUESTIONS does not apply: DEC-14 is new for W7. All W6 rows (DEC-01e, DEC-10b..d, DEC-11..13) stay open and are inputs to the Go / No-Go list.
