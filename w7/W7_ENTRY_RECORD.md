@@ -53,5 +53,9 @@ G-14 privileged MFA, G-16 approvals; cloud qualification (NR-22) BLOCKED. W7 add
 | W7-0 | Deployed build identity: `GET /api/system/build` (signed-in only), Admin centre "This build", image label and assembly revision checked in CI; read-only first-day smoke script; `docs/w7/` runbook, rehearsal with fixtures, first-day checklist, support playbook, defect / change log, training guide, configuration readiness, release notes | W7-01 (rehearsal), W7-02 (documents), W7-03; NR-25, UX-08; G-03, G-15 | PR #84, `5493477e1671eb796f6d5a986057424c8e6d245f`, CI #267 (PR run #266): backend 763/763, 81 migrations, frontend 406; laptop 763 / 760 + 3 CI-only |
 | W7-1 (laptop) | Rehearsal R0-R7 on synthetic copies; smoke JSON; rollback time | W7-01, W7-03 | 27-28 Dec: rehearsal PASS (developer-reported), smoke 14/14 on both copies, one caught failure (mistyped DB password), rollback ~10 min; `w7/rehearsal-2026-12-28/README.md` |
 
+| W7 review | 28 Dec 2026: W7 independent preparation PASS WITH ACCEPTED LIMITATIONS; UI/UX productization AUTHORIZED; Findings A and B (MANDATORY_GATE) | — | — |
+| W7-2 | Finding A: release smoke acceptance (mandatory checks, SHA, roles, approved shop scope; PASS / FAIL / INCOMPLETE). Finding B: after-rollback reconciliation procedure and tool; 22 node tests in CI | W7-01, W7-03; GAP-W7-001, GAP-W7-002 | PR #85, `980e6ae5f8f1caf45d4e74746fca3ff730f7d59c`, CI #270: backend 763/763, frontend 406, cutover scripts 22/22; laptop 22/22 |
+| W7-2 R8 (laptop) | After-rollback rehearsal on the synthetic copies: PO-005, GRN-005, INV/26-27/0118 found, re-entered in order with the same numbers, compare MATCH, NEEDS_SIGNOFF | W7-01; GAP-W7-002 | 28 Dec: `w7/qualification-w7-2/README.md` |
+
 GAP-ANALYSIS: NO_NEW_NONBLOCKING_GAPS at entry. CUSTOMER VALIDATION QUEUE: the W7 names and terms (contacts,
 support owner, warranty start, rollback decision owner, training dates) are added as DEC-14 in the agenda.
