@@ -57,5 +57,9 @@ G-14 privileged MFA, G-16 approvals; cloud qualification (NR-22) BLOCKED. W7 add
 | W7-2 | Finding A: release smoke acceptance (mandatory checks, SHA, roles, approved shop scope; PASS / FAIL / INCOMPLETE). Finding B: after-rollback reconciliation procedure and tool; 22 node tests in CI | W7-01, W7-03; GAP-W7-001, GAP-W7-002 | PR #85, `980e6ae5f8f1caf45d4e74746fca3ff730f7d59c`, CI #270: backend 763/763, frontend 406, cutover scripts 22/22; laptop 22/22 |
 | W7-2 R8 (laptop) | After-rollback rehearsal on the synthetic copies: PO-005, GRN-005, INV/26-27/0118 found, re-entered in order with the same numbers, compare MATCH, NEEDS_SIGNOFF | W7-01; GAP-W7-002 | 28 Dec: `w7/qualification-w7-2/README.md` |
 
+| W7 correction review | 28 Dec 2026: W7 bounded corrections PASS WITH ACCEPTED LIMITATIONS; productization CONTINUE; baseline 980e6ae; GAP-W7-003 AUTHORIZED | — | — |
+| W7-3 | GAP-W7-001 / -002 residual safeguards (role binding, shop inventory; complete reading, stock per place, dues and payables) | GAP-W7-001, GAP-W7-002 | PR #86, `e966cdc71fcd3d49d1ac5e1a9bd15b14812b9a29`, CI #273: 763/763, 406, scripts 32/32 |
+| W7-4 | Barcodes of existing items (add, correct, remove, pack unit; migration 82) | GAP-W7-003 | PR #87, `1914f494ffac3411b7cc527bed55e552a4d15bea`, CI #276: 780/780, 82 migrations, 417, scripts 32/32; laptop 777/780 (3 CI-only), 417 |
+
 GAP-ANALYSIS: NO_NEW_NONBLOCKING_GAPS at entry. CUSTOMER VALIDATION QUEUE: the W7 names and terms (contacts,
 support owner, warranty start, rollback decision owner, training dates) are added as DEC-14 in the agenda.
