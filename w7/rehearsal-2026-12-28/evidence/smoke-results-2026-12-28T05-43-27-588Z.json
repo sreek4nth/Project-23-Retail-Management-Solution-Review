@@ -1,0 +1,35 @@
+{
+  "script": "first-day-smoke.mjs (W7-03)",
+  "at": "2026-12-28T05:43:27.588Z",
+  "api": "http://localhost:5210",
+  "store": "c4-walkthrough",
+  "expectedRevision": "5493477e1671eb796f6d5a986057424c8e6d245f",
+  "note": "Read-only smoke. A sale and a shift close are checked by hand (W7_First_Day_Checklist.md). Synthetic data only in rehearsal.",
+  "checks": [
+    {
+      "id": "ready",
+      "what": "server ready, database connected",
+      "result": "FAIL",
+      "detail": "HTTP 503"
+    },
+    {
+      "id": "owner.signin",
+      "what": "owner sign-in",
+      "result": "FAIL",
+      "detail": "HTTP 500"
+    },
+    {
+      "id": "manager.signin",
+      "what": "manager sign-in",
+      "result": "FAIL",
+      "detail": "HTTP 500"
+    },
+    {
+      "id": "cashier.signin",
+      "what": "cashier sign-in",
+      "result": "FAIL",
+      "detail": "HTTP 500"
+    }
+  ],
+  "result": "FAIL"
+}
