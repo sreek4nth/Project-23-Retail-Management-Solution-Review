@@ -1,0 +1,95 @@
+{
+  "script": "first-day-smoke.mjs (W7-03)",
+  "at": "2026-12-28T05:49:32.550Z",
+  "api": "http://localhost:5210",
+  "store": "c4-walkthrough",
+  "expectedRevision": "5493477e1671eb796f6d5a986057424c8e6d245f",
+  "note": "Read-only smoke. A sale and a shift close are checked by hand (W7_First_Day_Checklist.md). Synthetic data only in rehearsal.",
+  "checks": [
+    {
+      "id": "ready",
+      "what": "server ready, database connected",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "owner.signin",
+      "what": "owner sign-in",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "owner.role",
+      "what": "owner role is BoutiqueOwner",
+      "result": "PASS",
+      "detail": "got BoutiqueOwner"
+    },
+    {
+      "id": "build",
+      "what": "running build = release commit",
+      "result": "PASS",
+      "detail": "running 5493477e1671eb796f6d5a986057424c8e6d245f (Development), expected 5493477e1671eb796f6d5a986057424c8e6d245f"
+    },
+    {
+      "id": "owner.shops",
+      "what": "owner shop context",
+      "result": "PASS",
+      "detail": "all shops (3)"
+    },
+    {
+      "id": "owner.denied",
+      "what": "owner: staff list (owner only) -> 200",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "manager.signin",
+      "what": "manager sign-in",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "manager.role",
+      "what": "manager role is StoreManager",
+      "result": "PASS",
+      "detail": "got StoreManager"
+    },
+    {
+      "id": "manager.shops",
+      "what": "manager shop context",
+      "result": "PASS",
+      "detail": "C1 main shop"
+    },
+    {
+      "id": "manager.denied",
+      "what": "manager: staff list (owner only) -> 403",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "cashier.signin",
+      "what": "cashier sign-in",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "cashier.role",
+      "what": "cashier role is Cashier",
+      "result": "PASS",
+      "detail": "got Cashier"
+    },
+    {
+      "id": "cashier.shops",
+      "what": "cashier shop context",
+      "result": "PASS",
+      "detail": "C1 main shop"
+    },
+    {
+      "id": "cashier.denied",
+      "what": "cashier: staff list (owner only) -> 403",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    }
+  ],
+  "result": "PASS (read-only checks)"
+}
