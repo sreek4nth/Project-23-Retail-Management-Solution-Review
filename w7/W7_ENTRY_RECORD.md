@@ -72,6 +72,7 @@ G-14 privileged MFA, G-16 approvals; cloud qualification (NR-22) BLOCKED. W7 add
 | P5c | Sign-in page, last admin pages, older dialogs | UI/UX | PR #95, `8af0e4536bcb09c3bce3d4ad344bfedcbf6db11c`, CI #300: 780/780, 82 migrations, 512, scripts 32/0, Repomix `6a4c41a8…8ec5` (1450/1582); `w7/productization-p1-p5c/README.md` |
 | P5d | Counter as in the design package's counter (Find an item window, Stock and GST, summary column) | UI/UX | PR #96, `1468f81`, CI green at merge (run not recorded): 513 |
 | P5d round 2 | Shift line in the top bar, Find a customer window, compact rows | UI/UX | PR #97, `d9498cb7244abf887075ebcbe789a426fd6c7c53`, CI #307: 780/780, 82 migrations, 513, scripts 32/0, Repomix `e2fafb4d…dbe95` (1450/1583) |
+| S1 | Stabilization slice 1: CI triggers (approved), GAP-W7-005 test dates, GAP-W7-004 cross-entity transfer refusal | CI / tests / bounded server rule | PR #98, `8dbd8e47ba8ec41ee46e80ae18d1bb584b55c31e`, PR run #308 and main run #309: 790/790, 82 migrations, 513, scripts 32/0, Repomix `5c5f4a3b…0211f` (1452/1585); `w7/s1-stabilization/README.md` |
 
 GAP-ANALYSIS: NO_NEW_NONBLOCKING_GAPS at entry. CUSTOMER VALIDATION QUEUE: the W7 names and terms (contacts,
 support owner, warranty start, rollback decision owner, training dates) are added as DEC-14 in the agenda.
