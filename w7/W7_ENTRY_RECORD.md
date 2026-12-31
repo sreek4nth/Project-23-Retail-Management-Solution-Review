@@ -61,5 +61,19 @@ G-14 privileged MFA, G-16 approvals; cloud qualification (NR-22) BLOCKED. W7 add
 | W7-3 | GAP-W7-001 / -002 residual safeguards (role binding, shop inventory; complete reading, stock per place, dues and payables) | GAP-W7-001, GAP-W7-002 | PR #86, `e966cdc71fcd3d49d1ac5e1a9bd15b14812b9a29`, CI #273: 763/763, 406, scripts 32/32 |
 | W7-4 | Barcodes of existing items (add, correct, remove, pack unit; migration 82) | GAP-W7-003 | PR #87, `1914f494ffac3411b7cc527bed55e552a4d15bea`, CI #276: 780/780, 82 migrations, 417, scripts 32/32; laptop 777/780 (3 CI-only), 417 |
 
+| Productization direction | 28 Dec 2026 20:21: UI/UX productization with Aliya and client demonstration readiness; engineering preserved; proceed autonomously | — | — |
+| P1 | Design base, 8-group menu by role, top bar | UI/UX | PR #88, `5e87cbc`, CI #279: 780/780, frontend 423 |
+| P2 | Counter, payment window, UPI QR, receipt print bar | UI/UX | PR #89, `c5d39bf`, CI #282: 780/780, 426 |
+| P2b | Counter bill lines table, search on top, painter in summary | UI/UX | PR #90, `535dde0`, CI #285: 780/780, 431 |
+| P3 | Purchase screens; PO-bill warnings; GRN column names | UI/UX | PR #91 (to confirm), CI green at merge (run not recorded): 434 |
+| P4 | Dashboard; Needs attention names its checks | UI/UX | PR #92 (to confirm), CI green at merge (run not recorded): 437 |
+| P5a | 28 everyday pages on the shared page style | UI/UX | PR #93 (to confirm), `c2dec46`, CI green at merge (run not recorded): 465 |
+| P5b | 44 report, admin, settings, GST, integration, device pages; 3 P5a colours restored | UI/UX; GAP-W7-005 observed | PR #94, `0519ec8`, CI #297: 780/780, 509 (first PR run: 10 time-of-day failures, re-run green) |
+| P5c | Sign-in page, last admin pages, older dialogs | UI/UX | PR #95, `8af0e4536bcb09c3bce3d4ad344bfedcbf6db11c`, CI #300: 780/780, 82 migrations, 512, scripts 32/0, Repomix `6a4c41a8…8ec5` (1450/1582); `w7/productization-p1-p5c/README.md` |
+
 GAP-ANALYSIS: NO_NEW_NONBLOCKING_GAPS at entry. CUSTOMER VALIDATION QUEUE: the W7 names and terms (contacts,
 support owner, warranty start, rollback decision owner, training dates) are added as DEC-14 in the agenda.
+
+Productization round (P1 to P5c): GAP-ANALYSIS: new GAP-W7-004 (stock transfer across legal entities / GSTINs,
+CA decision) and GAP-W7-005 (time-of-day-dependent backend tests). CUSTOMER VALIDATION QUEUE: stock transfer between
+shops with different GSTINs added for Nandu's CA with DEC-01.
