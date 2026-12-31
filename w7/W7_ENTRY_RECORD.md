@@ -70,10 +70,12 @@ G-14 privileged MFA, G-16 approvals; cloud qualification (NR-22) BLOCKED. W7 add
 | P5a | 28 everyday pages on the shared page style | UI/UX | PR #93 (to confirm), `c2dec46`, CI green at merge (run not recorded): 465 |
 | P5b | 44 report, admin, settings, GST, integration, device pages; 3 P5a colours restored | UI/UX; GAP-W7-005 observed | PR #94, `0519ec8`, CI #297: 780/780, 509 (first PR run: 10 time-of-day failures, re-run green) |
 | P5c | Sign-in page, last admin pages, older dialogs | UI/UX | PR #95, `8af0e4536bcb09c3bce3d4ad344bfedcbf6db11c`, CI #300: 780/780, 82 migrations, 512, scripts 32/0, Repomix `6a4c41a8…8ec5` (1450/1582); `w7/productization-p1-p5c/README.md` |
+| P5d | Counter as in the design package's counter (Find an item window, Stock and GST, summary column) | UI/UX | PR #96, `1468f81`, CI green at merge (run not recorded): 513 |
+| P5d round 2 | Shift line in the top bar, Find a customer window, compact rows | UI/UX | PR #97, `d9498cb7244abf887075ebcbe789a426fd6c7c53`, CI #307: 780/780, 82 migrations, 513, scripts 32/0, Repomix `e2fafb4d…dbe95` (1450/1583) |
 
 GAP-ANALYSIS: NO_NEW_NONBLOCKING_GAPS at entry. CUSTOMER VALIDATION QUEUE: the W7 names and terms (contacts,
 support owner, warranty start, rollback decision owner, training dates) are added as DEC-14 in the agenda.
 
-Productization round (P1 to P5c): GAP-ANALYSIS: new GAP-W7-004 (stock transfer across legal entities / GSTINs,
+Productization round (P1 to P5d): GAP-ANALYSIS: new GAP-W7-004 (stock transfer across legal entities / GSTINs,
 CA decision) and GAP-W7-005 (time-of-day-dependent backend tests). CUSTOMER VALIDATION QUEUE: stock transfer between
 shops with different GSTINs added for Nandu's CA with DEC-01.
